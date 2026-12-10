@@ -1,4 +1,4 @@
-# OKUMA SERÜVENİM · v0.2.0
+# OKUMA SERÜVENİM · v0.2.1
 **Her sözcük, yeni bir keşif.** Türkçede doğru ve anlayarak okumaya odaklanan, NOVA-07'den bağımsız deneysel eğitim platformu. İlk hedef 2. sınıf. TYMM temaları destekleyici içerik çerçevesidir.
 
 ## İlk çalıştırma
@@ -22,3 +22,6 @@ Dört ana keşif alanı ve destekleyici Türkçe Dünyası, tutarlı SVG simgele
 
 ## İçerik altyapısı (v0.2.0)
 67 başlangıç ve 40 yeni pilot etkinliği, katalog üzerinden yüklenir; ikisi de uzman incelemesi bekleyen editoryal taslaklardır. Veli modu → Profil, paket ve yedekleme yönetimi → İçerik kütüphanesi bölümünde yeni JSON paketini seçin, otomatik denetim sonucunu görüntüleyin, ardından bilinçli yerel onayla yükleyin. Yapısal/cevap eşleştirme hataları ve kesin yinelenen etkinlikler yüklemeyi engeller; sınırlı sözcük listesi, otomatik hece önerisi ve noktalama uyarıları elle incelenir. Otomatik denetim TDK sözlüğünün tam doğrulaması veya uzman onayı değildir. Katalog ve içerikler uygulama sürümüyle birlikte paketlenir; bağımsız otomatik senkronizasyon v0.2.2 hedefidir.
+
+## v0.2.1 — Uygulama deneyimi
+Kurulu PWA açılışta, yeniden çevrim içi olduğunda, görünür olduğunda ve görünürken beş dakikada bir güncellemeleri denetler. Yeni önbellek tamamen hazır olduğunda sağ üstte Güncelle görünür. Kullanıcı onayı ve yerel kayıt kuyruğunun tamamlanması sonrasında etkinleştirilir; aktif çalışma otomatik yeniden yüklenmez. v0.2.0 bu özelliği içermediğinden v0.2.1 ilk geçişinde uygulamanın bütün açık pencerelerini kapatıp yeniden açmak gerekebilir. Tek dosyalık demo PWA güncellemesini desteklemez. Çalışma Takvimi, Son 7 günüm, Keşif haritam ve Bir sonraki keşfim geçmiş verilerden hesaplanır. Profil simgeleri 48 adettir, eski indeksler korunur. 107 örnek etkinlik ve 12 rozet değişmedi.

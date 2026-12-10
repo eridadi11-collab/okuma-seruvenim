@@ -1,4 +1,9 @@
 # Değişiklikler
+## 0.2.1
+- İsteğe bağlı PWA sürüm güncellemesi; otomatik algılama, sağ üstte Güncelle ve ayarlarda elle kontrol.
+- 48 profil simgesi; ilk 8 indeks ve kayıtlar korunur.
+- Aylık Çalışma Takvimi, gün ayrıntısı, son 7 gün, bir sonraki rozet ve modül keşif haritası.
+- 107 içerik, 12 rozet ve veri şeması değişmedi.
 ## 0.2.0
 - Beş seviyeli uyarlama, yeni içerik önceliği, aralıklı pekiştirme ve sınırlı havuzda eski etkinlik dönüşü.
 - Katalog, 40 yeni özgün örnek etkinlik (107 toplam); önceki kimlikler ve veri şeması korunur.
