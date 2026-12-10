@@ -1,4 +1,4 @@
-# OKUMA SERÜVENİM · v0.2.4
+# OKUMA SERÜVENİM · v0.2.7
 **Her sözcük, yeni bir keşif.** Türkçede doğru ve anlayarak okumaya odaklanan, NOVA-07'den bağımsız deneysel eğitim platformu. İlk hedef 2. sınıf. TYMM temaları destekleyici içerik çerçevesidir.
 
 ## İlk çalıştırma
@@ -34,3 +34,12 @@ Profil silmek için veli modu, ilk onay, doğru veli PIN’i ve son onay gerekir
 
 ## v0.2.4 — Bildirim merkezi
 Soru ve gözlem bazlı bildirimler kaldırıldı; yeni bildirimler yalnızca tamamlanmış serüven ve kazanılmış rozet için gösterilir. Sağ üst profil kartında kontrastlı zil ve bekleyen bildirim sayısı vardır. Menü açmak sayıyı değiştirmez; bildirimin bağlantısı başarıyla açıldığında o kayıt listeden kalkar. Rozetler ilgili koleksiyon kartına, serüvenler ilgili konuya özel tamamlanma özetine gider. Açılan bildirim kimlikleri profil bazlı saklanır ve şifreli yedeğe dahildir; gelişim geçmişi silinmez. Önceki sürümdeki açılmış menüler, tek tek tüketilmiş bildirim bilgisi içermediği için eski rozet ve serüvenler ilk geçişte listelenebilir.
+
+## v0.2.5 — Sabit soru yerleşimi
+Kelime Dedektifi ve Uzay Kelimeleri eşleştirme sorularında hedef, şıklar, başlık ve ilerleme çubuğu aynı DOM düğümlerinde kalır; yanıt ve tekrar sırasında yalnız durum güncellenir. Alt eylem alanı sorunun başından itibaren ayrılır ve sonraki etkinlik düğmesi cevap öncesinde pasiftir. Doğruluk ve tekrar geri bildirimi alt alanda özetlenir, ayrıntılı sözcük karşılaştırması şıkların altında kalır. Yanıta basınca otomatik kaydırma yapılmaz; uzun içerikler gerektiğinde elle kaydırılabilir.
+
+## v0.2.6 — Tüm modüllerde sabit soru düzeni
+10 çalışma alanında dört etkinlik türü (seçenek, hece sıralama, yazma ve yetişkin gözlemi) ortak sabit alt eylem alanını kullanır. Cevap öncesi sonraki düğmesi pasiftir; yanıt sonrası otomatik kaydırma yapılmaz. Başlık, okuma metni, seçenekler ve tamamlanmış form yerinde kalır. Uzun metinlerde ve küçük ekranlarda gerektiğinde öğrenci elle kaydırabilir.
+
+## v0.2.7 — Terminoloji
+Modül → Serüven → Adım. Bir adım, serüvendeki bir soru veya görevdir. Öğrenci ekranları, bildirimler, rozet açıklamaları, takvim ve veli raporları bu terimi kullanır. JSON `activities`, etkinlik kimlikleri, kayıt ve yedek şemaları geriye dönük uyumluluk için değişmedi. Özgün soruların metni değiştirilmedi.

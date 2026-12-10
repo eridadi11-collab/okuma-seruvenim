@@ -23,7 +23,7 @@ export function auditContent(pkg,existing=[]){
  for(const a of pkg.activities){
   counts[a.module]=(counts[a.module]||0)+1;
   const fp=activityFingerprint(a),sk=similarKey(a);
-  if(seen.has(fp))errors.push({code:'DUPLICATE',id:a.id,message:'Aynı etkinlik bu pakette veya mevcut kütüphanede bulunuyor.'});
+  if(seen.has(fp))errors.push({code:'DUPLICATE',id:a.id,message:'Aynı adım bu pakette veya mevcut kütüphanede bulunuyor.'});
   else if(sk&&similar.has(sk))add('SIMILAR','Aynı hedef farklı seçeneklerle kullanılmış; gereksiz tekrar olup olmadığı incelenmeli.',a.id);
   seen.add(fp);if(sk)similar.add(sk);
   if(a.type==='choice'&&['word','nonword'].includes(a.module)){
@@ -42,7 +42,7 @@ export function auditContent(pkg,existing=[]){
    for(const w of words)if(typeof w==='string'&&isTurkishWordShape(w)&&!KNOWN_FORMS.has(norm(w)))unknown.add(norm(w));
   }
   for(const field of ['prompt','stimulus','feedback'])if(typeof a[field]==='string'&&/\s+[,.!?;:]|[!?]{2,}|\uFFFD/u.test(a[field]))add('PUNCTUATION','Noktalama veya karakter kullanımı kontrol edilmeli: '+field,a.id);
-  if(['meaning','story','sentence','tymm'].includes(a.module)&&a.type==='choice'&&!a.stimulus)errors.push({code:'TEXT_MISSING',id:a.id,message:'Anlama etkinliği için okuma metni gerekli.'});
+  if(['meaning','story','sentence','tymm'].includes(a.module)&&a.type==='choice'&&!a.stimulus)errors.push({code:'TEXT_MISSING',id:a.id,message:'Anlama adımı için okuma metni gerekli.'});
   if(a.type==='choice'&&!a.feedback)add('FEEDBACK','Öğretici açıklama eksik.',a.id);
  }
  if(unknown.size)add('LEXICON','Sınırlı yerel sözcük listesinde bulunmayan biçimler: '+[...unknown].slice(0,30).join(', ')+(unknown.size>30?' ve '+(unknown.size-30)+' başka biçim.':'.')+' Bunlar yanlış demek değildir; sözlük/bağlam kontrolü gerekir.');

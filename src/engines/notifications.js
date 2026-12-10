@@ -13,7 +13,7 @@ export function notificationFeed(profile){
    for(const b of ACHIEVEMENTS){if(earned.has(b.id))continue;const count=b.measure==='attempts'?attempts:b.measure==='correct'?correct.size:b.measure==='days'?days.size:moduleCorrect.get(b.module)?.size||0;if(count>=b.goal){earned.add(b.id);items.push({id:'badge-'+b.id,at:e.at,type:'badge',title:'Yeni rozet: '+b.name,description:b.description,target:'adventure',badgeId:b.id})}}
   }
  }
- for(const s of profile.completedSessions||[])if(Number.isFinite(Date.parse(s.at)))items.push({id:'session-'+s.id,at:s.at,type:'session',title:'Serüven tamamlandı',description:notificationModuleName(s.module)+' · '+s.completed+' etkinlik',target:'session-detail',sessionId:s.id,module:s.module});
+ for(const s of profile.completedSessions||[])if(Number.isFinite(Date.parse(s.at)))items.push({id:'session-'+s.id,at:s.at,type:'session',title:'Serüven tamamlandı',description:notificationModuleName(s.module)+' · '+s.completed+' adım',target:'session-detail',sessionId:s.id,module:s.module});
  return items.filter(n=>!dismissed.has(n.id)).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)||({badge:2,session:1}[b.type]-{badge:2,session:1}[a.type]));
 }
 // The badge counts actionable notifications, not viewed menus or individual questions.

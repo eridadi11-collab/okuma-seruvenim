@@ -9,14 +9,14 @@ export function validatePackage(p){
  if(!id(p.packageId))add('Paket kimliği geçersiz.');
  if(!safeText(p.title,100))add('Paket başlığı geçersiz.');
  if(p.grade!==2)add('Bu sürüm yalnızca 2. sınıf paketlerini destekler.');
- if(!Array.isArray(p.activities)||p.activities.length<1||p.activities.length>1000)return [...errors,'Etkinlik sayısı 1–1000 arasında olmalı.'];
+ if(!Array.isArray(p.activities)||p.activities.length<1||p.activities.length>1000)return [...errors,'Adım sayısı 1–1000 arasında olmalı.'];
  const seen=new Set();
  for(let i=0;i<p.activities.length;i++){
- const a=p.activities[i];const e=m=>add(`${i+1}. etkinlik: ${m}`);
+ const a=p.activities[i];const e=m=>add(`${i+1}. adım: ${m}`);
  if(!a||typeof a!=='object'){e('Geçersiz kayıt.');continue}
  if(!id(a.id)||seen.has(a.id))e('Kimlik geçersiz veya yinelenmiş.'); seen.add(a.id);
  if(!MODULES.some(m=>m.id===a.module))e('Modül tanınmıyor.');
- if(!TYPES.includes(a.type))e('Etkinlik türü tanınmıyor.');
+ if(!TYPES.includes(a.type))e('Adım türü tanınmıyor.');
  if(!Number.isInteger(a.difficulty)||a.difficulty<1||a.difficulty>5)e('Zorluk 1–5 olmalı.');
  if(!safeText(a.prompt,260))e('Yönerge geçersiz.');
  if(a.stimulus!==undefined&&!safeText(a.stimulus))e('Okuma içeriği geçersiz.');

@@ -1,4 +1,15 @@
 # Değişiklikler
+## 0.2.7
+- Kullanıcı arayüzü terminolojisi: Modül → Serüven → Adım.
+- Soru/görev sayıları, ilerleme etiketi, sonraki adım, bildirimler, rozetler, takvim ve veli raporları uyumlu hale getirildi.
+- İçerik, kimlik ve veri şemaları korunur.
+## 0.2.6
+- Sabit soru ve alt eylem alanı 10 modüle, dört etkinlik türüne genişletildi.
+- Yanıt sonrası başlık, metin, seçenek ve doldurulan form korunur; otomatik kaydırma kaldırıldı.
+## 0.2.5
+- Kelime Dedektifi ve Uzay Kelimeleri: hedef ve seçenekler yanıt veya tekrar sırasında yeniden oluşturulmaz.
+- Alt eylem alanı baştan sabit ayrılır; otomatik geri bildirim kaydırması kaldırıldı.
+- Mevcut çalışma kayıtları, içerikler ve bildirimler korunur.
 ## 0.2.4
 - Tek soru/gözlem bildirimleri kaldırıldı; yalnız tamamlanan serüvenler ve kazanılan rozetler bildirilir.
 - Tıklanan bildirim listeden düşer, kalıcı profil bazlı sayaç azalır; kayıtlar korunur.

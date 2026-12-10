@@ -212,3 +212,28 @@ html:has(.session-actions){scroll-padding-bottom:calc(104px + env(safe-area-inse
 .notification-counter .ui-icon{width:13px;height:13px;flex:none}
 .notification-counter .notification-number{max-width:none;color:inherit;overflow:visible;font-variant-numeric:tabular-nums}
 @media(max-width:420px){.profile-menu .profile-btn{gap:5px;padding:7px 9px 7px 6px}.profile-btn .profile-name{max-width:78px;font-size:13px}.profile-btn .profile-avatar{width:28px;height:28px;font-size:18px}.profile-btn .profile-chevron{font-size:12px}}
+
+/* v0.2.6 — stable question and action area for all activity types. */
+html:has(.stable-question){overflow-anchor:none;scrollbar-gutter:stable}
+.in-session main:has(.stable-question){--question-dock-height:104px;padding-bottom:calc(var(--question-dock-height) + 16px + env(safe-area-inset-bottom))}
+.question-feedback-slot{min-width:0}
+.session-actions.question-dock{box-sizing:border-box;height:calc(104px + env(safe-area-inset-bottom));display:grid;grid-template-rows:26px 54px;gap:6px;padding-block:8px calc(8px + env(safe-area-inset-bottom))}
+.question-status{display:flex;justify-content:center;align-items:center;font-size:15px;font-weight:750;color:var(--muted);line-height:1.2;text-align:center}
+.question-status.good{color:var(--good)}.question-status.bad{color:var(--warn)}
+.question-dock-buttons{display:flex;align-items:stretch;justify-content:center;gap:8px;min-width:0}
+.question-dock-buttons button{min-width:0;min-height:54px;max-height:54px;padding:5px 8px;line-height:1.2}
+.question-dock-buttons button[hidden]{display:none}
+.question-dock-buttons .primary:disabled{opacity:1;background:var(--border);color:var(--text)}
+html:has(.stable-question){scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+@media(max-height:600px) and (orientation:landscape){
+ .session-actions.question-dock{height:calc(88px + env(safe-area-inset-bottom));grid-template-rows:22px 48px;gap:6px;padding-block:5px calc(7px + env(safe-area-inset-bottom))}
+ .question-dock-buttons button{min-height:48px;max-height:48px}
+ .in-session main:has(.stable-question){--question-dock-height:88px}
+ html:has(.stable-question){scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+}
+
+.question-feedback-slot:empty{display:none}
+.question-feedback-slot:not(:empty){display:grid;gap:10px}
+.question-body{min-width:0}
+.in-session:has(.question-dock) #notice{bottom:calc(112px + env(safe-area-inset-bottom))}
+@media(max-height:600px) and (orientation:landscape){.in-session:has(.question-dock) #notice{bottom:calc(96px + env(safe-area-inset-bottom))}}
