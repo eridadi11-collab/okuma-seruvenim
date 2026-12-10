@@ -6,7 +6,8 @@
   "description": "Özgün örnek etkinlikler. Uzman incelemesi henüz yapılmadı.",
   "qualityReview": {
     "linguisticReview": "draft",
-    "pedagogicalReview": "pending"
+    "pedagogicalReview": "pending",
+    "editorialReview": "2026-12-10: yazım, soru-kökü ve cevap örnekleri gözden geçirildi; uzman incelemesi bekliyor."
   },
   "activities": [
     {
@@ -437,8 +438,8 @@
       "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
       "stimulus": "ağaç + ta",
       "options": [
-        "ağaça",
-        "ağaçda",
+        "ağaca",
+        "ağaçtan",
         "ağaçta"
       ],
       "answer": 2,
@@ -584,12 +585,12 @@
       "module": "meaning",
       "type": "choice",
       "difficulty": 2,
-      "prompt": "Ege kitabı nereye bakarak buldu?",
+      "prompt": "Ege kitabı nerede buldu?",
       "stimulus": "Ege raflara baktı. Aradığı masal kitabını en alt rafta buldu.",
       "options": [
-        "En üst rafa.",
-        "Çantasına.",
-        "En alt rafa."
+        "En üst rafta.",
+        "Çantasında.",
+        "En alt rafta."
       ],
       "answer": 2,
       "feedback": "Metinde en alt raf belirtiliyor."

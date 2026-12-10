@@ -1,4 +1,18 @@
 # Değişiklikler
+## 0.2.0
+- Beş seviyeli uyarlama, yeni içerik önceliği, aralıklı pekiştirme ve sınırlı havuzda eski etkinlik dönüşü.
+- Katalog, 40 yeni özgün örnek etkinlik (107 toplam); önceki kimlikler ve veri şeması korunur.
+- İçerik kalite denetimi, sınırlı yerel sözcük listesi, aynı soru ve benzer hedef denetimi, eşleşme ve heceleme kontrolü; veli ön inceleme ve JSON rapor indirme.
+- İki başlangıç etkinliğinde dilsel düzeltme; tüm içerikler uzman incelemesi bekliyor.
+## 0.1.5
+- Dört ana keşif alanı ve TYMM desteği; özgün SVG simgeler, sade ana ekran, daha büyük dokunma alanları ve yatay tablet yerleşimi.
+- Yanlış yanıtta sözcük karşılaştırması, bir öğretici tekrar hakkı; ilk yanıt analizi ve rozet ölçütleri değişmez.
+- Satır kılavuzu, anlık tema ve yazı ön izlemesi, yenilenen rozetler, öğrenci gelişim görseli ve veli paneli düzeni.
+- 67 içerik, profiller, ayarlar, veli PIN’i ve veri şeması korunur.
+## 0.1.4
+- Öğrenci Serüvenim ekranı, 12 kişisel rozet, kazanım bildirimi ve çalışma sonunda yeni rozet özeti.
+- Ölçütler farklı dijital etkinlik, doğru cevap ve ayrı günler; hız veya rekabet yok.
+- Veli PIN koruması ve mevcut kayıtlar korunur. Rozetler geçmiş olaylardan hesaplanır.
 ## 0.1.3
 - 6 haneli cihaz içi veli PIN’i, otomatik kilit, veli paneli ve PIN değiştirme.
 - Öğrenci bazlı ayrıntılı gelişim, son yanlış cevaplar, gün bazlı sonuçlar, yönetim ve PDF yazdırma.

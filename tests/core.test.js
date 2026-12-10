@@ -34,3 +34,42 @@ test('Eski profiller PIN olmadan açılır; yedek PIN içermiyor',async()=>{
  const s={...old,parentPin:{salt:'local',hash:'secret'}};
  assert.equal('parentPin' in exportProfileState(s),false);assert.ok('parentPin' in s);
 });
+test('Rozetler boş profilde kilitli, ilk deneme ile ilk keşif kazanılır',async()=>{
+ const {evaluateAchievements,newlyEarned,adventureSummary}=await import('../src/engines/achievements.js');
+ assert.equal(evaluateAchievements([]).length,12);assert.equal(evaluateAchievements([]).filter(b=>b.earned).length,0);
+ const e={kind:'digital',activityId:'a/1',module:'word',correct:false,at:'2026-12-01T12:00:00'};
+ assert.deepEqual(newlyEarned([],[e]).map(b=>b.id),['first']);
+ assert.equal(adventureSummary([e]).accuracy,0);
+});
+test('Tekrarlanan cevaplar yeni farklı etkinlik sayılmaz; manuel gözlem hariç',async()=>{
+ const {evaluateAchievements,adventureSummary}=await import('../src/engines/achievements.js');
+ const e={kind:'digital',activityId:'a/1',module:'word',correct:true,at:'2026-12-01T12:00:00'};
+ const events=[...Array(10).fill(e),{kind:'observation',activityId:'a/2',module:'word',at:'2026-12-02T12:00:00',correct:true}];
+ const s=adventureSummary(events);assert.equal(s.uniqueCompleted,1);assert.equal(s.uniqueCorrect,1);assert.equal(s.days,1);assert.equal(s.attempts,10);
+ assert.equal(evaluateAchievements(events).find(b=>b.id==='word').earned,false);
+});
+test('Farklı günler ardışık olmak zorunda değil; modül rozeti kalıcı ve profil bazlı',async()=>{
+ const {evaluateAchievements,newlyEarned}=await import('../src/engines/achievements.js');
+ const e=[1,2,4,6,9].map((d,i)=>({kind:'digital',activityId:'a/'+i,module:'word',correct:true,at:'2026-12-'+String(d).padStart(2,'0')+'T12:00:00'}));
+ const b=evaluateAchievements(e);
+ assert.ok(b.find(x=>x.id==='word').earned);assert.ok(b.find(x=>x.id==='three-days').earned);assert.equal(b.find(x=>x.id==='seven-days').earned,false);
+ assert.equal(newlyEarned(e,[...e,{...e[0],correct:false}]).length,0);
+ assert.equal(evaluateAchievements([]).find(x=>x.id==='word').earned,false);
+});
+test('Başlangıç paketinde bütün 12 rozet kazanılabilir',async()=>{
+ const {evaluateAchievements}=await import('../src/engines/achievements.js');
+ const result=acts.filter(a=>a.type!=='observe').map((a,i)=>({kind:'digital',activityId:a.uid,module:a.module,correct:true,at:'2026-12-'+String(i%9+1).padStart(2,'0')+'T12:00:00'}));
+ assert.deepEqual(evaluateAchievements(result).filter(b=>!b.earned).map(b=>b.id),[]);
+});
+test('öğretici tekrar ilk yanıtı değiştirmez veya yeni kayıt üretmez',async()=>{
+ const {firstResponse}=await import('../src/engines/feedback.js');
+ const session={firstRecorded:false};assert.equal(firstResponse(session,'bayrak'),true);
+ assert.equal(firstResponse(session,'bardak'),false);assert.equal(session.firstAnswer,'bayrak');
+});
+test('sözcük karşılaştırması Türkçe harfleri ve ek farklarını doğru ayırır',async()=>{
+ const {wordDifferences}=await import('../src/engines/feedback.js');
+ assert.deepEqual(wordDifferences('bardak','bayrak'),{expected:{prefix:'ba',difference:'rd',suffix:'ak'},actual:{prefix:'ba',difference:'yr',suffix:'ak'}});
+ assert.deepEqual(wordDifferences('kalem','kale'),{expected:{prefix:'kale',difference:'m',suffix:''},actual:{prefix:'kale',difference:'',suffix:''}});
+ assert.equal(wordDifferences('çiçek','çiçek').expected.difference,'');
+ assert.equal(wordDifferences('kitap','kitaplar').actual.difference,'lar');
+});

@@ -5,3 +5,6 @@ order: target ve parts (sırayla doğru heceler); uygulama sırasını karışt�
 write: target (tek Türkçe sözcük).
 observe: stimulus (yetişkinle okunacak metin; puanlanmaz).
 Paket başına etkinlik kimliği benzersiz olmalı. Schema değişirse yeni sürüm ve geçiş fonksiyonları eklenir. İçerik sürümü değiştiğinde yeni paket kimliği kullanın. Kalite inceleme bilgisi opsiyonel metadata.
+
+## v0.2.0 kalite katmanı
+Şema 1.0 ve etkinlik kimlikleri korunur. content/catalog.json yerleşik paketleri listeler; paket kimlikleri ve etkinlik sayısı yüklemede denetlenir. qualityReview ve skillTags isteğe bağlı alanlardır. localReview yetişkinin uygulama içi paket incelemesini kabul ettiğini gösterir, uzman doğrulaması değildir. Yeni paketlerde yapısal hata, hedef-doğru cevap uyuşmazlığı, kesin soru tekrarı engellenir. Benzer hedef, sınırlı sözcük listesinde bulunmama, hece önerisi ve noktalama inceleme uyarısıdır. Yazım/bağlam ve sınıf düzeyi için insan denetimi gerekir. Bilinen sözcüklerin sınırlı listesi TDK sözlüğü değildir; dilbilgisel çekimli sözcükler ayrıca incelenir. Hayalî sözcükler ayrı alandır.

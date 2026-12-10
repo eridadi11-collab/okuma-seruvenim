@@ -1,0 +1,690 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "os-pilot-002",
+  "title": "Keşif Paketi 01",
+  "grade": 2,
+  "description": "40 özgün örnek etkinlik; editoryal taslak, uzman incelemesi bekliyor.",
+  "qualityReview": {
+    "linguisticReview": "editorial-draft",
+    "pedagogicalReview": "pending",
+    "references": [
+      "https://yazim.tdk.gov.tr/content",
+      "https://tymm.meb.gov.tr/ogretim-programlari/ilkokul-turkce-dersi/3"
+    ]
+  },
+  "activities": [
+    {
+      "id": "p001",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "çanta",
+      "options": [
+        "çanta",
+        "çantalar",
+        "çantamız"
+      ],
+      "answer": 0,
+      "feedback": "Sözcüğün bütün harflerini kontrol et: çanta.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "p002",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "sandalye",
+      "options": [
+        "sandalyeler",
+        "sandalye",
+        "salıncak"
+      ],
+      "answer": 1,
+      "feedback": "Sözcüğün bütün harflerini kontrol et: sandalye.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "p003",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "kaşığım",
+      "options": [
+        "kaşık",
+        "kaşığım",
+        "kayık"
+      ],
+      "answer": 1,
+      "feedback": "Sözcüğün bütün harflerini kontrol et: kaşığım.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "p004",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "gözlükler",
+      "options": [
+        "gözler",
+        "gözlükler",
+        "gözlük"
+      ],
+      "answer": 1,
+      "feedback": "Sözcüğün bütün harflerini kontrol et: gözlükler.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "p005",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 1,
+      "prompt": "Heceleri doğru sıraya diz. Sözcüğü sesli oku.",
+      "target": "limon",
+      "parts": [
+        "li",
+        "mon"
+      ],
+      "feedback": "Sözcüğün doğru biçimi: limon.",
+      "skillTags": [
+        "heceleme"
+      ]
+    },
+    {
+      "id": "p006",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 2,
+      "prompt": "Heceleri doğru sıraya diz. Sözcüğü sesli oku.",
+      "target": "karınca",
+      "parts": [
+        "ka",
+        "rın",
+        "ca"
+      ],
+      "feedback": "Sözcüğün doğru biçimi: karınca.",
+      "skillTags": [
+        "heceleme"
+      ]
+    },
+    {
+      "id": "p007",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 3,
+      "prompt": "Heceleri doğru sıraya diz. Sözcüğü sesli oku.",
+      "target": "salatalık",
+      "parts": [
+        "sa",
+        "la",
+        "ta",
+        "lık"
+      ],
+      "feedback": "Sözcüğün doğru biçimi: salatalık.",
+      "skillTags": [
+        "heceleme"
+      ]
+    },
+    {
+      "id": "p008",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 4,
+      "prompt": "Heceleri doğru sıraya diz. Sözcüğü sesli oku.",
+      "target": "sandalyeler",
+      "parts": [
+        "san",
+        "dal",
+        "ye",
+        "ler"
+      ],
+      "feedback": "Sözcüğün doğru biçimi: sandalyeler.",
+      "skillTags": [
+        "heceleme"
+      ]
+    },
+    {
+      "id": "p009",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi oku.",
+      "stimulus": "züp",
+      "options": [
+        "züp",
+        "züf",
+        "züv"
+      ],
+      "answer": 0,
+      "feedback": "Hayalî sözcüğün her harfini sırayla oku.",
+      "skillTags": [
+        "tahmin-etmeden-okuma"
+      ]
+    },
+    {
+      "id": "p010",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi oku.",
+      "stimulus": "nöfik",
+      "options": [
+        "nöfik",
+        "nökip",
+        "nöfit"
+      ],
+      "answer": 0,
+      "feedback": "Hayalî sözcüğün her harfini sırayla oku.",
+      "skillTags": [
+        "tahmin-etmeden-okuma"
+      ]
+    },
+    {
+      "id": "p011",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi oku.",
+      "stimulus": "püvok",
+      "options": [
+        "püvop",
+        "püvok",
+        "püvot"
+      ],
+      "answer": 1,
+      "feedback": "Hayalî sözcüğün her harfini sırayla oku.",
+      "skillTags": [
+        "tahmin-etmeden-okuma"
+      ]
+    },
+    {
+      "id": "p012",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi oku.",
+      "stimulus": "lümeka",
+      "options": [
+        "lüneka",
+        "lümeka",
+        "lümake"
+      ],
+      "answer": 1,
+      "feedback": "Hayalî sözcüğün her harfini sırayla oku.",
+      "skillTags": [
+        "tahmin-etmeden-okuma"
+      ]
+    },
+    {
+      "id": "p013",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "defter + ler",
+      "options": [
+        "defter",
+        "defterler",
+        "defterimiz"
+      ],
+      "answer": 1,
+      "feedback": "Bütün parçaları birleştir: defterler.",
+      "skillTags": [
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "p014",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "yağmur + luk",
+      "options": [
+        "yağmurlar",
+        "yağmurluk",
+        "yağmur"
+      ],
+      "answer": 1,
+      "feedback": "Bütün parçaları birleştir: yağmurluk.",
+      "skillTags": [
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "p015",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "orman + dan",
+      "options": [
+        "ormanda",
+        "orman",
+        "ormandan"
+      ],
+      "answer": 2,
+      "feedback": "Bütün parçaları birleştir: ormandan.",
+      "skillTags": [
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "p016",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "yol + lar + ımız",
+      "options": [
+        "yolcu",
+        "yollarımız",
+        "yollar"
+      ],
+      "answer": 1,
+      "feedback": "Bütün parçaları birleştir: yollarımız.",
+      "skillTags": [
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "p017",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Nil kaç defter koydu?",
+      "stimulus": "Nil çantasına iki defter koydu.",
+      "options": [
+        "Bir",
+        "İki",
+        "Üç"
+      ],
+      "answer": 1,
+      "feedback": "Cümlede iki yazıyor.",
+      "skillTags": [
+        "cümle-anlamı"
+      ]
+    },
+    {
+      "id": "p018",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Kuş nerede duruyordu?",
+      "stimulus": "Kuş, ağacın altında değil, üstünde duruyordu.",
+      "options": [
+        "Ağacın altında",
+        "Ağacın yanında",
+        "Ağacın üstünde"
+      ],
+      "answer": 2,
+      "feedback": "Değil sözcüğü ilk konumu olumsuzlar.",
+      "skillTags": [
+        "cümle-anlamı"
+      ]
+    },
+    {
+      "id": "p019",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Can ne zaman dışarı çıkmadı?",
+      "stimulus": "Can, yağmur durmadan dışarı çıkmadı.",
+      "options": [
+        "Yağmur sürerken",
+        "Güneş açınca",
+        "Öğle yemeğinden sonra"
+      ],
+      "answer": 0,
+      "feedback": "Cümle, yağmurun durmasını beklediğini anlatıyor.",
+      "skillTags": [
+        "cümle-anlamı"
+      ]
+    },
+    {
+      "id": "p020",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Defne hangisini kendisi aldı?",
+      "stimulus": "Defne ablasına kitabı verdi, kalemi ise kendisi aldı.",
+      "options": [
+        "Kitabı",
+        "Kalemi",
+        "Defteri"
+      ],
+      "answer": 1,
+      "feedback": "Cümlenin ikinci bölümünde kalemden söz ediliyor.",
+      "skillTags": [
+        "cümle-anlamı"
+      ]
+    },
+    {
+      "id": "p021",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Aras kedinin yanına ne koydu?",
+      "stimulus": "Aras bahçede üşüyen bir kedi gördü. Kedinin yanına eski bir minder koydu.",
+      "options": [
+        "Minder",
+        "Top",
+        "Saksı"
+      ],
+      "answer": 0,
+      "feedback": "İkinci cümlede minder yazıyor.",
+      "skillTags": [
+        "metinden-kanıt"
+      ]
+    },
+    {
+      "id": "p022",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Duru resmi neden yaptı?",
+      "stimulus": "Duru, arkadaşına vermek için bir resim yaptı. Resmi bir zarfa koydu.",
+      "options": [
+        "Duvara asmak için",
+        "Arkadaşına vermek için",
+        "Kendine saklamak için"
+      ],
+      "answer": 1,
+      "feedback": "İlk cümle resmin yapılma amacını açıklıyor.",
+      "skillTags": [
+        "metinden-kanıt"
+      ]
+    },
+    {
+      "id": "p023",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Mina’nın davranışı neyi gösterir?",
+      "stimulus": "Mina eve dönerken kaldırımda bir anahtar gördü. Anahtarı okulun güvenlik görevlisine teslim etti.",
+      "options": [
+        "Bulduğu eşyayı sahiplenmeyi",
+        "Eşyaları saklamayı",
+        "Bulduğu eşyanın sahibine ulaşmasını istemeyi"
+      ],
+      "answer": 2,
+      "feedback": "Anahtarı görevliye teslim etmesi bu çıkarımı destekler.",
+      "skillTags": [
+        "metinden-kanıt"
+      ]
+    },
+    {
+      "id": "p024",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Ali lastiği şişirmeden hemen önce ne yaptı?",
+      "stimulus": "Ali bisikletinin lastiğinin indiğini fark etti. Önce pompayı aldı, sonra lastiği şişirdi. Bisikletini bahçede sürdü.",
+      "options": [
+        "Bahçede bisiklet sürdü.",
+        "Pompayı aldı.",
+        "Bisikletini yıkadı."
+      ],
+      "answer": 1,
+      "feedback": "Önce ve sonra sözcükleri olayların sırasını gösteriyor.",
+      "skillTags": [
+        "metinden-kanıt"
+      ]
+    },
+    {
+      "id": "p025",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Ada neyi gökyüzüne yükseltti?",
+      "stimulus": "Kırmızı Uçurtma\nAda parka gitti. Rüzgâr hafifçe esiyordu. Uçurtmasını açtı ve gökyüzüne yükseltti.",
+      "options": [
+        "Uçurtmasını",
+        "Balonunu",
+        "Topunu"
+      ],
+      "answer": 0,
+      "feedback": "Son cümlede uçurtma yazıyor.",
+      "skillTags": [
+        "okuduğunu-anlama"
+      ]
+    },
+    {
+      "id": "p026",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Emir neden başka bir odaya geçti?",
+      "stimulus": "Sessiz Köşe\nEmir evde kitap okumak istedi. Televizyon açıktı. Kitabını alıp sessiz bir odaya geçti. Orada rahatça okudu.",
+      "options": [
+        "Oyun oynamak için",
+        "Rahatça kitap okumak için",
+        "Televizyon izlemek için"
+      ],
+      "answer": 1,
+      "feedback": "Metinde sessiz bir odaya geçtiği ve rahatça okuduğu belirtiliyor.",
+      "skillTags": [
+        "okuduğunu-anlama"
+      ]
+    },
+    {
+      "id": "p027",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Eylül ilk olarak ne yaptı?",
+      "stimulus": "Kırılan Dal\nOkul bahçesinde küçük bir dal kırıldı. Eylül dalı gördüğünde öğretmenine haber verdi. Öğretmeni ağacı kontrol etti. Eylül daha sonra bahçıvanın ağaca destek olduğunu gördü.",
+      "options": [
+        "Bahçıvanı izledi.",
+        "Ağacı suladı.",
+        "Öğretmenine haber verdi."
+      ],
+      "answer": 2,
+      "feedback": "İkinci cümle Eylül’ün ilk davranışını anlatıyor.",
+      "skillTags": [
+        "okuduğunu-anlama"
+      ]
+    },
+    {
+      "id": "p028",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Metnin ana düşüncesi hangisidir?",
+      "stimulus": "Birlikte Başardık\nOzan ve arkadaşları bir kâğıt köprü yaptı. İlk denemede köprü çöktü. Ozan daha kalın kâğıt kullanmayı önerdi. Arkadaşları köprünün altına destek koydu. Yeni köprü küçük bir oyuncağı taşıdı.",
+      "options": [
+        "Köprüler yalnızca taştan yapılır.",
+        "Birlikte çalışmak ve yeniden denemek sorunları çözebilir.",
+        "Oyuncaklar çok ağırdır."
+      ],
+      "answer": 1,
+      "feedback": "Çocuklar birlikte çözüm bulup yeniden denediler.",
+      "skillTags": [
+        "okuduğunu-anlama"
+      ]
+    },
+    {
+      "id": "p029",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 1,
+      "prompt": "Sözcüğü dikkatlice incele. Gizledikten sonra yaz.",
+      "target": "kapı",
+      "feedback": "Doğru yazılış: kapı.",
+      "skillTags": [
+        "sözcük-bütünlüğü"
+      ]
+    },
+    {
+      "id": "p030",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 2,
+      "prompt": "Sözcüğü dikkatlice incele. Gizledikten sonra yaz.",
+      "target": "yağmurluk",
+      "feedback": "Doğru yazılış: yağmurluk.",
+      "skillTags": [
+        "sözcük-bütünlüğü"
+      ]
+    },
+    {
+      "id": "p031",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 3,
+      "prompt": "Sözcüğü dikkatlice incele. Gizledikten sonra yaz.",
+      "target": "yastığım",
+      "feedback": "Doğru yazılış: yastığım.",
+      "skillTags": [
+        "sözcük-bütünlüğü"
+      ]
+    },
+    {
+      "id": "p032",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 4,
+      "prompt": "Sözcüğü dikkatlice incele. Gizledikten sonra yaz.",
+      "target": "sandalyeler",
+      "feedback": "Doğru yazılış: sandalyeler.",
+      "skillTags": [
+        "sözcük-bütünlüğü"
+      ]
+    },
+    {
+      "id": "p033",
+      "module": "fluency",
+      "type": "observe",
+      "difficulty": 1,
+      "prompt": "Metni sesli oku. Bir yetişkin okuma gözlemini kaydetsin.",
+      "stimulus": "Kedi pencerenin önünde oturuyordu. Bir kuş ağacın dalına kondu. Kedi kuşu sessizce izledi.",
+      "skillTags": [
+        "yetişkin-gözlemi"
+      ]
+    },
+    {
+      "id": "p034",
+      "module": "fluency",
+      "type": "observe",
+      "difficulty": 2,
+      "prompt": "Metni sesli oku. Bir yetişkin okuma gözlemini kaydetsin.",
+      "stimulus": "Mert, sabah çantasını hazırladı. Defterlerini ve kitaplarını yerleştirdi. Kahvaltıdan sonra kardeşiyle birlikte okula yürüdü.",
+      "skillTags": [
+        "yetişkin-gözlemi"
+      ]
+    },
+    {
+      "id": "p035",
+      "module": "fluency",
+      "type": "observe",
+      "difficulty": 3,
+      "prompt": "Metni sesli oku. Bir yetişkin okuma gözlemini kaydetsin.",
+      "stimulus": "Bahçedeki küçük karınca bir yaprak taşıyordu. Yağmur başlayınca yaprağın altında durdu. Yağmur dinince yuvasına doğru yürümeye devam etti.",
+      "skillTags": [
+        "yetişkin-gözlemi"
+      ]
+    },
+    {
+      "id": "p036",
+      "module": "fluency",
+      "type": "observe",
+      "difficulty": 4,
+      "prompt": "Metni sesli oku. Bir yetişkin okuma gözlemini kaydetsin.",
+      "stimulus": "Elif, kütüphaneden aldığı kitabı hafta boyunca okudu. Kitapta ormandaki hayvanların birbirine nasıl yardım ettiği anlatılıyordu. Elif en sevdiği bölümü annesine anlattı. Sonra kitabını dikkatle çantasına koydu.",
+      "skillTags": [
+        "yetişkin-gözlemi"
+      ]
+    },
+    {
+      "id": "p037",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Ece hangi davranışı gösterdi?",
+      "stimulus": "Ece, sınıfta kalemi olmayan arkadaşına kendi kalemlerinden birini verdi.",
+      "options": [
+        "Paylaşma",
+        "Savurganlık",
+        "Unutkanlık"
+      ],
+      "answer": 0,
+      "feedback": "Ece kalemini arkadaşıyla paylaştı.",
+      "themeId": 1,
+      "skillTags": [
+        "metinden-kanıt"
+      ]
+    },
+    {
+      "id": "p038",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Deniz ne yaptı?",
+      "stimulus": "Kışın bazı kuşlar yiyecek bulmakta zorlanır. Deniz pencerenin önüne bir kap yem koydu.",
+      "options": [
+        "Kuşları kovaladı.",
+        "Kuşlar için yem koydu.",
+        "Pencereyi boyadı."
+      ],
+      "answer": 1,
+      "feedback": "Son cümlede yem koyduğu anlatılıyor.",
+      "themeId": 3,
+      "skillTags": [
+        "metinden-kanıt"
+      ]
+    },
+    {
+      "id": "p039",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Ada neyi zamanında yapar?",
+      "stimulus": "Ada her hafta okul kütüphanesinden bir kitap alır. Okuduğu kitabı zamanında geri verir.",
+      "options": [
+        "Kitabını geri verir.",
+        "Bahçeyi sular.",
+        "Resim çizer."
+      ],
+      "answer": 0,
+      "feedback": "İkinci cümle kitabı geri verdiğini anlatıyor.",
+      "themeId": 4,
+      "skillTags": [
+        "metinden-kanıt"
+      ]
+    },
+    {
+      "id": "p040",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Bu sınıfta hangi davranışa önem veriliyor?",
+      "stimulus": "Sınıf, bahçeye yeni bir oyun alanı yapılmasını tartıştı. Her çocuk sırayla düşüncesini anlattı. Öğretmen hepsini dinledi.",
+      "options": [
+        "Söz kesmeye",
+        "Bir kişinin her şeye karar vermesine",
+        "Herkesin düşüncesini ifade etmesine"
+      ],
+      "answer": 2,
+      "feedback": "Her çocuk sırayla konuştu ve dinlendi.",
+      "themeId": 8,
+      "skillTags": [
+        "metinden-kanıt"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
-export const vowels='aeıioöuü';
+export const vowels='aeıioöuüâîû';
 export const trLower=s=>String(s).normalize('NFC').toLocaleLowerCase('tr-TR');
 export const normalizeAnswer=s=>trLower(s).trim().replace(/\s+/g,' ');
-export function isTurkishWordShape(s){return /^[abcçdefgğhıijklmnoöprsştuüvyz]+$/u.test(trLower(s))}
+export function isTurkishWordShape(s){return /^[aâbcçdefgğhıiîjklmnoöprsştuûüvyz]+$/u.test(trLower(s))}
 // Yalnızca düzenli, tek sözcüklü Türkçe biçimler için öneri. Sözlük doğrulaması değildir.
 export function suggestSyllables(word){
  const w=trLower(word); if(!isTurkishWordShape(w))return null;

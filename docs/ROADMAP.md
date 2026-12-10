@@ -6,3 +6,8 @@
 - v0.5: erişilebilirlik ve daha güçlü öğretmen raporu, profil/şema geçiş testleri.
 - v0.9: öğretmen kontrollü pilot, uzman denetimi, kullanıcı geribildirimi.
 - v1.0: doğrulanmış kararlı ürün. Mikrofon ve kamera kapsam dışı.
+
+## Güncel ara sürümler
+- v0.2.0: katalog ve 5 düzeyli seçim, kalite raporu, 40 yeni örnek etkinlik.
+- v0.2.1: 600 etkinlik hedefi ve belgelenmiş insan denetimi.
+- v0.2.2: bağımsız paket güncelleme/senkronizasyonu.

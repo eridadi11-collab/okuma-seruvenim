@@ -10,3 +10,9 @@ Statik, bağımsız, derleme gerektirmeyen ES module PWA. `src/core` uygulama ak
 - Haricî bağımlılık ve uzaktan veri işleme yok.
 
 - Veli erişim katmanı: parent.js, 6 haneli PIN için tuzlu PBKDF2-SHA256; cihaz içi, aşılabilir arayüz engelidir. Veli oturumu bellek içindedir, sekme gizlenmesinde veya 5 dakika işlemsizlikte kapanır.
+
+- achievements.js: profil olaylarından türetilen 12 kişisel rozet ve öğrenci Serüvenim ekranı. Yetişkin gözlemleri ve süre rozet hesaplamasına dahil değildir. Eski kayıtlarla uyumlu, veri tabanı geçişi gerekmez.
+
+v0.1.5: görsel simgeler ve çalışma grupları arayüz katmanındadır; modül kimlikleri değişmez. feedback.js sözcük farklılıklarını ve tek ilk-yanıt kaydını yönetir. Öğretici tekrar oturum içidir ve geçmiş olay modelini değiştirmez.
+
+v0.2.0: quality.js, catalog.js ve progress.js bağımsız motorlardır. Katalog yerleşik paketleri listeler. Kalite denetimi ve veli yerel onayı paketi eklemeden çalışır. Tarihsel olaylar aynı etkinlik UID üzerinden okunur; daha önceki paket ve profil kayıtları silinmez.
