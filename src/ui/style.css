@@ -185,8 +185,6 @@ main{padding-bottom:112px}
 .profile-menu summary{list-style:none;cursor:pointer;min-height:48px;padding:10px 12px;max-width:100%;white-space:nowrap}
 .profile-menu summary::-webkit-details-marker{display:none}
 .profile-menu summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.notification-dot{font-size:22px!important;line-height:1;color:var(--accent)}
-.notification-dot[hidden]{display:none}
 .profile-dropdown{position:absolute;right:0;top:calc(100% + 8px);width:min(380px,calc(100vw - 28px));max-height:calc(78dvh - 12px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--border);border-radius:16px;padding:14px;background:var(--panel);box-shadow:0 12px 35px #0003;z-index:15}
 .profile-menu-links{display:flex;flex-wrap:wrap;gap:5px}.profile-menu-links button{flex:1;font-size:13px;padding:8px}
 .notification-list{display:grid;gap:7px}
@@ -202,3 +200,15 @@ main{padding-bottom:112px}
 html:has(.session-actions){scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 @media(max-width:540px){.session-actions{gap:7px}.session-actions button{font-size:15px;min-height:52px}.session-panel .feedback{padding:10px}.profile-menu summary{padding:8px}}
 @media(max-height:600px) and (orientation:landscape){.session-actions{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}.session-actions button{min-height:48px}.in-session main:has(.session-actions){padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
+
+/* v0.2.4 — readable, theme-aware profile pill with a high-contrast notification count. */
+.profile-menu .profile-btn{position:relative;gap:8px;padding:8px 12px 8px 8px;border:1px solid var(--border);border-radius:999px;background:linear-gradient(125deg,var(--panel),var(--soft));box-shadow:0 3px 9px #0001;transition:box-shadow .18s,border-color .18s}
+.profile-menu .profile-btn:hover,.profile-menu[open] .profile-btn{border-color:var(--accent);box-shadow:0 3px 12px #0002}
+.profile-btn .profile-avatar{flex:none;display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--panel);border:1px solid var(--border);font-size:20px;overflow:visible}
+.profile-btn .profile-name{font-size:14px;letter-spacing:.01em;font-weight:800;color:var(--text);text-shadow:0 1px 0 var(--panel)}
+.profile-btn .profile-chevron{font-size:15px;color:var(--muted);flex:none}
+.profile-btn .notification-counter{position:absolute;top:-7px;right:-4px;display:flex;gap:3px;align-items:center;justify-content:center;min-width:34px;max-width:none;min-height:23px;padding:2px 6px;background:#a61938;color:#fff;border:2px solid var(--panel);border-radius:999px;box-shadow:0 2px 5px #0003;overflow:visible;font-size:11px;font-weight:850;line-height:1}
+.profile-btn .notification-counter[hidden]{display:none}
+.notification-counter .ui-icon{width:13px;height:13px;flex:none}
+.notification-counter .notification-number{max-width:none;color:inherit;overflow:visible;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.profile-menu .profile-btn{gap:5px;padding:7px 9px 7px 6px}.profile-btn .profile-name{max-width:78px;font-size:13px}.profile-btn .profile-avatar{width:28px;height:28px;font-size:18px}.profile-btn .profile-chevron{font-size:12px}}

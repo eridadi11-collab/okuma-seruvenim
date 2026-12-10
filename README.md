@@ -1,4 +1,4 @@
-# OKUMA SERÜVENİM · v0.2.3
+# OKUMA SERÜVENİM · v0.2.4
 **Her sözcük, yeni bir keşif.** Türkçede doğru ve anlayarak okumaya odaklanan, NOVA-07'den bağımsız deneysel eğitim platformu. İlk hedef 2. sınıf. TYMM temaları destekleyici içerik çerçevesidir.
 
 ## İlk çalıştırma
@@ -31,3 +31,6 @@ Veli → Profil, paket ve yedekleme yönetimi → Yedekleme ve aktarım. Yeni ye
 
 ## v0.2.3 — Güvenli profil yönetimi ve bildirimler
 Profil silmek için veli modu, ilk onay, doğru veli PIN’i ve son onay gerekir. Kalıcı kayıt yazımı başarılı olmadan bellek durumu değiştirilmez. Sağ üst profil menüsü son 12 bildirimi, profil değiştirme, ayarlar ve Serüvenim kısayollarını gösterir. Yeni bildirim noktası açıldığında okunmuş sayılır. Tüm bildirimler ekranında daha eski kayıtlar görülebilir; rozetler ilgili karta, çalışma kayıtları ilgili takvim gününe bağlanır. Eski dijital/gözlem olaylarından geçmiş bildirimleri oluşturulur; tamamlanan serüvenlerin özeti bu sürümden itibaren kaydedilir. Yanıt sonrası alt eylem çubuğu görünür kalır; uzun metin gerektiğinde kaydırılabilir.
+
+## v0.2.4 — Bildirim merkezi
+Soru ve gözlem bazlı bildirimler kaldırıldı; yeni bildirimler yalnızca tamamlanmış serüven ve kazanılmış rozet için gösterilir. Sağ üst profil kartında kontrastlı zil ve bekleyen bildirim sayısı vardır. Menü açmak sayıyı değiştirmez; bildirimin bağlantısı başarıyla açıldığında o kayıt listeden kalkar. Rozetler ilgili koleksiyon kartına, serüvenler ilgili konuya özel tamamlanma özetine gider. Açılan bildirim kimlikleri profil bazlı saklanır ve şifreli yedeğe dahildir; gelişim geçmişi silinmez. Önceki sürümdeki açılmış menüler, tek tek tüketilmiş bildirim bilgisi içermediği için eski rozet ve serüvenler ilk geçişte listelenebilir.

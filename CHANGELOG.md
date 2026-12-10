@@ -1,4 +1,9 @@
 # Değişiklikler
+## 0.2.4
+- Tek soru/gözlem bildirimleri kaldırıldı; yalnız tamamlanan serüvenler ve kazanılan rozetler bildirilir.
+- Tıklanan bildirim listeden düşer, kalıcı profil bazlı sayaç azalır; kayıtlar korunur.
+- Serüvenler konuya özel ayrıntı sayfasına, rozetler ilgili karta yönlenir.
+- Temaya uyumlu profil adı, kontrastlı zil ve sayısal bildirim rozeti.
 ## 0.2.3
 - Profil silmede ilk onay, veli PIN doğrulaması, ikinci onay ve işlemsel kayıt.
 - Sağ üst profil menüsü, profil bazlı kronolojik bildirimler, okunmamış işareti, ilgili rozet/takvim bağlantıları.

@@ -10,6 +10,7 @@ export function validateBackup(b){
  if(!p||typeof p.id!=='string'||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.length>40||p.grade!==2||!Array.isArray(p.events)||p.events.length>100000){errors.push('Profil kaydı geçersiz.');continue}
  ids.add(p.id);
  if(p.notificationsSeenAt!==undefined&&p.notificationsSeenAt!==null&&(!Number.isFinite(Date.parse(p.notificationsSeenAt))||typeof p.notificationsSeenAt!=='string'))errors.push('Bildirim okuma kaydı geçersiz.');
+ if(p.dismissedNotificationIds!==undefined&&(!Array.isArray(p.dismissedNotificationIds)||p.dismissedNotificationIds.length>100012||p.dismissedNotificationIds.some(id=>typeof id!=='string'||! /^(badge|session)-.{1,200}$/.test(id))))errors.push('Açılan bildirim kaydı geçersiz.');
  if(p.completedSessions!==undefined&&(!Array.isArray(p.completedSessions)||p.completedSessions.length>100000||p.completedSessions.some(x=>!x||typeof x.id!=='string'||typeof x.at!=='string'||!Number.isFinite(Date.parse(x.at))||!MODULES.some(m=>m.id===x.module)||!Number.isInteger(x.completed)||x.completed<1||x.completed>6)))errors.push('Serüven geçmişi geçersiz.');
 
  const x=p.settings||{};

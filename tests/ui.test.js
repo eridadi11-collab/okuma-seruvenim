@@ -26,7 +26,7 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
  (async()=>{
  starter=starterData;builtinPackages=[starter,pilotData];dbAvailable=false;const profile=newProfile('Test');state.profiles.push(profile);state.activeId=profile.id;
  render();assert.ok(main.textContent.includes('Keşif alanlarım'));
- assert.ok(header.textContent.includes('v0.2.3'));
+ assert.ok(header.textContent.includes('v0.2.4'));
  openGroup('meaning');assert.ok(main.textContent.includes('Hikâye Serüveni'));assert.ok(!main.textContent.includes('Kelime Dedektifi'));
  nav('modules');for(const m of MODULES)assert.ok(main.textContent.includes(m.title));
  startModule('word');assert.ok(main.textContent.includes('HEDEF SÖZCÜK'));
@@ -41,7 +41,14 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
  nav('settings');assert.ok(main.textContent.includes('Tema ön izlemesi'));assert.ok(main.textContent.includes('48 seçenek'));assert.ok(main.textContent.includes('Güncellemeleri kontrol et'));assert.ok(!header.textContent.includes('Güncelle'));updateStatus={ready:true,checking:false,applying:false};render();assert.ok(header.textContent.includes('Güncelle'));startModule('word');assert.ok(!header.textContent.includes('Güncelle'));nav('settings');
  nav('parent');assert.ok(main.textContent.includes('Veli PIN’i oluşturun'));parentUnlocked=true;render();
  assert.ok(main.textContent.includes('Veli paneli'));view='progress';render();assert.ok(main.textContent.includes('Gelişim analizi'));view='manage';render();assert.ok(main.textContent.includes('İçerik kütüphanesi'));assert.ok(main.textContent.includes('Şifreli yedek indir'));assert.ok(main.textContent.includes('107'));pendingImport={pkg:pilotData,report:auditContent(pilotData,installedPackages()),inspect:false};render();assert.ok(!main.textContent.includes('İnceledim, paketi yükle'));
- pendingImport=null;nav('home');startModule('word');for(let i=0;i<session.list.length;i++){const a=session.list[i];submitDigital(true,a.answer,{response:a.options[a.answer]});next()}assert.equal(profile.completedSessions.length,1);assert.equal(profile.completedSessions[0].completed,6);nav('notifications');assert.ok(main.textContent.includes('Bildirimler'));assert.ok(main.textContent.includes('Etkinlik tamamlandı'));
+ pendingImport=null;nav('home');startModule('word');for(let i=0;i<session.list.length;i++){const a=session.list[i];submitDigital(true,a.answer,{response:a.options[a.answer]});assert.equal(notificationFeed(profile).filter(n=>n.type==='session').length,0);next()}next();assert.equal(profile.completedSessions.length,1);assert.equal(profile.completedSessions[0].completed,6);
+ nav('notifications');assert.ok(main.textContent.includes('Bildirimler'));assert.ok(!main.textContent.includes('Etkinlik tamamlandı'));assert.ok(main.textContent.includes('Serüven tamamlandı'));
+ const beforeCount=notificationFeed(profile).length;const sessionNotice=notificationFeed(profile).find(n=>n.type==='session');
+ const menu=header.children[0].children[1].children[1];menu.open=true;menu.listeners.toggle();assert.equal(notificationFeed(profile).length,beforeCount);
+ startModule('word');confirm=()=>false;openNotification(sessionNotice);assert.equal(view,'session');assert.equal(notificationFeed(profile).length,beforeCount);
+ confirm=()=>true;openNotification(sessionNotice);assert.equal(view,'session-detail');assert.ok(main.textContent.includes('Kelime Dedektifi'));assert.ok(main.textContent.includes('Serüven ayrıntısı'));assert.equal(notificationFeed(profile).length,beforeCount-1);assert.equal(profile.completedSessions.length,1);
+ nav('notifications');assert.ok(!main.textContent.includes('Serüven tamamlandı'));const badgeNotice=notificationFeed(profile).find(n=>n.type==='badge');openNotification(badgeNotice);assert.equal(view,'adventure');assert.ok(main.textContent.includes('Rozet koleksiyonum'));assert.equal(notificationFeed(profile).length,beforeCount-2);assert.ok(!notificationFeed(migrate(state).profiles[0]).some(n=>n.id===sessionNotice.id||n.id===badgeNotice.id));
+
  state.parentPin=await createParentPin('654321');parentUnlocked=true;view='manage';dbAvailable=true;let persisted=null;writeState=async v=>{persisted=structuredClone(v)};
  let confirms=0;confirm=()=>{confirms++;return false};beginProfileDelete(profile);assert.equal(view,'manage');assert.equal(state.profiles.length,1);
  confirm=()=>true;beginProfileDelete(profile);assert.equal(view,'parent-delete');assert.ok(main.textContent.includes('Profil silme onayı'));

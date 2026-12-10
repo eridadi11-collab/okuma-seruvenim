@@ -9,3 +9,6 @@ Yeni dosya formatı okuma-seruvenim-encrypted-backup, version 1, kdf PBKDF2-SHA2
 
 ## v0.2.3 bildirim geçmişi
 Profilde isteğe bağlı completedSessions[] (id, at, module, completed: 1–6) ve notificationsSeenAt tarih alanı. Eski profillere boş geçmiş ve null okunma tarihi eklenir. Etkinlik ve rozet bildirimleri mevcut olaylardan türetilir; yeni serüven özetleri tamamlandığında ayrı kaydedilir. Şifreli yedek tüm bu alanları içerir. IndexedDB şema sürümü 1 korunur.
+
+## v0.2.4 bildirim tüketimi
+Profilde isteğe bağlı dismissedNotificationIds[] alanı, tıklamayla başarıyla açılan badge-* ve session-* bildirimlerinin kalıcı kimliklerini saklar. Yeni bildirim sayısı filtrelenmiş listenin uzunluğudur; menü açmak tüketim sayılmaz. Önceki notificationsSeenAt alanı eski yedek uyumluluğu için kabul edilir, yeni sayaç bunu kullanmaz. Etkinlik ve gözlem olayları artık bildirim üretmez; öğrenme kayıtları korunur.
