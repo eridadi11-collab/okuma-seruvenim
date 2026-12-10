@@ -179,3 +179,26 @@ main{padding-bottom:112px}
 .journey-map-item{padding:10px 0;border-bottom:1px solid var(--border);display:grid;gap:8px}
 .journey-map-item:last-child{border-bottom:0}.journey-map-item>button{justify-self:end}
 @media(max-width:600px){.header-actions{gap:4px}.update-btn{padding:7px 9px;font-size:12px}.update-btn .ui-icon{width:14px;height:14px}.avatar-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.calendar-grid{gap:4px}.calendar-day{font-size:14px;min-height:48px}}
+
+/* v0.2.3 — profile menu and fixed session action dock */
+.profile-menu{position:relative;min-width:0}
+.profile-menu summary{list-style:none;cursor:pointer;min-height:48px;padding:10px 12px;max-width:100%;white-space:nowrap}
+.profile-menu summary::-webkit-details-marker{display:none}
+.profile-menu summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.notification-dot{font-size:22px!important;line-height:1;color:var(--accent)}
+.notification-dot[hidden]{display:none}
+.profile-dropdown{position:absolute;right:0;top:calc(100% + 8px);width:min(380px,calc(100vw - 28px));max-height:calc(78dvh - 12px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--border);border-radius:16px;padding:14px;background:var(--panel);box-shadow:0 12px 35px #0003;z-index:15}
+.profile-menu-links{display:flex;flex-wrap:wrap;gap:5px}.profile-menu-links button{flex:1;font-size:13px;padding:8px}
+.notification-list{display:grid;gap:7px}
+.notification-row{text-align:left;display:flex;gap:10px;align-items:center;padding:10px;min-width:0;width:100%}
+.event-icon{width:36px;height:36px;flex:none;display:grid;place-items:center;background:var(--soft);border-radius:10px;color:var(--text)}
+.event-icon svg{width:20px;height:20px}
+.event-copy{display:grid;gap:3px;min-width:0;flex:1;overflow-wrap:anywhere}
+.event-copy strong{font-size:14px}.event-copy small{font-size:12px;color:var(--muted);font-weight:500}.event-date{font-size:11px;color:var(--muted)}
+.notification-row>.ui-icon{width:16px;flex:none}
+.in-session main:has(.session-actions){padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.session-actions{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;background:var(--panel);border-top:1px solid var(--border);box-shadow:0 -6px 22px #0002;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));gap:10px}
+.session-actions button{min-height:54px;flex:1;max-width:420px;white-space:normal;padding:8px 12px}
+html:has(.session-actions){scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+@media(max-width:540px){.session-actions{gap:7px}.session-actions button{font-size:15px;min-height:52px}.session-panel .feedback{padding:10px}.profile-menu summary{padding:8px}}
+@media(max-height:600px) and (orientation:landscape){.session-actions{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}.session-actions button{min-height:48px}.in-session main:has(.session-actions){padding-bottom:calc(92px + env(safe-area-inset-bottom))}}

@@ -3,3 +3,9 @@ IndexedDB: okuma-seruvenim / state / app. version, activeId, profiles[], package
 
 ## Veli PIN’i (v0.1.3)
 Cihazda parentPin alanı; açık PIN saklanmaz, sadece tuz ve türetilmiş özet. Eski v1 verilerinde varsayılan null. PIN yedeğe dahil edilmez, geri yükleme cihazın mevcut PIN’ini korur. Unutulan PIN’i sunucu üzerinden sıfırlamak mümkün değildir. Verilerinizi düzenli yedekleyin.
+
+## v0.2.2 yedek zarfı
+Yeni dosya formatı okuma-seruvenim-encrypted-backup, version 1, kdf PBKDF2-SHA256, iterations 600000, cipher AES-256-GCM, salt (16 bayt), iv (12 bayt), ciphertext (Base64, GCM etiketi dahil). Başlık AAD olarak doğrulanır. İçeride önceki version 1 yedek formatı bulunur; parentPin dışarıda bırakılır. Anahtar/parola kalıcı olarak saklanmaz. 20 MiB açık içerik ve 28 MiB dosya üst sınırı vardır. Eski açık yedeklerde açık uyarı verilir.
+
+## v0.2.3 bildirim geçmişi
+Profilde isteğe bağlı completedSessions[] (id, at, module, completed: 1–6) ve notificationsSeenAt tarih alanı. Eski profillere boş geçmiş ve null okunma tarihi eklenir. Etkinlik ve rozet bildirimleri mevcut olaylardan türetilir; yeni serüven özetleri tamamlandığında ayrı kaydedilir. Şifreli yedek tüm bu alanları içerir. IndexedDB şema sürümü 1 korunur.

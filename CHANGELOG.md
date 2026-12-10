@@ -1,4 +1,14 @@
 # Değişiklikler
+## 0.2.3
+- Profil silmede ilk onay, veli PIN doğrulaması, ikinci onay ve işlemsel kayıt.
+- Sağ üst profil menüsü, profil bazlı kronolojik bildirimler, okunmamış işareti, ilgili rozet/takvim bağlantıları.
+- Etkinlik sonunda sabit alt eylem çubuğu; tekrar dene ve sonraki etkinlik erişilebilir.
+- Eski veri modeli sürümü, 107 etkinlik, 12 rozet, şifreli yedek uyumluluğu korunur.
+## 0.2.2
+- Varsayılan ve tek yeni yedek biçimi AES-256-GCM ile şifreli JSON.
+- PBKDF2-SHA256 600.000 tur, rastgele salt/IV, ayrı yedek parolası; yanlış parola, bozulma ve biçim denetimi.
+- Eski açık JSON yedeklerini uyarı ve onayla geri yükleme, mevcut cihaz PIN’ini koruma.
+- 107 içerik, 48 simge, 12 rozet ve IndexedDB şeması değişmedi.
 ## 0.2.1
 - İsteğe bağlı PWA sürüm güncellemesi; otomatik algılama, sağ üstte Güncelle ve ayarlarda elle kontrol.
 - 48 profil simgesi; ilk 8 indeks ve kayıtlar korunur.

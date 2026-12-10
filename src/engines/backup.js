@@ -9,6 +9,9 @@ export function validateBackup(b){
  for(const p of s.profiles){
  if(!p||typeof p.id!=='string'||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.length>40||p.grade!==2||!Array.isArray(p.events)||p.events.length>100000){errors.push('Profil kaydı geçersiz.');continue}
  ids.add(p.id);
+ if(p.notificationsSeenAt!==undefined&&p.notificationsSeenAt!==null&&(!Number.isFinite(Date.parse(p.notificationsSeenAt))||typeof p.notificationsSeenAt!=='string'))errors.push('Bildirim okuma kaydı geçersiz.');
+ if(p.completedSessions!==undefined&&(!Array.isArray(p.completedSessions)||p.completedSessions.length>100000||p.completedSessions.some(x=>!x||typeof x.id!=='string'||typeof x.at!=='string'||!Number.isFinite(Date.parse(x.at))||!MODULES.some(m=>m.id===x.module)||!Number.isInteger(x.completed)||x.completed<1||x.completed>6)))errors.push('Serüven geçmişi geçersiz.');
+
  const x=p.settings||{};
  if(!oneOf(x.mode,['system','light','dark'])||!oneOf(x.palette,PALETTES)||!Number.isInteger(x.avatar)||!AVATARS[x.avatar]||!oneOf(x.font,['normal','large','xlarge'])||!oneOf(x.line,['normal','wide','wider'])||!oneOf(x.spacing,['normal','wide'])||!oneOf(x.paper,['auto','cream','gray'])||typeof x.focus!=='boolean'||typeof x.reduceMotion!=='boolean')errors.push('Profil ayarları geçersiz.');
  for(const e of p.events){
