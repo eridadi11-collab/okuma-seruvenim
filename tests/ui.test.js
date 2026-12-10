@@ -28,13 +28,13 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
  (async()=>{
  starter=starterData;builtinPackages=[starter,pilotData];dbAvailable=false;const profile=newProfile('Test');state.profiles.push(profile);state.activeId=profile.id;
  render();assert.ok(main.textContent.includes('Keşif alanlarım'));
- assert.ok(header.textContent.includes('v0.2.8'));
+ assert.ok(header.textContent.includes('v0.2.9'));
  openGroup('meaning');assert.ok(main.textContent.includes('Hikâye Serüveni'));assert.ok(!main.textContent.includes('Kelime Dedektifi'));
  nav('modules');for(const m of MODULES)assert.ok(main.textContent.includes(m.title));
  startModule('word');assert.ok(main.textContent.includes('HEDEF SÖZCÜK'));assert.ok(main.textContent.includes('Adım 1 / 6'));assert.ok(main.textContent.includes('Sonraki adım'));
  const a=session.list[0],wrong=a.options.findIndex((_,i)=>i!==a.answer);
  const stablePanel=main.children[0].children[2],stableChoices=session.questionUI.choices,stableButton=stableChoices.children[0],stableDock=main.children[1],stableNext=session.questionUI.nextBtn,initialScroll=motion.scroll,initialFrames=motion.frames;
- assert.equal(stableNext.disabled,true);assert.equal(session.questionUI.retryBtn.hidden,true);assert.equal(stableDock.children[0],session.questionUI.feedbackSlot);assert.ok(!stablePanel.children.includes(session.questionUI.feedbackSlot));
+ assert.equal(stableNext.disabled,true);assert.ok(session.questionUI.workspace.className.includes('matching-workspace'));assert.ok(stableDock.className.includes('match-dock'));assert.equal(session.questionUI.retryBtn.hidden,true);assert.equal(stableDock.children[0],session.questionUI.feedbackSlot);assert.ok(!stablePanel.children.includes(session.questionUI.feedbackSlot));
 
  submitDigital(false,wrong,{response:a.options[wrong]});
  assert.ok(main.textContent.includes('Birlikte inceleyelim!'));assert.ok(main.textContent.includes('Tekrar dene'));

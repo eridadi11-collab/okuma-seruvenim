@@ -1,4 +1,4 @@
-# OKUMA SERÜVENİM · v0.2.8
+# OKUMA SERÜVENİM · v0.2.9
 **Her sözcük, yeni bir keşif.** Türkçede doğru ve anlayarak okumaya odaklanan, NOVA-07'den bağımsız deneysel eğitim platformu. İlk hedef 2. sınıf. TYMM temaları destekleyici içerik çerçevesidir.
 
 ## İlk çalıştırma
@@ -46,3 +46,6 @@ Modül → Serüven → Adım. Bir adım, serüvendeki bir soru veya görevdir. 
 
 ## v0.2.8 — Üst üste binmeyen çalışma ekranı
 Soru ve seçenekler kaydırılabilir ayrı bir üst bölgede, ayrıntılı geri bildirim ve sonraki adım düğmeleri ayrı iki alt bölgede tutulur. Geri bildirim alt çubuğun altında kalmaz; önceki yinelenen kısa durum bandı kaldırıldı. Cevap değiştiğinde bölgelerin yüksekliği korunur. Uzun açıklamalar kendi alanında kaydırılır; soru otomatik kaymaz.
+
+## v0.2.9 — Son şık görünürlüğü
+Çalışma ekranı artık soru alanını sınırlı bir iç kaydırma kutusuna sıkıştırmaz. Geri bildirim ve düğmeler sorudan sonra normal akışta kalır; dar veya kısa ekranda gerekirse sayfanın tamamı kaydırılır. Kelime Dedektifi ve Uzay Kelimeleri’nde kısa şıklar ekran genişliğine göre yan yana dizilir; hedef kartı ve çevresindeki boşluklar sıkılaştırılır. Kullanıcının okuma yazı boyutu korunur. Yanıt sonrası otomatik kaydırma yoktur.

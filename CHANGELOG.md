@@ -1,4 +1,7 @@
 # Değişiklikler
+## 0.2.9
+- Soru alanındaki yükseklik sınırı ve iç kırpılma kaldırıldı; son şıklar geri bildirimin önünde, normal belge akışında kalır.
+- Kelime Dedektifi ve Uzay Kelimeleri’nde daha az boşluk, genişliğe göre yan yana şıklar; okuma yazı boyutu korunur.
 ## 0.2.8
 - Tüm çalışma modüllerinde soru, ayrıntılı geri bildirim ve düğmeler ayrı, üst üste binmeyen bölgelerde.
 - Yanıt sonrası yinelenen kısa durum bandı kaldırıldı; geri bildirim ve sonraki adım aynı anda erişilebilir.

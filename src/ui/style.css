@@ -210,11 +210,11 @@ main{padding-bottom:112px}
 
 /* v0.2.8 — three non-overlapping regions: reading pane, feedback pane, actions.
    The two bottom regions reserve the same height before and after an answer. */
-html:has(.question-workspace){overflow-anchor:none}
-body.in-session:has(.question-workspace){height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+html:has(.question-workspace){overflow-anchor:none;scrollbar-gutter:stable}
+body.in-session:has(.question-workspace){min-height:100vh;min-height:100dvh;height:auto;overflow:visible;display:flex;flex-direction:column}
 body.in-session:has(.question-workspace)>header{flex:none}
-.in-session main:has(.question-workspace){display:grid;grid-template-rows:minmax(0,1fr) auto;flex:1;min-height:0;width:100%;max-width:900px;margin:0 auto;padding:0;overflow:hidden}
-.question-workspace{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;overflow-anchor:none;padding:16px 24px}
+.in-session main:has(.question-workspace){display:flex;flex-direction:column;flex:1 0 auto;min-height:0;width:100%;max-width:900px;margin:0 auto;padding:0;overflow:visible}
+.question-workspace{flex:1 0 auto;min-height:0;min-width:0;overflow:visible;overflow-anchor:none;padding:16px 24px}
 .question-workspace:focus-visible,.question-feedback-slot:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .question-body{min-width:0}
 .session-actions.question-dock{position:static;z-index:auto;display:grid;grid-template-rows:clamp(106px,16dvh,160px) 54px;flex:none;gap:7px;min-width:0;margin:0;padding:8px max(14px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));border-top:1px solid var(--border);background:var(--panel);box-shadow:0 -4px 14px #0001}
@@ -240,3 +240,38 @@ body.in-session:has(.question-workspace)>header{flex:none}
  .question-workspace{padding-block:8px 12px}
 }
 @media(max-height:400px){.session-actions.question-dock{grid-template-rows:74px 44px;gap:4px}.question-dock-buttons button{min-height:44px;max-height:44px}}
+
+
+/* v0.2.9 — no clipped last choice: question grows in normal document flow.
+   Short word options use available horizontal space; font settings remain intact. */
+.matching-workspace{padding-block:10px 12px}
+.matching-workspace .session-top .row{margin-bottom:5px;gap:5px}
+.matching-workspace .session-top .ghost{min-height:38px;padding:6px 10px}
+.matching-workspace .session-heading{margin:9px 0 5px}
+.matching-workspace .session-heading h2{margin:0}
+.matching-workspace .session-panel{padding:12px;gap:9px}
+.matching-workspace .instruction{line-height:1.35}
+.matching-workspace .target-card{padding:6px 10px 8px}
+.matching-workspace .target-label{padding-bottom:3px;font-size:12px}
+.matching-workspace .target-card .target-word{padding:4px 0;line-height:1.3}
+.matching-workspace .options-block{gap:6px;padding-top:0}
+.matching-workspace .options-label{margin-top:0}
+.matching-workspace .choices{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.matching-workspace .choices>.answer{min-height:52px;padding:6px 9px;line-height:1.25;grid-column:auto}
+.session-actions.match-dock{grid-template-rows:clamp(88px,12dvh,126px) 54px}
+@media(min-width:360px){
+ .matching-workspace.match-very-short .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .matching-workspace.match-very-short .choices>.answer:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(min-width:600px){
+ .matching-workspace .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .matching-workspace .choices>.answer:last-child:nth-child(odd){grid-column:1/-1}
+ .matching-workspace.match-short .choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .matching-workspace.match-short .choices>.answer:last-child:nth-child(odd){grid-column:auto}
+}
+@media(min-width:900px){
+ .matching-workspace .choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .matching-workspace .choices>.answer:last-child:nth-child(odd){grid-column:auto}
+}
+@media(max-height:600px) and (orientation:landscape){.session-actions.match-dock{grid-template-rows:84px 48px}}
+@media(max-height:400px){.session-actions.match-dock{grid-template-rows:74px 44px}}

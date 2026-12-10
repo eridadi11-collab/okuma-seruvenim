@@ -20,6 +20,6 @@ html=(root/'index.html').read_text()
 html=re.sub(r'<link rel="manifest"[^>]+>','',html)
 html=html.replace('./assets/icon.svg',icon).replace('<link rel="stylesheet" href="./src/ui/style.css">','<style>'+(root/'src/ui/style.css').read_text()+'</style>')
 html=html.replace('<script type="module" src="./src/core/main.js"></script>','<script type="module">\n'+js+'\n</script>')
-out=root.parent/'OKUMA_SERUVENIM_v0.2.8_Demo.html'
+out=root.parent/'OKUMA_SERUVENIM_v0.2.9_Demo.html'
 out.write_text(html)
 print(out)

@@ -163,10 +163,11 @@ function renderSession(){const pr=active(),m=MODULES.find(x=>x.id===session.modu
  const top=div('session-top',div('row between',button('← Çalışmalara dön',()=>nav('modules'),'ghost'),div('row',badge(session.newCount+' yeni · '+(session.list.length-session.newCount)+' pekiştirme'),badge('Adım '+(session.index+1)+' / '+session.list.length))),progressBar);
  const heading=div('row between session-heading',h('h2',{},uiIcon(m.id),m.title),a.themeId?badge(THEMES[a.themeId-1]):null);
  const body=activityBody(a,done),bodySlot=div('question-body',body),feedbackSlot=h('div',{class:'question-feedback-slot',tabindex:0,'aria-label':'Yanıt geri bildirimi'}),retryBtn=button('Tekrar dene',retry,'soft-button'),nextBtn=button(session.index+1===session.list.length?'Serüveni tamamla':'Sonraki adım →',next,'primary',{disabled:!done});
- const dock=div('session-actions question-dock',feedbackSlot,div('question-dock-buttons',retryBtn,nextBtn));
+ const dock=div('session-actions question-dock'+(matching?' match-dock':''),feedbackSlot,div('question-dock-buttons',retryBtn,nextBtn));
  const stimulus=a.stimulus?(matching?h('div',{class:'target-card','aria-label':'Hedef sözcük'},h('div',{class:'target-label'},'HEDEF SÖZCÜK'),h('div',{class:'reading center target-word'},a.stimulus)):readingText(a.stimulus)):null;
  const panel=div('panel stack session-panel stable-question',h('h3',{class:'instruction'},a.prompt),stimulus,matching?h('div',{class:'options-block',role:'group','aria-label':'Seçenekler'},h('div',{class:'options-label'},'SEÇENEKLER'),bodySlot):bodySlot);
- const workspace=h('div',{class:'question-workspace',tabindex:0,'aria-label':'Soru ve seçenekler'},top,heading,panel,!dbAvailable?div('notice','Yerel kayıt kullanılamıyor. Çalışmalar yalnızca bu oturumda saklanabilir; yedek alın.'):null);
+ const shortOptions=matching&&session.options.every(o=>o.text.length<=10),veryShortOptions=matching&&session.options.every(o=>o.text.length<=7);
+ const workspace=h('div',{class:'question-workspace'+(matching?' matching-workspace':'')+(shortOptions?' match-short':'')+(veryShortOptions?' match-very-short':''),tabindex:0,'aria-label':'Soru ve seçenekler'},top,heading,panel,!dbAvailable?div('notice','Yerel kayıt kullanılamıyor. Çalışmalar yalnızca bu oturumda saklanabilir; yedek alın.'):null);
  session.questionUI={body,bodySlot,choices:a.type==='choice'?body:null,matching,feedbackSlot,workspace,dock,retryBtn,nextBtn,fill,progressBar};
  main.append(workspace,dock);updateQuestionUI(true);
 }
