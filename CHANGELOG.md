@@ -1,4 +1,7 @@
 # Değişiklikler
+## 0.2.10
+- Tüm modüllerde sonraki adım kontrolü ekranın altındaki bağımsız alanda sabit.
+- Kelime İnşası ve Cümle Dedektifi dahil kısa seçimli sorularda ortak kompakt yerleşim.
 ## 0.2.9
 - Soru alanındaki yükseklik sınırı ve iç kırpılma kaldırıldı; son şıklar geri bildirimin önünde, normal belge akışında kalır.
 - Kelime Dedektifi ve Uzay Kelimeleri’nde daha az boşluk, genişliğe göre yan yana şıklar; okuma yazı boyutu korunur.

@@ -28,7 +28,7 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
  (async()=>{
  starter=starterData;builtinPackages=[starter,pilotData];dbAvailable=false;const profile=newProfile('Test');state.profiles.push(profile);state.activeId=profile.id;
  render();assert.ok(main.textContent.includes('Keşif alanlarım'));
- assert.ok(header.textContent.includes('v0.2.9'));
+ assert.ok(header.textContent.includes('v0.2.10'));
  openGroup('meaning');assert.ok(main.textContent.includes('Hikâye Serüveni'));assert.ok(!main.textContent.includes('Kelime Dedektifi'));
  nav('modules');for(const m of MODULES)assert.ok(main.textContent.includes(m.title));
  startModule('word');assert.ok(main.textContent.includes('HEDEF SÖZCÜK'));assert.ok(main.textContent.includes('Adım 1 / 6'));assert.ok(main.textContent.includes('Sonraki adım'));
@@ -62,7 +62,7 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
  for(const a of combinations.values()){
   startModule(a.module);session.list=[a];session.index=0;prepareItem();render();
   const ui=session.questionUI,top=main.children[0].children[0],panel=main.children[0].children[2],dock=main.children[1];
-  assert.ok(ui);assert.equal(ui.nextBtn.disabled,true);assert.equal(ui.retryBtn.hidden,true);
+  assert.ok(ui);assert.equal(ui.nextBtn.disabled,true);if(['word','morphology','sentence'].includes(a.module)&&a.type==='choice'){assert.ok(ui.workspace.className.includes('compact-choice'));assert.ok(ui.dock.className.includes('compact-dock'))}assert.equal(ui.retryBtn.hidden,true);
   const scroll=motion.scroll,frames=motion.frames;
   if(a.type==='choice'){
    const original=ui.choices.children[0];submitDigital(true,a.answer,{response:a.options[a.answer]});assert.equal(ui.choices.children[0],original);assert.equal(original.disabled,true);

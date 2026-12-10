@@ -1,4 +1,4 @@
-# OKUMA SERÜVENİM · v0.2.9
+# OKUMA SERÜVENİM · v0.2.10
 **Her sözcük, yeni bir keşif.** Türkçede doğru ve anlayarak okumaya odaklanan, NOVA-07'den bağımsız deneysel eğitim platformu. İlk hedef 2. sınıf. TYMM temaları destekleyici içerik çerçevesidir.
 
 ## İlk çalıştırma
@@ -49,3 +49,6 @@ Soru ve seçenekler kaydırılabilir ayrı bir üst bölgede, ayrıntılı geri 
 
 ## v0.2.9 — Son şık görünürlüğü
 Çalışma ekranı artık soru alanını sınırlı bir iç kaydırma kutusuna sıkıştırmaz. Geri bildirim ve düğmeler sorudan sonra normal akışta kalır; dar veya kısa ekranda gerekirse sayfanın tamamı kaydırılır. Kelime Dedektifi ve Uzay Kelimeleri’nde kısa şıklar ekran genişliğine göre yan yana dizilir; hedef kartı ve çevresindeki boşluklar sıkılaştırılır. Kullanıcının okuma yazı boyutu korunur. Yanıt sonrası otomatik kaydırma yoktur.
+
+## v0.2.10 — Sabit sonraki adım ve kısa seçim düzeni
+Kelime İnşası, Cümle Dedektifi ve diğer kısa seçimli adımlar, Kelime Dedektifi ile ortak sıkı kart ve seçenek ızgarasını kullanır. Alttaki geri bildirim alanı daha az yer kullanır; sonraki adım düğmesi soru alanından ayrılmış ve ekranda kalır. Genişliğe göre iki/üç sütun; dar ekranda bağımsız soru alanı kaydırılabilir, düğme kaybolmaz. Font tercihi korunur.
