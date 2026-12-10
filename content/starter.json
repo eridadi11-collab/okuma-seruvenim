@@ -1,0 +1,948 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "os-starter-001",
+  "title": "Başlangıç Serüveni",
+  "grade": 2,
+  "description": "Özgün örnek etkinlikler. Uzman incelemesi henüz yapılmadı.",
+  "qualityReview": {
+    "linguisticReview": "draft",
+    "pedagogicalReview": "pending"
+  },
+  "activities": [
+    {
+      "id": "a001",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Hedef sözcüğün aynısını seçeneklerden bul. Sonra sözcüğü sesli oku.",
+      "stimulus": "kalem",
+      "options": [
+        "kale",
+        "kalem",
+        "kalıp"
+      ],
+      "answer": 1,
+      "feedback": "Bütün harfleri karşılaştır: kalem."
+    },
+    {
+      "id": "a002",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedef sözcüğün aynısını seçeneklerden bul. Sonra sözcüğü sesli oku.",
+      "stimulus": "bardak",
+      "options": [
+        "bayrak",
+        "bacak",
+        "bardak"
+      ],
+      "answer": 2,
+      "feedback": "Bütün harfleri karşılaştır: bardak."
+    },
+    {
+      "id": "a003",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedef sözcüğün aynısını seçeneklerden bul. Sonra sözcüğü sesli oku.",
+      "stimulus": "kelebek",
+      "options": [
+        "kelebekler",
+        "kelebek",
+        "kepek"
+      ],
+      "answer": 1,
+      "feedback": "Bütün harfleri karşılaştır: kelebek."
+    },
+    {
+      "id": "a004",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedef sözcüğün aynısını seçeneklerden bul. Sonra sözcüğü sesli oku.",
+      "stimulus": "kitaplık",
+      "options": [
+        "kitaplık",
+        "kitapçı",
+        "kitaplar"
+      ],
+      "answer": 0,
+      "feedback": "Bütün harfleri karşılaştır: kitaplık."
+    },
+    {
+      "id": "a005",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Hedef sözcüğün aynısını seçeneklerden bul. Sonra sözcüğü sesli oku.",
+      "stimulus": "arkadaşlarımız",
+      "options": [
+        "arkadaşlar",
+        "arkadaşlarımız",
+        "arkadaşlarınız"
+      ],
+      "answer": 1,
+      "feedback": "Bütün harfleri karşılaştır: arkadaşlarımız."
+    },
+    {
+      "id": "a006",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Hedef sözcüğün aynısını seçeneklerden bul. Sonra sözcüğü sesli oku.",
+      "stimulus": "çiçeklerden",
+      "options": [
+        "çiçekleri",
+        "çiçekler",
+        "çiçeklerden"
+      ],
+      "answer": 2,
+      "feedback": "Bütün harfleri karşılaştır: çiçeklerden."
+    },
+    {
+      "id": "a007",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedef sözcüğün aynısını seçeneklerden bul. Sonra sözcüğü sesli oku.",
+      "stimulus": "pencere",
+      "options": [
+        "pencere",
+        "perde",
+        "pencereler"
+      ],
+      "answer": 0,
+      "feedback": "Bütün harfleri karşılaştır: pencere."
+    },
+    {
+      "id": "a008",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Hedef sözcüğün aynısını seçeneklerden bul. Sonra sözcüğü sesli oku.",
+      "stimulus": "oyuncaklarımız",
+      "options": [
+        "oyuncularımız",
+        "oyuncaklarımızdan",
+        "oyuncaklarımız"
+      ],
+      "answer": 2,
+      "feedback": "Bütün harfleri karşılaştır: oyuncaklarımız."
+    },
+    {
+      "id": "a009",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 1,
+      "prompt": "Heceleri doğru sıraya diz. Sonra sözcüğü sesli oku.",
+      "target": "masa",
+      "parts": [
+        "ma",
+        "sa"
+      ],
+      "feedback": "Sözcüğün doğru biçimi: masa."
+    },
+    {
+      "id": "a010",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 1,
+      "prompt": "Heceleri doğru sıraya diz. Sonra sözcüğü sesli oku.",
+      "target": "kalem",
+      "parts": [
+        "ka",
+        "lem"
+      ],
+      "feedback": "Sözcüğün doğru biçimi: kalem."
+    },
+    {
+      "id": "a011",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 2,
+      "prompt": "Heceleri doğru sıraya diz. Sonra sözcüğü sesli oku.",
+      "target": "kelebek",
+      "parts": [
+        "ke",
+        "le",
+        "bek"
+      ],
+      "feedback": "Sözcüğün doğru biçimi: kelebek."
+    },
+    {
+      "id": "a012",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 2,
+      "prompt": "Heceleri doğru sıraya diz. Sonra sözcüğü sesli oku.",
+      "target": "pencere",
+      "parts": [
+        "pen",
+        "ce",
+        "re"
+      ],
+      "feedback": "Sözcüğün doğru biçimi: pencere."
+    },
+    {
+      "id": "a013",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 2,
+      "prompt": "Heceleri doğru sıraya diz. Sonra sözcüğü sesli oku.",
+      "target": "oyuncak",
+      "parts": [
+        "o",
+        "yun",
+        "cak"
+      ],
+      "feedback": "Sözcüğün doğru biçimi: oyuncak."
+    },
+    {
+      "id": "a014",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 2,
+      "prompt": "Heceleri doğru sıraya diz. Sonra sözcüğü sesli oku.",
+      "target": "arkadaş",
+      "parts": [
+        "ar",
+        "ka",
+        "daş"
+      ],
+      "feedback": "Sözcüğün doğru biçimi: arkadaş."
+    },
+    {
+      "id": "a015",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 3,
+      "prompt": "Heceleri doğru sıraya diz. Sonra sözcüğü sesli oku.",
+      "target": "çiçekler",
+      "parts": [
+        "çi",
+        "çek",
+        "ler"
+      ],
+      "feedback": "Sözcüğün doğru biçimi: çiçekler."
+    },
+    {
+      "id": "a016",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 3,
+      "prompt": "Heceleri doğru sıraya diz. Sonra sözcüğü sesli oku.",
+      "target": "kitaplarımız",
+      "parts": [
+        "ki",
+        "tap",
+        "la",
+        "rı",
+        "mız"
+      ],
+      "feedback": "Sözcüğün doğru biçimi: kitaplarımız."
+    },
+    {
+      "id": "a017",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedefteki hayalî sözcüğün aynısını seçeneklerden bul. Sonra yazıldığı gibi sesli oku.",
+      "stimulus": "mep",
+      "options": [
+        "mep",
+        "met",
+        "pem"
+      ],
+      "answer": 0,
+      "feedback": "Hayalî sözcüğü anlamlı bir kelimeye dönüştürmeden, bütün sesleri kullanarak oku."
+    },
+    {
+      "id": "a018",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedefteki hayalî sözcüğün aynısını seçeneklerden bul. Sonra yazıldığı gibi sesli oku.",
+      "stimulus": "nüpak",
+      "options": [
+        "nüp",
+        "nüpak",
+        "nüpat"
+      ],
+      "answer": 1,
+      "feedback": "Hayalî sözcüğü anlamlı bir kelimeye dönüştürmeden, bütün sesleri kullanarak oku."
+    },
+    {
+      "id": "a019",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedefteki hayalî sözcüğün aynısını seçeneklerden bul. Sonra yazıldığı gibi sesli oku.",
+      "stimulus": "tölik",
+      "options": [
+        "tölik",
+        "tölek",
+        "tölük"
+      ],
+      "answer": 0,
+      "feedback": "Hayalî sözcüğü anlamlı bir kelimeye dönüştürmeden, bütün sesleri kullanarak oku."
+    },
+    {
+      "id": "a020",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedefteki hayalî sözcüğün aynısını seçeneklerden bul. Sonra yazıldığı gibi sesli oku.",
+      "stimulus": "zavun",
+      "options": [
+        "zavum",
+        "zavur",
+        "zavun"
+      ],
+      "answer": 2,
+      "feedback": "Hayalî sözcüğü anlamlı bir kelimeye dönüştürmeden, bütün sesleri kullanarak oku."
+    },
+    {
+      "id": "a021",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedefteki hayalî sözcüğün aynısını seçeneklerden bul. Sonra yazıldığı gibi sesli oku.",
+      "stimulus": "pömek",
+      "options": [
+        "pönek",
+        "pömek",
+        "pömel"
+      ],
+      "answer": 1,
+      "feedback": "Hayalî sözcüğü anlamlı bir kelimeye dönüştürmeden, bütün sesleri kullanarak oku."
+    },
+    {
+      "id": "a022",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedefteki hayalî sözcüğün aynısını seçeneklerden bul. Sonra yazıldığı gibi sesli oku.",
+      "stimulus": "nupela",
+      "options": [
+        "nulepa",
+        "nupela",
+        "nupel"
+      ],
+      "answer": 1,
+      "feedback": "Hayalî sözcüğü anlamlı bir kelimeye dönüştürmeden, bütün sesleri kullanarak oku."
+    },
+    {
+      "id": "a023",
+      "module": "nonword",
+      "type": "observe",
+      "difficulty": 2,
+      "prompt": "Yazıyı sesli oku. Bir yetişkin okuma gözlemini kaydetsin.",
+      "stimulus": "mep   nüpak   tölik   zavun   pömek   nupela"
+    },
+    {
+      "id": "a024",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "kitap + lık",
+      "options": [
+        "kitapçı",
+        "kitaplık",
+        "kitaplar"
+      ],
+      "answer": 1,
+      "feedback": "Kitap + lık → kitaplık."
+    },
+    {
+      "id": "a025",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "çiçek + ler",
+      "options": [
+        "çiçekler",
+        "çiçekçi",
+        "çiçekli"
+      ],
+      "answer": 0,
+      "feedback": "Çiçek + ler → çiçekler."
+    },
+    {
+      "id": "a026",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "balık + çı",
+      "options": [
+        "balıklar",
+        "balıklı",
+        "balıkçı"
+      ],
+      "answer": 2,
+      "feedback": "Balık + çı → balıkçı."
+    },
+    {
+      "id": "a027",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "oyun + cu",
+      "options": [
+        "oyuncu",
+        "oyunca",
+        "oyunlar"
+      ],
+      "answer": 0,
+      "feedback": "Oyun + cu → oyuncu."
+    },
+    {
+      "id": "a028",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "kitap + lar + ımız",
+      "options": [
+        "kitaplarınız",
+        "kitaplarımız",
+        "kitaplarımızdan"
+      ],
+      "answer": 1,
+      "feedback": "Kitap + lar + ımız → kitaplarımız."
+    },
+    {
+      "id": "a029",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "çiçek + ler + den",
+      "options": [
+        "çiçeklerde",
+        "çiçeklerden",
+        "çiçeklere"
+      ],
+      "answer": 1,
+      "feedback": "Çiçek + ler + den → çiçeklerden."
+    },
+    {
+      "id": "a030",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "ağaç + ta",
+      "options": [
+        "ağaça",
+        "ağaçda",
+        "ağaçta"
+      ],
+      "answer": 2,
+      "feedback": "Doğru biçim ağaçta."
+    },
+    {
+      "id": "a031",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Kitap nereye kondu?",
+      "stimulus": "Ece kitabı çantaya koydu.",
+      "options": [
+        "Çantaya",
+        "Masaya",
+        "Raftan"
+      ],
+      "answer": 0,
+      "feedback": "Cümlede çantaya sözcüğü var."
+    },
+    {
+      "id": "a032",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Arda nereden yürüdü?",
+      "stimulus": "Arda bahçeden eve yürüdü.",
+      "options": [
+        "Eve",
+        "Bahçeden",
+        "Bahçeye"
+      ],
+      "answer": 1,
+      "feedback": "Bahçeden sözcüğü başlangıç yerini anlatır."
+    },
+    {
+      "id": "a033",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Kedi nerede?",
+      "stimulus": "Kedi sandalyenin altında uyuyor.",
+      "options": [
+        "Üstünde",
+        "Yanında",
+        "Altında"
+      ],
+      "answer": 2,
+      "feedback": "Cümlede altında yazıyor."
+    },
+    {
+      "id": "a034",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Mina kaç kalem aldı?",
+      "stimulus": "Mina iki kırmızı kalem aldı.",
+      "options": [
+        "Üç",
+        "İki",
+        "Bir"
+      ],
+      "answer": 1,
+      "feedback": "Cümlede iki yazıyor."
+    },
+    {
+      "id": "a035",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Ali bugün ne yaptı?",
+      "stimulus": "Ali bugün okula gitmedi.",
+      "options": [
+        "Okula gitti.",
+        "Okula gitmedi.",
+        "Okuldan döndü."
+      ],
+      "answer": 1,
+      "feedback": "Gitmedi sözcüğü gitme eyleminin olmadığını bildirir."
+    },
+    {
+      "id": "a036",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Elmayı kim aldı?",
+      "stimulus": "Ela kardeşine bir elma verdi.",
+      "options": [
+        "Ela",
+        "Annesi",
+        "Ela’nın kardeşi"
+      ],
+      "answer": 2,
+      "feedback": "Kardeşine sözcüğüne dikkat et."
+    },
+    {
+      "id": "a037",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Çekmecede ne var?",
+      "stimulus": "Defter masanın üstünde, kitap çekmecede.",
+      "options": [
+        "Kitap",
+        "Defter",
+        "Kalem"
+      ],
+      "answer": 0,
+      "feedback": "Kitap çekmecede."
+    },
+    {
+      "id": "a038",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Deniz kuş için ne yaptı?",
+      "stimulus": "Deniz bahçede bir kuş gördü. Kuşun önüne bir kap su koydu.",
+      "options": [
+        "Su koydu.",
+        "Kuşu besledi.",
+        "Kuşu kafese koydu."
+      ],
+      "answer": 0,
+      "feedback": "İkinci cümle su koyduğunu anlatıyor."
+    },
+    {
+      "id": "a039",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Suna şemsiyesini neden açtı?",
+      "stimulus": "Yağmur başlayınca Suna şemsiyesini açtı.",
+      "options": [
+        "Güneşten korunmak için.",
+        "Yağmurdan korunmak için.",
+        "Şemsiyeyi kurutmak için."
+      ],
+      "answer": 1,
+      "feedback": "Yağmurun başladığı belirtiliyor."
+    },
+    {
+      "id": "a040",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Ege kitabı nereye bakarak buldu?",
+      "stimulus": "Ege raflara baktı. Aradığı masal kitabını en alt rafta buldu.",
+      "options": [
+        "En üst rafa.",
+        "Çantasına.",
+        "En alt rafa."
+      ],
+      "answer": 2,
+      "feedback": "Metinde en alt raf belirtiliyor."
+    },
+    {
+      "id": "a041",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Önce ne oldu?",
+      "stimulus": "İpek saksıya tohum ekti. Her gün toprağı kontrol etti. Birkaç gün sonra küçük bir filiz çıktı.",
+      "options": [
+        "İpek tohum ekti.",
+        "Filiz çıktı.",
+        "İpek çiçek topladı."
+      ],
+      "answer": 0,
+      "feedback": "İlk cümlede tohum ekildi."
+    },
+    {
+      "id": "a042",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Kaan kimin topuyla oynadı?",
+      "stimulus": "Kaan topunu evde unuttu. Parkta arkadaşının topuyla oynadı.",
+      "options": [
+        "Kendi topuyla.",
+        "Arkadaşının topuyla.",
+        "Öğretmeninin topuyla."
+      ],
+      "answer": 1,
+      "feedback": "İkinci cümlede arkadaşının topu anlatılıyor."
+    },
+    {
+      "id": "a043",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Defne en çok neyi sevdi?",
+      "stimulus": "Defne kitabı bitirdi. Kitapta en çok deniz kaplumbağasını sevdi.",
+      "options": [
+        "Balığı",
+        "Deniz kaplumbağasını",
+        "Kuşu"
+      ],
+      "answer": 1,
+      "feedback": "Metnin son bölümünde deniz kaplumbağası geçiyor."
+    },
+    {
+      "id": "a044",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Duru ayracı nerede buldu?",
+      "stimulus": "Kayıp Ayraç\nDuru kitabını okurken ayracını bulamadı. Önce masasına baktı. Sonra kitabın arasını kontrol etti. Ayracı kitabın son sayfasında buldu.",
+      "options": [
+        "Masanın altında",
+        "Son sayfada",
+        "Çantasında"
+      ],
+      "answer": 1,
+      "feedback": "Son cümlede ayracın yeri açıklanıyor."
+    },
+    {
+      "id": "a045",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Metin en çok neyi anlatıyor?",
+      "stimulus": "Minik Fidan\nBaran, okul bahçesine bir fidan dikti. Arkadaşları ona su taşıdı. Birlikte fidanın çevresini temizlediler.",
+      "options": [
+        "Bir fidan dikmek için birlikte çalışmayı",
+        "Bahçede top oynamayı",
+        "Bir kitap okumayı"
+      ],
+      "answer": 0,
+      "feedback": "Dikme, su taşıma ve temizleme birlikte yapılıyor."
+    },
+    {
+      "id": "a046",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Nil eve dönünce ne yaptı?",
+      "stimulus": "Kütüphanede\nNil kütüphaneye gitti. Masal kitabı seçti. Kitabı ödünç aldı ve eve dönünce okumaya başladı.",
+      "options": [
+        "Kitabı geri verdi.",
+        "Kitabı okumaya başladı.",
+        "Kütüphaneye gitti."
+      ],
+      "answer": 1,
+      "feedback": "Son cümle eve dönünce yaptığı işi anlatıyor."
+    },
+    {
+      "id": "a047",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Mert köprü yıkılınca ne yaptı?",
+      "stimulus": "Küçük Köprü\nMert oyuncak arabası için bir köprü yapmak istedi. Kartonları yan yana koydu. İlk köprü yıkıldı. Mert kartonları destekleyip yeniden denedi. Bu kez köprü ayakta kaldı.",
+      "options": [
+        "Oyuncak arabasını attı.",
+        "Köprüden vazgeçti.",
+        "Kartonları destekleyip yeniden denedi."
+      ],
+      "answer": 2,
+      "feedback": "Metinde yeniden denediği yazıyor."
+    },
+    {
+      "id": "a048",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Umut nasıl davrandı?",
+      "stimulus": "Paylaşılan Kalem\nZeynep resim yaparken mavi kalemini bulamadı. Arkadaşı Umut kendi kalemini ona verdi. Zeynep teşekkür etti ve resmini tamamladı.",
+      "options": [
+        "Yardımsever",
+        "Öfkeli",
+        "Dikkatsiz"
+      ],
+      "answer": 0,
+      "feedback": "Umut kalemini paylaşarak yardım etti."
+    },
+    {
+      "id": "a049",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Karıncalar ekmeği nasıl taşıdı?",
+      "stimulus": "Karıncalar\nBir karınca küçük bir ekmek parçası buldu. Parça ağırdı. Diğer karıncalar geldi. Birlikte ekmeği yuvalarına taşıdılar.",
+      "options": [
+        "Tek başına",
+        "Birlikte",
+        "Bir kuş yardımıyla"
+      ],
+      "answer": 1,
+      "feedback": "Son cümle birlikte taşıdıklarını söylüyor."
+    },
+    {
+      "id": "a050",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 1,
+      "prompt": "Sözcüğü dikkatlice incele. Gizledikten sonra yaz.",
+      "target": "masa",
+      "feedback": "Doğru yazılış: masa."
+    },
+    {
+      "id": "a051",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 1,
+      "prompt": "Sözcüğü dikkatlice incele. Gizledikten sonra yaz.",
+      "target": "kalem",
+      "feedback": "Doğru yazılış: kalem."
+    },
+    {
+      "id": "a052",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 2,
+      "prompt": "Sözcüğü dikkatlice incele. Gizledikten sonra yaz.",
+      "target": "pencere",
+      "feedback": "Doğru yazılış: pencere."
+    },
+    {
+      "id": "a053",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 2,
+      "prompt": "Sözcüğü dikkatlice incele. Gizledikten sonra yaz.",
+      "target": "kelebek",
+      "feedback": "Doğru yazılış: kelebek."
+    },
+    {
+      "id": "a054",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 2,
+      "prompt": "Sözcüğü dikkatlice incele. Gizledikten sonra yaz.",
+      "target": "kitaplık",
+      "feedback": "Doğru yazılış: kitaplık."
+    },
+    {
+      "id": "a055",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 3,
+      "prompt": "Sözcüğü dikkatlice incele. Gizledikten sonra yaz.",
+      "target": "oyuncaklar",
+      "feedback": "Doğru yazılış: oyuncaklar."
+    },
+    {
+      "id": "a056",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 3,
+      "prompt": "Sözcüğü dikkatlice incele. Gizledikten sonra yaz.",
+      "target": "arkadaşlarımız",
+      "feedback": "Doğru yazılış: arkadaşlarımız."
+    },
+    {
+      "id": "a057",
+      "module": "fluency",
+      "type": "observe",
+      "difficulty": 1,
+      "prompt": "Yazıyı sesli oku. Bir yetişkin okuma gözlemini kaydetsin.",
+      "stimulus": "Ece sabah erkenden uyandı. Pencereden dışarı baktı. Bahçede küçük bir kuş vardı. Kuşun önüne bir kap su koydu."
+    },
+    {
+      "id": "a058",
+      "module": "fluency",
+      "type": "observe",
+      "difficulty": 2,
+      "prompt": "Yazıyı sesli oku. Bir yetişkin okuma gözlemini kaydetsin.",
+      "stimulus": "Arda kitaplıktan bir masal kitabı seçti. Kardeşiyle birlikte kanepeye oturdu. Kitabı dikkatlice okudu. Sonunda en sevdiği bölümü kardeşine anlattı."
+    },
+    {
+      "id": "a059",
+      "module": "fluency",
+      "type": "observe",
+      "difficulty": 3,
+      "prompt": "Yazıyı sesli oku. Bir yetişkin okuma gözlemini kaydetsin.",
+      "stimulus": "Yağmurdan sonra bahçedeki çiçekler ışıldıyordu. Mina, yaprakların üzerinde küçük su damlaları gördü. Bahçenin köşesindeki salyangoz yavaşça ilerliyordu. Mina onu rahatsız etmeden izledi."
+    },
+    {
+      "id": "a060",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Ayşe ne yaptı?",
+      "stimulus": "Ayşe yere düşen defteri sahibine verdi.",
+      "options": [
+        "Defteri sakladı.",
+        "Defteri sahibine verdi.",
+        "Defteri yırttı."
+      ],
+      "answer": 1,
+      "feedback": "Yardımlaşmayı anlatan sözcüklere dikkat et.",
+      "themeId": 1
+    },
+    {
+      "id": "a061",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Çocuklar hangi gün için şiir okudu?",
+      "stimulus": "Okulda Atatürk’ün çocuklara verdiği önem hakkında konuştuk. Ardından 23 Nisan için şiir okuduk.",
+      "options": [
+        "19 Mayıs",
+        "23 Nisan",
+        "29 Ekim"
+      ],
+      "answer": 1,
+      "feedback": "Metinde 23 Nisan belirtiliyor.",
+      "themeId": 2
+    },
+    {
+      "id": "a062",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hangi mevsim anlatılıyor?",
+      "stimulus": "Sonbaharda bazı ağaçların yaprakları sararır ve dökülür.",
+      "options": [
+        "İlkbahar",
+        "Kış",
+        "Sonbahar"
+      ],
+      "answer": 2,
+      "feedback": "İlk sözcük sonbaharı belirtir.",
+      "themeId": 3
+    },
+    {
+      "id": "a063",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Efe ne zaman okur?",
+      "stimulus": "Efe her akşam yatmadan önce bir hikâye okur.",
+      "options": [
+        "Her akşam",
+        "Her sabah",
+        "Öğle vakti"
+      ],
+      "answer": 0,
+      "feedback": "Her akşam ifadesine dikkat et.",
+      "themeId": 4
+    },
+    {
+      "id": "a064",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Buse neyi seviyor?",
+      "stimulus": "Buse resim yapmayı, Eren ise şarkı söylemeyi seviyor.",
+      "options": [
+        "Şarkı söylemeyi",
+        "Resim yapmayı",
+        "Yüzmeyi"
+      ],
+      "answer": 1,
+      "feedback": "Buse’nin sevdiği etkinlik resim yapmaktır.",
+      "themeId": 5
+    },
+    {
+      "id": "a065",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Aslı hangi malzemeyi kullandı?",
+      "stimulus": "Aslı eski kartonlardan bir oyuncak yaptı.",
+      "options": [
+        "Taş",
+        "Cam",
+        "Karton"
+      ],
+      "answer": 2,
+      "feedback": "Eski kartonlardan ifadesi malzemeyi belirtiyor.",
+      "themeId": 6
+    },
+    {
+      "id": "a066",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Dede neyin önemini anlattı?",
+      "stimulus": "Dedem bayramda ailece bir araya gelmenin önemini anlattı.",
+      "options": [
+        "Ailece bir araya gelmenin",
+        "Oyun kazanmanın",
+        "Erken uyumanın"
+      ],
+      "answer": 0,
+      "feedback": "Metinde ailece bir araya gelmek anlatılıyor.",
+      "themeId": 7
+    },
+    {
+      "id": "a067",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Düşüncelerimizi nasıl ifade edebiliriz?",
+      "stimulus": "Her çocuk, düşüncelerini saygılı bir biçimde ifade edebilir.",
+      "options": [
+        "Bağırarak",
+        "Saygılı bir biçimde",
+        "Kimseyi dinlemeden"
+      ],
+      "answer": 1,
+      "feedback": "Saygılı bir biçimde ifadesi metinde yer alıyor.",
+      "themeId": 8
+    }
+  ]
+}

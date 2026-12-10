@@ -1,0 +1,12 @@
+# Mimari ve sınırlar
+Statik, bağımsız, derleme gerektirmeyen ES module PWA. `src/core` uygulama akışı, `src/ui` tasarım, `src/engines` saf fonksiyonlar, `src/storage` IndexedDB erişimi. İçerik JSON'dur.
+- Paket kimliği + etkinlik kimliği kalıcı anahtar; eski içerikle aynı kimlik çakışması reddedilir.
+- `registry.js`: modül/tema/etkinlik kayıtları; daha sonra yeni renderer ile etkinlik türü eklenebilir.
+- `language.js`: Türkçe Unicode ve düzenli sözcükler için sınırlı hece önerisi; sözlük veya tam biçimbilim çözümleyici değildir.
+- `validator.js`: programatik biçim denetimi, HTML ve geçersiz alan kontrolü. Dil/pedagoji hakemliği ayrıdır.
+- `progress.js`: ilk cevap doğruluğu, son 12 denemeye göre öneri; en az 3 örnek toplanana dek yakın modülleri deneme. Bu kural pedagojik pilotla ayarlanacaktır.
+- `db.js`: IndexedDB v1, durum sürümü 1, kayıt kuyruğu ve geri yükleme; çok sekmeli eşzamanlı düzenleme desteklenmez. Yedek alın.
+- `sw.js`: sabit sürüme ait dosyaları önbelleğe alır; sürümde dosya listesi ve CACHE adı güncellenmelidir. İlk başarılı çevrim içi açılıştan sonra offline.
+- Haricî bağımlılık ve uzaktan veri işleme yok.
+
+- Veli erişim katmanı: parent.js, 6 haneli PIN için tuzlu PBKDF2-SHA256; cihaz içi, aşılabilir arayüz engelidir. Veli oturumu bellek içindedir, sekme gizlenmesinde veya 5 dakika işlemsizlikte kapanır.

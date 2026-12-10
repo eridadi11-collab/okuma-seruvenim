@@ -1,0 +1,8 @@
+# Yol haritası
+- v0.1.0: ilk çalışan prototip, 10 alan, yerel profil, tema, JSON, kurallı uyarlama ve yetişkin gözlemi.
+- v0.2: dil kütüphanesi, kaynak/licence belgeleri, istisnalar ve uzman inceleme iş akışı.
+- v0.3: doğru/yanlış tepki türleri, kademeli destek ve aktarım etkinlikleri, sabit karşılaştırma formları.
+- v0.4: metin kanıtı, olay sırası, çoklu anlama ve sözcük bilgisi etkinlikleri.
+- v0.5: erişilebilirlik ve daha güçlü öğretmen raporu, profil/şema geçiş testleri.
+- v0.9: öğretmen kontrollü pilot, uzman denetimi, kullanıcı geribildirimi.
+- v1.0: doğrulanmış kararlı ürün. Mikrofon ve kamera kapsam dışı.
