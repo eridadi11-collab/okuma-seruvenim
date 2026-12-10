@@ -1,4 +1,4 @@
-# OKUMA SERÜVENİM · v0.2.10
+# OKUMA SERÜVENİM · v0.2.11
 **Her sözcük, yeni bir keşif.** Türkçede doğru ve anlayarak okumaya odaklanan, NOVA-07'den bağımsız deneysel eğitim platformu. İlk hedef 2. sınıf. TYMM temaları destekleyici içerik çerçevesidir.
 
 ## İlk çalıştırma
@@ -52,3 +52,6 @@ Soru ve seçenekler kaydırılabilir ayrı bir üst bölgede, ayrıntılı geri 
 
 ## v0.2.10 — Sabit sonraki adım ve kısa seçim düzeni
 Kelime İnşası, Cümle Dedektifi ve diğer kısa seçimli adımlar, Kelime Dedektifi ile ortak sıkı kart ve seçenek ızgarasını kullanır. Alttaki geri bildirim alanı daha az yer kullanır; sonraki adım düğmesi soru alanından ayrılmış ve ekranda kalır. Genişliğe göre iki/üç sütun; dar ekranda bağımsız soru alanı kaydırılabilir, düğme kaybolmaz. Font tercihi korunur.
+
+## v0.2.11 — Android JSON dosya seçimi
+İçerik paketi dosya seçicisi veli ekranının yeniden çizilmesinden bağımsız çalışır. Sistem dosya seçicisi uygulamayı gizlediğinde veli oturumu yine kilitlenir. Seçilen dosya geçici olarak bellekte tutulur; doğru PIN ile yeniden girişten sonra denetim ekranı açılır. Açık onay olmadan paket yüklenmez. İptal veya başka ekrana geçiş bekleyen dosyayı temizler.

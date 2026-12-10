@@ -10,6 +10,8 @@ class MockNode {
  replaceChildren(...nodes){this.children=nodes}
  setAttribute(k,v){this.attrs[k]=v}
  addEventListener(k,fn){this.listeners[k]=fn}
+ click(){this.clicked=true}
+ remove(){this.isConnected=false}
  querySelector(){return null}
  querySelectorAll(selector){const tags=selector.split(',');return this.children.filter(c=>c instanceof MockNode).flatMap(c=>[...(tags.includes(c.tagName)?[c]:[]),...c.querySelectorAll(selector)])}
  get textContent(){return this.children.map(n=>n instanceof MockNode?n.textContent:String(n??'')).join(' ')}
@@ -17,7 +19,7 @@ class MockNode {
 }
 test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekranları oluşturuluyor',async()=>{
  const nodes=Object.fromEntries(['#main','#header','#footer','#notice','meta[name=theme-color]'].map(k=>[k,new MockNode(k)]));
- const document={querySelector:k=>nodes[k],documentElement:new MockNode('html'),body:new MockNode('body'),createElement:t=>new MockNode(t),createElementNS:(ns,t)=>{let n=new MockNode(t);n.namespaceURI=ns;return n},createTextNode:t=>String(t),addEventListener(){}};
+ const document={querySelector:k=>nodes[k],documentElement:new MockNode('html'),body:new MockNode('body'),createElement:t=>new MockNode(t),createElementNS:(ns,t)=>{let n=new MockNode(t);n.namespaceURI=ns;return n},createTextNode:t=>String(t),hidden:false,listeners:{},addEventListener(k,fn){this.listeners[k]=fn}};
  const files=['registry','language','validator','quality','catalog','progress','backup','parent','secure-backup','achievements','feedback','calendar','notifications','update'].map(f=>'src/engines/'+f+'.js').concat(['src/storage/db.js','src/core/main.js']);
  const source=files.map(f=>readFileSync(new URL('../'+f,import.meta.url),'utf8').replace(/^import[^\n]+\n/gm,'').replace(/\bexport (?=(const|function|async function|class)\b)/g,'')).join('\n').split('async function init(){')[0];
  const starter=JSON.parse(readFileSync(new URL('../content/starter.json',import.meta.url),'utf8'));
@@ -28,7 +30,7 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
  (async()=>{
  starter=starterData;builtinPackages=[starter,pilotData];dbAvailable=false;const profile=newProfile('Test');state.profiles.push(profile);state.activeId=profile.id;
  render();assert.ok(main.textContent.includes('Keşif alanlarım'));
- assert.ok(header.textContent.includes('v0.2.10'));
+ assert.ok(header.textContent.includes('v0.2.11'));
  openGroup('meaning');assert.ok(main.textContent.includes('Hikâye Serüveni'));assert.ok(!main.textContent.includes('Kelime Dedektifi'));
  nav('modules');for(const m of MODULES)assert.ok(main.textContent.includes(m.title));
  startModule('word');assert.ok(main.textContent.includes('HEDEF SÖZCÜK'));assert.ok(main.textContent.includes('Adım 1 / 6'));assert.ok(main.textContent.includes('Sonraki adım'));
@@ -82,6 +84,21 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
   next();assert.ok(session.finished);
  }
   state.parentPin=await createParentPin('654321');parentUnlocked=true;view='manage';dbAvailable=true;let persisted=null;writeState=async v=>{persisted=structuredClone(v)};
+ // Android native chooser hides the app, which must lock the parent without losing the attached input.
+ render();beginContentHandoff();let req=contentHandoff;assert.ok(req.input.clicked&&req.input.isConnected);const inputFile=req.input;
+ document.hidden=true;document.listeners.visibilitychange();assert.equal(parentUnlocked,false);assert.equal(view,'parent');assert.equal(contentHandoff,req);assert.equal(inputFile.isConnected,true);assert.ok(!main.textContent.includes('İçerik kütüphanesi'));
+ const newPkg={schemaVersion:'1.0',packageId:'picker-regression',title:'Dosya seçim testi',grade:2,activities:[{id:'a1',module:'word',type:'choice',difficulty:1,prompt:'Aynısını bul.',stimulus:'kavanoz',options:['kavanoz','karavan','kazanç'],answer:0,feedback:'Bütün harfleri oku.'}]};
+ let reads=0;const selectedFile={size:500,text:async()=>{reads++;return JSON.stringify(newPkg)}};inputFile.files=[selectedFile];await inputFile.listeners.change({currentTarget:inputFile});
+ assert.equal(contentHandoff.file,selectedFile);assert.equal(reads,0);assert.equal(state.packages.length,0);assert.ok(main.textContent.includes('JSON dosyan seçildi'));
+ document.hidden=false;document.listeners.visibilitychange();const login=main.querySelectorAll('form')[0],loginPIN=login.querySelectorAll('input')[0];loginPIN.value='000000';await login.listeners.submit({preventDefault(){},currentTarget:login});assert.equal(reads,0);assert.equal(parentUnlocked,false);
+ loginPIN.value='654321';await login.listeners.submit({preventDefault(){},currentTarget:login});assert.equal(reads,1);assert.equal(view,'manage');assert.equal(contentHandoff,req);assert.ok(main.textContent.includes('Dosya seçim testi'));assert.ok(main.textContent.includes('İnceledim, paketi yükle'));assert.equal(state.packages.length,0);
+ document.hidden=true;document.listeners.visibilitychange();assert.equal(pendingImport,null);assert.equal(contentHandoff,req);document.hidden=false;document.listeners.visibilitychange();const login2=main.querySelectorAll('form')[0];login2.querySelectorAll('input')[0].value='654321';await login2.listeners.submit({preventDefault(){},currentTarget:login2});assert.equal(reads,2);assert.ok(main.textContent.includes('İnceledim, paketi yükle'));
+ const install=main.querySelectorAll('button').find(b=>b.textContent==='İnceledim, paketi yükle');confirm=()=>false;await install.listeners.click();assert.equal(state.packages.length,0);confirm=()=>true;await install.listeners.click();assert.equal(state.packages.length,1);assert.equal(contentHandoff,null);assert.ok(persisted.packages.some(p=>p.packageId==='picker-regression'));assert.equal(allActivities().length,108);
+ // Explicit cancellation / navigation invalidates the handoff and stale change callbacks.
+ beginContentHandoff();req=contentHandoff;req.input.listeners.cancel();assert.equal(contentHandoff,null);
+ beginContentHandoff();req=contentHandoff;const stale=req.input;nav('home');stale.files=[selectedFile];await stale.listeners.change({currentTarget:stale});assert.equal(contentHandoff,null);assert.equal(reads,2);
+ parentUnlocked=true;view='manage';render();persisted=null;
+
  let confirms=0;confirm=()=>{confirms++;return false};beginProfileDelete(profile);assert.equal(view,'manage');assert.equal(state.profiles.length,1);
  confirm=()=>true;beginProfileDelete(profile);assert.equal(view,'parent-delete');assert.ok(main.textContent.includes('Profil silme onayı'));
  const flatten=n=>[n,...n.children.filter(x=>x instanceof Node).flatMap(flatten)];const form=flatten(main).find(n=>n.tagName==='form');const input=flatten(form).find(n=>n.attrs.type==='password');const submit=flatten(form).find(n=>n.attrs.type==='submit');

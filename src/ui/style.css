@@ -284,3 +284,6 @@ body.in-session:has(.question-workspace)>header{flex:none}
 .question-workspace .session-panel{min-width:0}
 @media(max-height:680px){.question-workspace{padding-block:7px 10px}.session-actions.question-dock{padding-top:5px;gap:5px}.session-actions.compact-dock{grid-template-rows:78px 48px}.question-dock-buttons button{min-height:48px;max-height:48px}}
 @media(max-height:400px){.session-actions.compact-dock{grid-template-rows:70px 44px}.question-dock-buttons button{min-height:44px;max-height:44px}}
+
+/* Native file input survives a parent-panel rerender during Android document selection. */
+.external-file-picker{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;padding:0;border:0;pointer-events:none}

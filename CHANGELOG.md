@@ -1,4 +1,7 @@
 # Değişiklikler
+## 0.2.11
+- Android dosya seçicisi veli ekranından bağımsız hale getirildi; kilitlenme sonrası doğru PIN ile seçilen JSON denetimine dönülür.
+- Dosya seçimi ve paket yükleme ayrı kalır; açık onay zorunlu.
 ## 0.2.10
 - Tüm modüllerde sonraki adım kontrolü ekranın altındaki bağımsız alanda sabit.
 - Kelime İnşası ve Cümle Dedektifi dahil kısa seçimli sorularda ortak kompakt yerleşim.
