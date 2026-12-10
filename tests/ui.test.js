@@ -28,22 +28,22 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
  (async()=>{
  starter=starterData;builtinPackages=[starter,pilotData];dbAvailable=false;const profile=newProfile('Test');state.profiles.push(profile);state.activeId=profile.id;
  render();assert.ok(main.textContent.includes('Keşif alanlarım'));
- assert.ok(header.textContent.includes('v0.2.7'));
+ assert.ok(header.textContent.includes('v0.2.8'));
  openGroup('meaning');assert.ok(main.textContent.includes('Hikâye Serüveni'));assert.ok(!main.textContent.includes('Kelime Dedektifi'));
  nav('modules');for(const m of MODULES)assert.ok(main.textContent.includes(m.title));
  startModule('word');assert.ok(main.textContent.includes('HEDEF SÖZCÜK'));assert.ok(main.textContent.includes('Adım 1 / 6'));assert.ok(main.textContent.includes('Sonraki adım'));
  const a=session.list[0],wrong=a.options.findIndex((_,i)=>i!==a.answer);
- const stablePanel=main.children[2],stableChoices=session.questionUI.choices,stableButton=stableChoices.children[0],stableDock=main.children[3],stableNext=session.questionUI.nextBtn,initialScroll=motion.scroll,initialFrames=motion.frames;
- assert.equal(stableNext.disabled,true);assert.equal(session.questionUI.retryBtn.hidden,true);
+ const stablePanel=main.children[0].children[2],stableChoices=session.questionUI.choices,stableButton=stableChoices.children[0],stableDock=main.children[1],stableNext=session.questionUI.nextBtn,initialScroll=motion.scroll,initialFrames=motion.frames;
+ assert.equal(stableNext.disabled,true);assert.equal(session.questionUI.retryBtn.hidden,true);assert.equal(stableDock.children[0],session.questionUI.feedbackSlot);assert.ok(!stablePanel.children.includes(session.questionUI.feedbackSlot));
 
  submitDigital(false,wrong,{response:a.options[wrong]});
  assert.ok(main.textContent.includes('Birlikte inceleyelim!'));assert.ok(main.textContent.includes('Tekrar dene'));
- assert.equal(main.children[2],stablePanel);assert.equal(main.children[3],stableDock);assert.equal(session.questionUI.choices,stableChoices);assert.equal(stableChoices.children[0],stableButton);assert.equal(stableNext.disabled,false);assert.equal(session.questionUI.retryBtn.hidden,false);
+ assert.equal(main.children[0].children[2],stablePanel);assert.equal(main.children[1],stableDock);assert.equal(session.questionUI.choices,stableChoices);assert.equal(stableChoices.children[0],stableButton);assert.equal(stableNext.disabled,false);assert.equal(session.questionUI.retryBtn.hidden,false);
  assert.equal(motion.scroll,initialScroll);assert.equal(motion.frames,initialFrames);
- assert.equal(profile.events.length,1);retry();assert.equal(session.feedback,null);assert.equal(main.children[2],stablePanel);assert.equal(stableNext.disabled,true);
+ assert.equal(profile.events.length,1);retry();assert.equal(session.feedback,null);assert.equal(main.children[0].children[2],stablePanel);assert.equal(stableNext.disabled,true);
  submitDigital(true,a.answer,{response:a.options[a.answer]});
- assert.equal(profile.events.length,1);assert.equal(profile.events[0].correct,false);assert.ok(main.textContent.includes('İşte oldu!'));assert.equal(main.children[2],stablePanel);assert.equal(main.children[3],stableDock);assert.equal(stableNext.disabled,false);assert.equal(motion.scroll,initialScroll);assert.equal(motion.frames,initialFrames);
- next();assert.equal(session.firstRecorded,false);assert.notEqual(main.children[2],stablePanel);assert.equal(session.questionUI.nextBtn.disabled,true);
+ assert.equal(profile.events.length,1);assert.equal(profile.events[0].correct,false);assert.ok(main.textContent.includes('İşte oldu!'));assert.equal(main.children[0].children[2],stablePanel);assert.equal(main.children[1],stableDock);assert.equal(stableNext.disabled,false);assert.equal(motion.scroll,initialScroll);assert.equal(motion.frames,initialFrames);
+ next();assert.equal(session.firstRecorded,false);assert.notEqual(main.children[0].children[2],stablePanel);assert.equal(session.questionUI.nextBtn.disabled,true);
  nav('adventure');assert.ok(main.textContent.includes('Rozet koleksiyonum'));assert.ok(main.textContent.includes('Keşfettiğin adımlar'));assert.ok(main.textContent.includes('Keşif haritam'));assert.ok(main.textContent.includes('Son 7 günüm'));nav('calendar');assert.ok(main.textContent.includes('Çalışma Takvimi'));assert.ok(main.textContent.includes('1 çalışma günü'));
  nav('settings');assert.ok(main.textContent.includes('Tema ön izlemesi'));assert.ok(main.textContent.includes('48 seçenek'));assert.ok(main.textContent.includes('Güncellemeleri kontrol et'));assert.ok(!header.textContent.includes('Güncelle'));updateStatus={ready:true,checking:false,applying:false};render();assert.ok(header.textContent.includes('Güncelle'));startModule('word');assert.ok(!header.textContent.includes('Güncelle'));nav('settings');
  nav('parent');assert.ok(main.textContent.includes('Veli PIN’i oluşturun'));parentUnlocked=true;render();
@@ -61,7 +61,7 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
  assert.equal(new Set([...combinations.values()].map(a=>a.module)).size,10);
  for(const a of combinations.values()){
   startModule(a.module);session.list=[a];session.index=0;prepareItem();render();
-  const ui=session.questionUI,top=main.children[0],panel=main.children[2],dock=main.children[3];
+  const ui=session.questionUI,top=main.children[0].children[0],panel=main.children[0].children[2],dock=main.children[1];
   assert.ok(ui);assert.equal(ui.nextBtn.disabled,true);assert.equal(ui.retryBtn.hidden,true);
   const scroll=motion.scroll,frames=motion.frames;
   if(a.type==='choice'){
@@ -78,7 +78,7 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
    session.observationAuthorized=true;renderSessionOnly();const original=ui.body;
    ui.body.listeners.submit({preventDefault(){}});assert.equal(ui.body,original);assert.ok(ui.body.querySelectorAll('input').every(n=>n.disabled));
   }
-  assert.equal(ui.nextBtn.disabled,false);assert.equal(main.children[0],top);assert.equal(main.children[2],panel);assert.equal(main.children[3],dock);assert.equal(motion.scroll,scroll);assert.equal(motion.frames,frames);
+  assert.equal(ui.nextBtn.disabled,false);assert.equal(dock.children[0],ui.feedbackSlot);assert.ok(ui.feedbackSlot.textContent.includes(a.type==='observe'?'Gözlem kaydedildi.':session.feedback==='good'?'Doğru!':'Birlikte inceleyelim!'));assert.ok(!panel.children.includes(ui.feedbackSlot));assert.equal(main.children[0].children[0],top);assert.equal(main.children[0].children[2],panel);assert.equal(main.children[1],dock);assert.equal(motion.scroll,scroll);assert.equal(motion.frames,frames);
   next();assert.ok(session.finished);
  }
   state.parentPin=await createParentPin('654321');parentUnlocked=true;view='manage';dbAvailable=true;let persisted=null;writeState=async v=>{persisted=structuredClone(v)};

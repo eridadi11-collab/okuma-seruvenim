@@ -194,12 +194,7 @@ main{padding-bottom:112px}
 .event-copy{display:grid;gap:3px;min-width:0;flex:1;overflow-wrap:anywhere}
 .event-copy strong{font-size:14px}.event-copy small{font-size:12px;color:var(--muted);font-weight:500}.event-date{font-size:11px;color:var(--muted)}
 .notification-row>.ui-icon{width:16px;flex:none}
-.in-session main:has(.session-actions){padding-bottom:calc(112px + env(safe-area-inset-bottom))}
-.session-actions{position:fixed;z-index:5;bottom:0;left:0;right:0;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:center;background:var(--panel);border-top:1px solid var(--border);box-shadow:0 -6px 22px #0002;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));gap:10px}
-.session-actions button{min-height:54px;flex:1;max-width:420px;white-space:normal;padding:8px 12px}
-html:has(.session-actions){scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom))}
-@media(max-width:540px){.session-actions{gap:7px}.session-actions button{font-size:15px;min-height:52px}.session-panel .feedback{padding:10px}.profile-menu summary{padding:8px}}
-@media(max-height:600px) and (orientation:landscape){.session-actions{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}.session-actions button{min-height:48px}.in-session main:has(.session-actions){padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media(max-width:540px){.profile-menu summary{padding:8px}}
 
 /* v0.2.4 — readable, theme-aware profile pill with a high-contrast notification count. */
 .profile-menu .profile-btn{position:relative;gap:8px;padding:8px 12px 8px 8px;border:1px solid var(--border);border-radius:999px;background:linear-gradient(125deg,var(--panel),var(--soft));box-shadow:0 3px 9px #0001;transition:box-shadow .18s,border-color .18s}
@@ -213,27 +208,35 @@ html:has(.session-actions){scroll-padding-bottom:calc(104px + env(safe-area-inse
 .notification-counter .notification-number{max-width:none;color:inherit;overflow:visible;font-variant-numeric:tabular-nums}
 @media(max-width:420px){.profile-menu .profile-btn{gap:5px;padding:7px 9px 7px 6px}.profile-btn .profile-name{max-width:78px;font-size:13px}.profile-btn .profile-avatar{width:28px;height:28px;font-size:18px}.profile-btn .profile-chevron{font-size:12px}}
 
-/* v0.2.6 — stable question and action area for all activity types. */
-html:has(.stable-question){overflow-anchor:none;scrollbar-gutter:stable}
-.in-session main:has(.stable-question){--question-dock-height:104px;padding-bottom:calc(var(--question-dock-height) + 16px + env(safe-area-inset-bottom))}
-.question-feedback-slot{min-width:0}
-.session-actions.question-dock{box-sizing:border-box;height:calc(104px + env(safe-area-inset-bottom));display:grid;grid-template-rows:26px 54px;gap:6px;padding-block:8px calc(8px + env(safe-area-inset-bottom))}
-.question-status{display:flex;justify-content:center;align-items:center;font-size:15px;font-weight:750;color:var(--muted);line-height:1.2;text-align:center}
-.question-status.good{color:var(--good)}.question-status.bad{color:var(--warn)}
+/* v0.2.8 — three non-overlapping regions: reading pane, feedback pane, actions.
+   The two bottom regions reserve the same height before and after an answer. */
+html:has(.question-workspace){overflow-anchor:none}
+body.in-session:has(.question-workspace){height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+body.in-session:has(.question-workspace)>header{flex:none}
+.in-session main:has(.question-workspace){display:grid;grid-template-rows:minmax(0,1fr) auto;flex:1;min-height:0;width:100%;max-width:900px;margin:0 auto;padding:0;overflow:hidden}
+.question-workspace{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;overflow-anchor:none;padding:16px 24px}
+.question-workspace:focus-visible,.question-feedback-slot:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.question-body{min-width:0}
+.session-actions.question-dock{position:static;z-index:auto;display:grid;grid-template-rows:clamp(106px,16dvh,160px) 54px;flex:none;gap:7px;min-width:0;margin:0;padding:8px max(14px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));border-top:1px solid var(--border);background:var(--panel);box-shadow:0 -4px 14px #0001}
+.question-feedback-slot{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;display:grid;align-content:start;gap:6px;padding:0 2px}
+.question-feedback-slot .gentle-tip{min-height:56px;align-self:start;padding:10px 8px}
+.question-feedback-slot .feedback{padding:9px 12px;line-height:1.4}
+.question-feedback-slot .feedback-title{gap:7px}
+.question-feedback-slot .feedback p{margin:4px 0 0;font-size:14px}
+.question-feedback-slot .word-compare{margin:6px 0 3px;gap:6px}
+.question-feedback-slot .compare-word{padding:4px 6px;border-radius:9px}
+.question-feedback-slot .compare-text{margin-top:2px;font-size:clamp(20px,var(--read-size,29px),27px);line-height:1.25}
+.question-feedback-slot .feedback-target{padding:4px 8px;font-size:23px;line-height:1.3}
+.question-feedback-slot>p{margin:0}
 .question-dock-buttons{display:flex;align-items:stretch;justify-content:center;gap:8px;min-width:0}
-.question-dock-buttons button{min-width:0;min-height:54px;max-height:54px;padding:5px 8px;line-height:1.2}
+.question-dock-buttons button{flex:1;max-width:420px;min-width:0;min-height:54px;max-height:54px;padding:5px 8px;line-height:1.2}
 .question-dock-buttons button[hidden]{display:none}
 .question-dock-buttons .primary:disabled{opacity:1;background:var(--border);color:var(--text)}
-html:has(.stable-question){scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.in-session:has(.question-dock) #notice{top:8px;bottom:auto}
+@media(max-width:720px){.question-workspace{padding:12px 14px}.question-dock-buttons button{font-size:15px}}
 @media(max-height:600px) and (orientation:landscape){
- .session-actions.question-dock{height:calc(88px + env(safe-area-inset-bottom));grid-template-rows:22px 48px;gap:6px;padding-block:5px calc(7px + env(safe-area-inset-bottom))}
+ .session-actions.question-dock{grid-template-rows:clamp(86px,17dvh,106px) 48px;gap:5px;padding-block:5px calc(5px + env(safe-area-inset-bottom))}
  .question-dock-buttons button{min-height:48px;max-height:48px}
- .in-session main:has(.stable-question){--question-dock-height:88px}
- html:has(.stable-question){scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+ .question-workspace{padding-block:8px 12px}
 }
-
-.question-feedback-slot:empty{display:none}
-.question-feedback-slot:not(:empty){display:grid;gap:10px}
-.question-body{min-width:0}
-.in-session:has(.question-dock) #notice{bottom:calc(112px + env(safe-area-inset-bottom))}
-@media(max-height:600px) and (orientation:landscape){.in-session:has(.question-dock) #notice{bottom:calc(96px + env(safe-area-inset-bottom))}}
+@media(max-height:400px){.session-actions.question-dock{grid-template-rows:74px 44px;gap:4px}.question-dock-buttons button{min-height:44px;max-height:44px}}

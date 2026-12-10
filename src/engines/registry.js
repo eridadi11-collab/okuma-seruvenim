@@ -1,4 +1,4 @@
-export const APP_VERSION='0.2.7';
+export const APP_VERSION='0.2.8';
 export const MODULES=[
 {id:'word',title:'Kelime Dedektifi',desc:'Sözcüğün tamamına dikkat et.',icon:'◎',skill:'word'},
 {id:'syllable',title:'Hece Atölyesi',desc:'Heceleri birleştir, sözcüğü oku.',icon:'▦',skill:'syllable'},

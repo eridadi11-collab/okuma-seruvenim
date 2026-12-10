@@ -1,4 +1,7 @@
 # Değişiklikler
+## 0.2.8
+- Tüm çalışma modüllerinde soru, ayrıntılı geri bildirim ve düğmeler ayrı, üst üste binmeyen bölgelerde.
+- Yanıt sonrası yinelenen kısa durum bandı kaldırıldı; geri bildirim ve sonraki adım aynı anda erişilebilir.
 ## 0.2.7
 - Kullanıcı arayüzü terminolojisi: Modül → Serüven → Adım.
 - Soru/görev sayıları, ilerleme etiketi, sonraki adım, bildirimler, rozetler, takvim ve veli raporları uyumlu hale getirildi.
