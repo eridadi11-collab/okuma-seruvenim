@@ -18,8 +18,8 @@ test('yanlış parola veya değiştirilmiş şifreli veri açılmaz',async()=>{
  const bytes=Uint8Array.from(atob(e.ciphertext),c=>c.charCodeAt(0));bytes[0]^=1;const t={...e,ciphertext:btoa(String.fromCharCode(...bytes))};await assert.rejects(decryptBackup(t,password),/Parola yanlış veya/);
  const iv=Uint8Array.from(atob(e.iv),c=>c.charCodeAt(0));iv[0]^=1;await assert.rejects(decryptBackup({...e,iv:btoa(String.fromCharCode(...iv))},password),/Parola yanlış veya/);
 });
-test('kısa parola, PIN veya yalnızca rakamlardan oluşan parola reddedilir',async()=>{
- for(const p of ['123456','123456789012','kısa','            ']){assert.equal(validBackupPassword(p),false);await assert.rejects(encryptBackup(sample(),p),/Yedek parolası/)}
+test('altı karakterden kısa veya boşluklardan oluşan parola reddedilir',async()=>{
+ for(const p of ['12345','00000','kısa','Abc12','      ','            ']){assert.equal(validBackupPassword(p),false);await assert.rejects(encryptBackup(sample(),p),/Yedek parolası/)}
  assert.equal(validBackupPassword(password),true);
 });
 test('bozuk ve değiştirilmiş zarf başlığı işlem öncesinde reddedilir',async()=>{
@@ -27,4 +27,18 @@ test('bozuk ve değiştirilmiş zarf başlığı işlem öncesinde reddedilir',a
 });
 test('eski açık JSON biçimi geçerliliğini korur, yeni şifreli çıktı olarak kabul edilmez',()=>{
  const {parentPin,...state}=sample(),legacy={format:'okuma-seruvenim-backup',version:1,state};assert.deepEqual(validateBackup(legacy),[]);assert.equal(validateEncryptedEnvelope(legacy),false);
+});
+
+test('6 karakterli parola şifreli yedek oluşturur ve geri yükler; eski uzun parolalar da geçerlidir',async()=>{
+ const s=sample(),p='Açık7!',e=await encryptBackup(s,p);
+ assert.equal([...p].length,6);assert.equal(validBackupPassword(p),true);
+ const {parentPin,...rest}=s;assert.deepEqual((await decryptBackup(e,p)).state,rest);
+ await assert.rejects(decryptBackup(e,'Açık8!'),/Parola yanlış veya/);
+ assert.equal(validBackupPassword(password),true);
+});
+
+test('6 rakamlı parola ve baştaki sıfırlar korunarak şifreli yedek geri yüklenir',async()=>{
+ const s=sample(),p='001234';assert.ok(validBackupPassword(p));assert.ok(validBackupPassword('123456'));assert.ok(validBackupPassword('123456789012'));
+ const e=await encryptBackup(s,p);const {parentPin,...rest}=s;assert.deepEqual((await decryptBackup(e,p)).state,rest);
+ await assert.rejects(decryptBackup(e,'001235'),/Parola yanlış veya/);
 });

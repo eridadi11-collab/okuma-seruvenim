@@ -1,3 +1,9 @@
+# v0.3.3
+- Yedek parolası en az 6 karakter olmak üzere yalnızca rakamlardan da oluşabilir. Veli PIN’i, şifreleme ve eski yedekler değişmedi.
+
+# v0.3.2
+- Yedek parolası için alt sınır 6 karakter; daha uzun parolalar geçerli. Şifreleme, PIN ve eski yedek uyumluluğu korunur.
+
 # v0.3.1
 - 207 adımda editoryal inceleme; 29 adımda hayalî sözcük, soru, seçenek veya açıklama revizyonu.
 - Aynı adım/paket kimlikleri ve öğrenci geçmişi korunur. Tanınan özgün genişleme paketi güncellenir; özel paketlere dokunulmaz.

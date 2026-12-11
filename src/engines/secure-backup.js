@@ -2,6 +2,7 @@ import {validateBackup} from './backup.js';
 import {exportProfileState} from './parent.js';
 export const ENCRYPTED_BACKUP_FORMAT='okuma-seruvenim-encrypted-backup';
 export const BACKUP_ITERATIONS=600000;
+export const MIN_BACKUP_PASSWORD=6;
 export const MAX_BACKUP_PLAINTEXT=20*1024*1024;
 export const MAX_BACKUP_FILE=28*1024*1024;
 const encBackup=new TextEncoder();
@@ -10,8 +11,8 @@ const b64Backup=bytes=>{let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fr
 const unb64Backup=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const isBase64Backup=s=>typeof s==='string'&&s.length%4===0&&/^[A-Za-z0-9+/]*={0,2}$/.test(s);
 const backupCrypto=()=>{if(!globalThis.crypto?.subtle||!globalThis.crypto?.getRandomValues)throw Error('Şifreli yedekleme için HTTPS veya güvenli tarayıcı ortamı gerekiyor.');return globalThis.crypto};
-export function validBackupPassword(password){return typeof password==='string'&&[...password].length>=12&&[...password].length<=256&&!/^\s*$/.test(password)&&!/^[0-9]+$/.test(password)}
-function checkBackupPassword(password){if(!validBackupPassword(password))throw Error('Yedek parolası 12–256 karakter olmalı ve yalnızca rakamlardan oluşmamalı.')}
+export function validBackupPassword(password){return typeof password==='string'&&[...password].length>=MIN_BACKUP_PASSWORD&&[...password].length<=256&&!/^\s*$/.test(password)}
+function checkBackupPassword(password){if(!validBackupPassword(password))throw Error('Yedek parolası '+MIN_BACKUP_PASSWORD+'–256 karakter olmalı.')}
 async function deriveBackupKey(password,salt,usage){const c=backupCrypto(),material=await c.subtle.importKey('raw',encBackup.encode(password),'PBKDF2',false,['deriveKey']);return c.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:BACKUP_ITERATIONS},material,{name:'AES-GCM',length:256},false,[usage])}
 const backupAAD=e=>encBackup.encode(JSON.stringify([e.format,e.version,e.kdf,e.iterations,e.cipher,e.salt,e.iv]));
 export function validateEncryptedEnvelope(e){

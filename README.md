@@ -1,4 +1,4 @@
-# OKUMA SERÜVENİM · v0.3.1
+# OKUMA SERÜVENİM · v0.3.3
 **Her sözcük, yeni bir keşif.** Türkçede doğru ve anlayarak okumaya odaklanan, NOVA-07'den bağımsız deneysel eğitim platformu. İlk hedef 2. sınıf. TYMM temaları destekleyici içerik çerçevesidir.
 
 ## İlk çalıştırma
@@ -27,7 +27,7 @@ Dört ana keşif alanı ve destekleyici Türkçe Dünyası, tutarlı SVG simgele
 Kurulu PWA açılışta, yeniden çevrim içi olduğunda, görünür olduğunda ve görünürken beş dakikada bir güncellemeleri denetler. Yeni önbellek tamamen hazır olduğunda sağ üstte Güncelle görünür. Kullanıcı onayı ve yerel kayıt kuyruğunun tamamlanması sonrasında etkinleştirilir; aktif çalışma otomatik yeniden yüklenmez. v0.2.0 bu özelliği içermediğinden v0.2.1 ilk geçişinde uygulamanın bütün açık pencerelerini kapatıp yeniden açmak gerekebilir. Tek dosyalık demo PWA güncellemesini desteklemez. Çalışma Takvimi, Son 7 günüm, Keşif haritam ve Bir sonraki keşfim geçmiş verilerden hesaplanır. Profil simgeleri 48 adettir, eski indeksler korunur. 107 örnek etkinlik ve 12 rozet değişmedi.
 
 ## v0.2.2 — Şifreli yedekler
-Veli → Profil, paket ve yedekleme yönetimi → Yedekleme ve aktarım. Yeni yedek dosyaları AES-256-GCM (128 bit doğrulama etiketi) ile şifrelenir. Parola PBKDF2-HMAC-SHA256, 600.000 tur, her dosyaya ayrı 128 bit rastgele salt ile anahtara dönüştürülür; 96 bit IV ayrı üretilir. En az 12 karakterli, yalnızca rakamlardan oluşmayan parola ve tekrar girişi gerekir. Parola/PIN dosyada saklanmaz. Yanlış parola veya değiştirilmiş şifreli içerik geri yüklenmez. Eski açık JSON yedekleri uyarı ve açık onayla geri yüklenebilir. Mevcut IndexedDB kayıtları şifreli değildir; bu sürüm taşınabilir yedek dosyasını korur. Daha önce dışa aktarılan açık dosyalar otomatik şifrelenmez. Parola unutulursa uygulama dosyayı kurtaramaz.
+Veli → Profil, paket ve yedekleme yönetimi → Yedekleme ve aktarım. Yeni yedek dosyaları AES-256-GCM (128 bit doğrulama etiketi) ile şifrelenir. Parola PBKDF2-HMAC-SHA256, 600.000 tur, her dosyaya ayrı 128 bit rastgele salt ile anahtara dönüştürülür; 96 bit IV ayrı üretilir. En az 12 karakterli (v0.3.2 itibarıyla 6), yalnızca rakamlardan oluşmayan parola (v0.3.3 itibarıyla rakamlar da kabul edilir) ve tekrar girişi gerekir. Parola/PIN dosyada saklanmaz. Yanlış parola veya değiştirilmiş şifreli içerik geri yüklenmez. Eski açık JSON yedekleri uyarı ve açık onayla geri yüklenebilir. Mevcut IndexedDB kayıtları şifreli değildir; bu sürüm taşınabilir yedek dosyasını korur. Daha önce dışa aktarılan açık dosyalar otomatik şifrelenmez. Parola unutulursa uygulama dosyayı kurtaramaz.
 
 ## v0.2.3 — Güvenli profil yönetimi ve bildirimler
 Profil silmek için veli modu, ilk onay, doğru veli PIN’i ve son onay gerekir. Kalıcı kayıt yazımı başarılı olmadan bellek durumu değiştirilmez. Sağ üst profil menüsü son 12 bildirimi, profil değiştirme, ayarlar ve Serüvenim kısayollarını gösterir. Yeni bildirim noktası açıldığında okunmuş sayılır. Tüm bildirimler ekranında daha eski kayıtlar görülebilir; rozetler ilgili karta, çalışma kayıtları ilgili takvim gününe bağlanır. Eski dijital/gözlem olaylarından geçmiş bildirimleri oluşturulur; tamamlanan serüvenlerin özeti bu sürümden itibaren kaydedilir. Yanıt sonrası alt eylem çubuğu görünür kalır; uzun metin gerektiğinde kaydırılabilir.
@@ -65,3 +65,9 @@ Kelime İnşası, Cümle Dedektifi ve diğer kısa seçimli adımlar, Kelime Ded
 - 107 yerleşik ve 100 isteğe bağlı adım korunur. 29 adımın içeriği düzenlendi; kimlikler değişmedi.
 - Yüklü özgün genişleme paketi SHA-256 ile tam eşleşirse revizyon 2’ye yükseltilir; özel paketler değiştirilmez, kurulu olmayan genişleme paketi kendiliğinden eklenmez. Önceki yanıtlar olduğu gibi saklanır.
 - Genel sözlük taraması ve uzman doğrulaması tamamlanmadığından içerik editoryal taslak durumunda kalır.
+
+## v0.3.2 — Yedek parolası
+Yedek parolasının alt sınırı 6 karakterdir; daha uzun parolalar da kabul edilir. Yalnızca rakamlardan oluşan parolalar kabul edilmez. Veli PIN’i, şifreli dosya biçimi ve önceki yedeklerle uyumluluk değişmedi. Daha uzun parolalar önerilir.
+
+## v0.3.3 — Sayısal yedek parolaları
+En az 6 karakterlik sayısal yedek parolaları da kabul edilir. Başında sıfır olan parolalar metin olarak korunur. Önceki parolalar geçerlidir; kısa sayısal parolalar daha kolay tahmin edilebilir, uzun ve karışık parolalar önerilir.
