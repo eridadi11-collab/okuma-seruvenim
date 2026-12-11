@@ -1,0 +1,1861 @@
+{
+  "schemaVersion": "1.0",
+  "packageId": "os-expansion-001",
+  "title": "OKUMA SERÜVENİM – İçerik Genişleme Paketi 01 (100 Adım)",
+  "grade": 2,
+  "description": "100 özgün adım; v0.3.1 içerik kalite revizyonu. Editoryal inceleme yapıldı, uzman incelemesi bekliyor.",
+  "qualityReview": {
+    "linguisticReview": "editorial-draft",
+    "pedagogicalReview": "pending",
+    "editorialReview": "2026-12-11: Sözcük, hece, ek, soru, seçenek ve cevap denetimi; hayalî biçimler ses uyumu yönünden düzenlendi. Tam sözlük taraması ve bağımsız uzman incelemesi tamamlanmadı.",
+    "references": [
+      "https://yazim.tdk.gov.tr/content",
+      "https://tdk.gov.tr/icerik/yazim-kurallari/hece-yapisi-ve-satir-sonunda-kelimelerin-bolunmesi/",
+      "https://yazim.tdk.gov.tr/content/02-sesler-ve-ses-uyumlari.html",
+      "https://sozluk.gov.tr/kelime/met",
+      "https://tymm.meb.gov.tr/ogretim-programlari/ilkokul-turkce-dersi/3"
+    ]
+  },
+  "activities": [
+    {
+      "id": "exp01-001",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "muz",
+      "options": [
+        "muz",
+        "buz",
+        "tuz"
+      ],
+      "answer": 0,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: muz.",
+      "skillTags": [
+        "tam-sözcük",
+        "harf-farkı"
+      ]
+    },
+    {
+      "id": "exp01-002",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "taş",
+      "options": [
+        "baş",
+        "taş",
+        "kaş"
+      ],
+      "answer": 1,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: taş.",
+      "skillTags": [
+        "tam-sözcük",
+        "harf-farkı"
+      ]
+    },
+    {
+      "id": "exp01-003",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "süt",
+      "options": [
+        "süs",
+        "söz",
+        "süt"
+      ],
+      "answer": 2,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: süt.",
+      "skillTags": [
+        "tam-sözcük",
+        "harf-farkı"
+      ]
+    },
+    {
+      "id": "exp01-004",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "dal",
+      "options": [
+        "dal",
+        "bal",
+        "dar"
+      ],
+      "answer": 0,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: dal.",
+      "skillTags": [
+        "tam-sözcük",
+        "harf-farkı"
+      ]
+    },
+    {
+      "id": "exp01-005",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "kürek",
+      "options": [
+        "börek",
+        "kürek",
+        "yürek"
+      ],
+      "answer": 1,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: kürek.",
+      "skillTags": [
+        "tam-sözcük",
+        "harf-farkı"
+      ]
+    },
+    {
+      "id": "exp01-006",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "sepet",
+      "options": [
+        "sefer",
+        "sepete",
+        "sepet"
+      ],
+      "answer": 2,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: sepet.",
+      "skillTags": [
+        "tam-sözcük",
+        "harf-farkı"
+      ]
+    },
+    {
+      "id": "exp01-007",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "kabak",
+      "options": [
+        "kabak",
+        "tabak",
+        "kapak"
+      ],
+      "answer": 0,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: kabak.",
+      "skillTags": [
+        "tam-sözcük",
+        "harf-farkı"
+      ]
+    },
+    {
+      "id": "exp01-008",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "tarak",
+      "options": [
+        "tabak",
+        "tarak",
+        "tarla"
+      ],
+      "answer": 1,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: tarak.",
+      "skillTags": [
+        "tam-sözcük",
+        "harf-farkı"
+      ]
+    },
+    {
+      "id": "exp01-009",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "martılar",
+      "options": [
+        "martıları",
+        "martılarla",
+        "martılar"
+      ],
+      "answer": 2,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: martılar.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "exp01-010",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "kavunlar",
+      "options": [
+        "kavunlar",
+        "kavunları",
+        "kavunlardan"
+      ],
+      "answer": 0,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: kavunlar.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "exp01-011",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "çiçeğim",
+      "options": [
+        "çiçekler",
+        "çiçeğim",
+        "çiçeğin"
+      ],
+      "answer": 1,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: çiçeğim.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "exp01-012",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "çoraplar",
+      "options": [
+        "çorapları",
+        "çoraplarım",
+        "çoraplar"
+      ],
+      "answer": 2,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: çoraplar.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "exp01-013",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "bahçemizde",
+      "options": [
+        "bahçemizde",
+        "bahçenizde",
+        "bahçemizden"
+      ],
+      "answer": 0,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: bahçemizde.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "exp01-014",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "köyümüzde",
+      "options": [
+        "köyümüzden",
+        "köyümüzde",
+        "köyünüzde"
+      ],
+      "answer": 1,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: köyümüzde.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "exp01-015",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "balıkçılar",
+      "options": [
+        "balıkçılık",
+        "balıkçıları",
+        "balıkçılar"
+      ],
+      "answer": 2,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: balıkçılar.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "exp01-016",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "öğretmenim",
+      "options": [
+        "öğretmenim",
+        "öğretmenin",
+        "öğretmenimiz"
+      ],
+      "answer": 0,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: öğretmenim.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "exp01-017",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "çantalarımızdan",
+      "options": [
+        "çantalarımızda",
+        "çantalarımızdan",
+        "çantalarınızdan"
+      ],
+      "answer": 1,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: çantalarımızdan.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "exp01-018",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "kütüphanemizde",
+      "options": [
+        "kütüphanenizde",
+        "kütüphanemizden",
+        "kütüphanemizde"
+      ],
+      "answer": 2,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: kütüphanemizde.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "exp01-019",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "oyunlarımızda",
+      "options": [
+        "oyunlarımızda",
+        "oyunlarınızda",
+        "oyunlarımızdan"
+      ],
+      "answer": 0,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: oyunlarımızda.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "exp01-020",
+      "module": "word",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Hedef sözcüğün aynısını bul. Sonra sesli oku.",
+      "stimulus": "defterlerinizden",
+      "options": [
+        "defterlerinizde",
+        "defterlerinizden",
+        "defterlerimizden"
+      ],
+      "answer": 1,
+      "feedback": "Bütün harfleri ve sözcüğün sonunu kontrol et: defterlerinizden.",
+      "skillTags": [
+        "tam-sözcük",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "exp01-021",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 1,
+      "prompt": "Heceleri sıraya koy. Oluşan sözcüğü sesli oku.",
+      "target": "kutu",
+      "parts": [
+        "ku",
+        "tu"
+      ],
+      "feedback": "Heceleri sırayla birleştir: ku-tu. Sözcük: kutu.",
+      "skillTags": [
+        "hece-sıralama",
+        "birleştirme"
+      ]
+    },
+    {
+      "id": "exp01-022",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 1,
+      "prompt": "Heceleri sıraya koy. Oluşan sözcüğü sesli oku.",
+      "target": "simit",
+      "parts": [
+        "si",
+        "mit"
+      ],
+      "feedback": "Heceleri sırayla birleştir: si-mit. Sözcük: simit.",
+      "skillTags": [
+        "hece-sıralama",
+        "birleştirme"
+      ]
+    },
+    {
+      "id": "exp01-023",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 2,
+      "prompt": "Heceleri sıraya koy. Oluşan sözcüğü sesli oku.",
+      "target": "domates",
+      "parts": [
+        "do",
+        "ma",
+        "tes"
+      ],
+      "feedback": "Heceleri sırayla birleştir: do-ma-tes. Sözcük: domates.",
+      "skillTags": [
+        "hece-sıralama",
+        "birleştirme"
+      ]
+    },
+    {
+      "id": "exp01-024",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 2,
+      "prompt": "Heceleri sıraya koy. Oluşan sözcüğü sesli oku.",
+      "target": "karpuz",
+      "parts": [
+        "kar",
+        "puz"
+      ],
+      "feedback": "Heceleri sırayla birleştir: kar-puz. Sözcük: karpuz.",
+      "skillTags": [
+        "hece-sıralama",
+        "birleştirme"
+      ]
+    },
+    {
+      "id": "exp01-025",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 3,
+      "prompt": "Heceleri sıraya koy. Oluşan sözcüğü sesli oku.",
+      "target": "mandalina",
+      "parts": [
+        "man",
+        "da",
+        "li",
+        "na"
+      ],
+      "feedback": "Heceleri sırayla birleştir: man-da-li-na. Sözcük: mandalina.",
+      "skillTags": [
+        "hece-sıralama",
+        "birleştirme"
+      ]
+    },
+    {
+      "id": "exp01-026",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 3,
+      "prompt": "Heceleri sıraya koy. Oluşan sözcüğü sesli oku.",
+      "target": "kurbağa",
+      "parts": [
+        "kur",
+        "ba",
+        "ğa"
+      ],
+      "feedback": "Heceleri sırayla birleştir: kur-ba-ğa. Sözcük: kurbağa.",
+      "skillTags": [
+        "hece-sıralama",
+        "birleştirme"
+      ]
+    },
+    {
+      "id": "exp01-027",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 4,
+      "prompt": "Heceleri sıraya koy. Oluşan sözcüğü sesli oku.",
+      "target": "güvercin",
+      "parts": [
+        "gü",
+        "ver",
+        "cin"
+      ],
+      "feedback": "Heceleri sırayla birleştir: gü-ver-cin. Sözcük: güvercin.",
+      "skillTags": [
+        "hece-sıralama",
+        "birleştirme"
+      ]
+    },
+    {
+      "id": "exp01-028",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 4,
+      "prompt": "Heceleri sıraya koy. Oluşan sözcüğü sesli oku.",
+      "target": "bisiklet",
+      "parts": [
+        "bi",
+        "sik",
+        "let"
+      ],
+      "feedback": "Heceleri sırayla birleştir: bi-sik-let. Sözcük: bisiklet.",
+      "skillTags": [
+        "hece-sıralama",
+        "birleştirme"
+      ]
+    },
+    {
+      "id": "exp01-029",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 5,
+      "prompt": "Heceleri sıraya koy. Oluşan sözcüğü sesli oku.",
+      "target": "bahçelerimiz",
+      "parts": [
+        "bah",
+        "çe",
+        "le",
+        "ri",
+        "miz"
+      ],
+      "feedback": "Heceleri sırayla birleştir: bah-çe-le-ri-miz. Sözcük: bahçelerimiz.",
+      "skillTags": [
+        "hece-sıralama",
+        "birleştirme"
+      ]
+    },
+    {
+      "id": "exp01-030",
+      "module": "syllable",
+      "type": "order",
+      "difficulty": 5,
+      "prompt": "Heceleri sıraya koy. Oluşan sözcüğü sesli oku.",
+      "target": "öğretmenlerimiz",
+      "parts": [
+        "öğ",
+        "ret",
+        "men",
+        "le",
+        "ri",
+        "miz"
+      ],
+      "feedback": "Heceleri sırayla birleştir: öğ-ret-men-le-ri-miz. Sözcük: öğretmenlerimiz.",
+      "skillTags": [
+        "hece-sıralama",
+        "birleştirme"
+      ]
+    },
+    {
+      "id": "exp01-031",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi sesli oku.",
+      "stimulus": "müv",
+      "options": [
+        "müv",
+        "müf",
+        "müp"
+      ],
+      "answer": 0,
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: müv.",
+      "skillTags": [
+        "hayalî-sözcük",
+        "ses-harf-eşleme",
+        "tahmin-etmeden-okuma"
+      ]
+    },
+    {
+      "id": "exp01-032",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi sesli oku.",
+      "stimulus": "zöp",
+      "options": [
+        "zöf",
+        "zöp",
+        "zöt"
+      ],
+      "answer": 1,
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: zöp.",
+      "skillTags": [
+        "hayalî-sözcük",
+        "ses-harf-eşleme",
+        "tahmin-etmeden-okuma"
+      ]
+    },
+    {
+      "id": "exp01-033",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi sesli oku.",
+      "stimulus": "növek",
+      "options": [
+        "növet",
+        "növep",
+        "növek"
+      ],
+      "answer": 2,
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: növek.",
+      "skillTags": [
+        "hayalî-sözcük",
+        "ses-harf-eşleme",
+        "tahmin-etmeden-okuma"
+      ]
+    },
+    {
+      "id": "exp01-034",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi sesli oku.",
+      "stimulus": "mivip",
+      "options": [
+        "mivip",
+        "mivik",
+        "mivit"
+      ],
+      "answer": 0,
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: mivip.",
+      "skillTags": [
+        "hayalî-sözcük",
+        "ses-harf-eşleme",
+        "tahmin-etmeden-okuma"
+      ]
+    },
+    {
+      "id": "exp01-035",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi sesli oku.",
+      "stimulus": "züpüne",
+      "options": [
+        "züpüme",
+        "züpüne",
+        "züpüfe"
+      ],
+      "answer": 1,
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: züpüne.",
+      "skillTags": [
+        "hayalî-sözcük",
+        "ses-harf-eşleme",
+        "tahmin-etmeden-okuma"
+      ]
+    },
+    {
+      "id": "exp01-036",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi sesli oku.",
+      "stimulus": "nöreke",
+      "options": [
+        "nöleke",
+        "nörete",
+        "nöreke"
+      ],
+      "answer": 2,
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: nöreke.",
+      "skillTags": [
+        "hayalî-sözcük",
+        "ses-harf-eşleme",
+        "tahmin-etmeden-okuma"
+      ]
+    },
+    {
+      "id": "exp01-037",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi sesli oku.",
+      "stimulus": "vemelik",
+      "options": [
+        "vemelik",
+        "venelik",
+        "vemelit"
+      ],
+      "answer": 0,
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: vemelik.",
+      "skillTags": [
+        "hayalî-sözcük",
+        "ses-harf-eşleme",
+        "tahmin-etmeden-okuma"
+      ]
+    },
+    {
+      "id": "exp01-038",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi sesli oku.",
+      "stimulus": "pöfekim",
+      "options": [
+        "püfekim",
+        "pöfekim",
+        "pöfekin"
+      ],
+      "answer": 1,
+      "feedback": "Anlamlı bir sözcük uydurmadan bütün harfleri sırayla oku: pöfekim.",
+      "skillTags": [
+        "hayalî-sözcük",
+        "ses-harf-eşleme",
+        "tahmin-etmeden-okuma"
+      ]
+    },
+    {
+      "id": "exp01-039",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi sesli oku.",
+      "stimulus": "nüvelepe",
+      "options": [
+        "nüvelete",
+        "nüverele",
+        "nüvelepe"
+      ],
+      "answer": 2,
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: nüvelepe.",
+      "skillTags": [
+        "hayalî-sözcük",
+        "ses-harf-eşleme",
+        "tahmin-etmeden-okuma"
+      ]
+    },
+    {
+      "id": "exp01-040",
+      "module": "nonword",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi sesli oku.",
+      "stimulus": "zömepine",
+      "options": [
+        "zömepine",
+        "zömepime",
+        "zömenipe"
+      ],
+      "answer": 0,
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: zömepine.",
+      "skillTags": [
+        "hayalî-sözcük",
+        "ses-harf-eşleme",
+        "tahmin-etmeden-okuma"
+      ]
+    },
+    {
+      "id": "exp01-041",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "köy + ler",
+      "options": [
+        "köylü",
+        "köyler",
+        "köyde"
+      ],
+      "answer": 1,
+      "feedback": "Her parçayı sırayla birleştir: köyler.",
+      "skillTags": [
+        "ek-farkı",
+        "sözcük-inşası"
+      ]
+    },
+    {
+      "id": "exp01-042",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "ev + im",
+      "options": [
+        "evin",
+        "evler",
+        "evim"
+      ],
+      "answer": 2,
+      "feedback": "Her parçayı sırayla birleştir: evim.",
+      "skillTags": [
+        "ek-farkı",
+        "sözcük-inşası"
+      ]
+    },
+    {
+      "id": "exp01-043",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "su + cu",
+      "options": [
+        "sucu",
+        "sulu",
+        "suya"
+      ],
+      "answer": 0,
+      "feedback": "Her parçayı sırayla birleştir: sucu.",
+      "skillTags": [
+        "ek-farkı",
+        "sözcük-inşası"
+      ]
+    },
+    {
+      "id": "exp01-044",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "göz + lük",
+      "options": [
+        "gözlükçü",
+        "gözlük",
+        "gözler"
+      ],
+      "answer": 1,
+      "feedback": "Her parçayı sırayla birleştir: gözlük.",
+      "skillTags": [
+        "ek-farkı",
+        "sözcük-inşası"
+      ]
+    },
+    {
+      "id": "exp01-045",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "kapı + lar + ımız",
+      "options": [
+        "kapılarınız",
+        "kapılarından",
+        "kapılarımız"
+      ],
+      "answer": 2,
+      "feedback": "Her parçayı sırayla birleştir: kapılarımız.",
+      "skillTags": [
+        "ek-farkı",
+        "sözcük-inşası"
+      ]
+    },
+    {
+      "id": "exp01-046",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "kuş + lar + dan",
+      "options": [
+        "kuşlardan",
+        "kuşların",
+        "kuşlarda"
+      ],
+      "answer": 0,
+      "feedback": "Her parçayı sırayla birleştir: kuşlardan.",
+      "skillTags": [
+        "ek-farkı",
+        "sözcük-inşası"
+      ]
+    },
+    {
+      "id": "exp01-047",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "sınıf + ta + ki",
+      "options": [
+        "sınıfta",
+        "sınıftaki",
+        "sınıftan"
+      ],
+      "answer": 1,
+      "feedback": "Her parçayı sırayla birleştir: sınıftaki.",
+      "skillTags": [
+        "ek-farkı",
+        "sözcük-inşası"
+      ]
+    },
+    {
+      "id": "exp01-048",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "duvar + lar + ı",
+      "options": [
+        "duvarlar",
+        "duvarlarda",
+        "duvarları"
+      ],
+      "answer": 2,
+      "feedback": "Her parçayı sırayla birleştir: duvarları.",
+      "skillTags": [
+        "ek-farkı",
+        "sözcük-inşası"
+      ]
+    },
+    {
+      "id": "exp01-049",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "bahçe + ler + imiz + de",
+      "options": [
+        "bahçelerimizde",
+        "bahçelerinizde",
+        "bahçelerimizden"
+      ],
+      "answer": 0,
+      "feedback": "Her parçayı sırayla birleştir: bahçelerimizde.",
+      "skillTags": [
+        "ek-farkı",
+        "sözcük-inşası"
+      ]
+    },
+    {
+      "id": "exp01-050",
+      "module": "morphology",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Parçaları birleştirince hangi sözcük oluşur?",
+      "stimulus": "defter + ler + iniz + den",
+      "options": [
+        "defterlerinizde",
+        "defterlerinizden",
+        "defterlerimizden"
+      ],
+      "answer": 1,
+      "feedback": "Her parçayı sırayla birleştir: defterlerinizden.",
+      "skillTags": [
+        "ek-farkı",
+        "sözcük-inşası"
+      ]
+    },
+    {
+      "id": "exp01-051",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Top nereye kondu?",
+      "stimulus": "Elif topu kutuya koydu.",
+      "options": [
+        "Sepete",
+        "Dolaba",
+        "Kutuya"
+      ],
+      "answer": 2,
+      "feedback": "Kutuya sözcüğü topun konduğu yeri gösterir.",
+      "skillTags": [
+        "yer"
+      ]
+    },
+    {
+      "id": "exp01-052",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Aras’ın atkısı ne renk?",
+      "stimulus": "Aras kırmızı atkısını taktı.",
+      "options": [
+        "Kırmızı",
+        "Mavi",
+        "Yeşil"
+      ],
+      "answer": 0,
+      "feedback": "Cümlede atkının rengi kırmızı olarak belirtiliyor.",
+      "skillTags": [
+        "renk"
+      ]
+    },
+    {
+      "id": "exp01-053",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Duru kaç mandalina aldı?",
+      "stimulus": "Duru üç mandalina aldı.",
+      "options": [
+        "Dört",
+        "Üç",
+        "İki"
+      ],
+      "answer": 1,
+      "feedback": "Üç sözcüğü alınan mandalina sayısını gösterir.",
+      "skillTags": [
+        "sayı"
+      ]
+    },
+    {
+      "id": "exp01-054",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Mert nereye yürüdü?",
+      "stimulus": "Mert okuldan parka yürüdü.",
+      "options": [
+        "Okula",
+        "Eve",
+        "Parka"
+      ],
+      "answer": 2,
+      "feedback": "Parka sözcüğü Mert’in gittiği yeri gösterir.",
+      "skillTags": [
+        "yön",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "exp01-055",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Zeynep ne zaman süt içti?",
+      "stimulus": "Zeynep sabah süt içti.",
+      "options": [
+        "Sabah",
+        "Akşam",
+        "Öğle"
+      ],
+      "answer": 0,
+      "feedback": "Sabah sözcüğü içme zamanını belirtir.",
+      "skillTags": [
+        "zaman"
+      ]
+    },
+    {
+      "id": "exp01-056",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Kalem nerede?",
+      "stimulus": "Mavi kalem çekmecenin içinde duruyor.",
+      "options": [
+        "Çantanın yanında",
+        "Çekmecenin içinde",
+        "Masanın altında"
+      ],
+      "answer": 1,
+      "feedback": "Cümlede kalemin çekmecenin içinde olduğu yazıyor.",
+      "skillTags": [
+        "yer"
+      ]
+    },
+    {
+      "id": "exp01-057",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Can bugün ne yapmadı?",
+      "stimulus": "Can bugün bisiklete binmedi.",
+      "options": [
+        "Kitap okumadı.",
+        "Parka gitmedi.",
+        "Bisiklete binmedi."
+      ],
+      "answer": 2,
+      "feedback": "Binmedi sözcüğündeki olumsuzluk ekine dikkat et.",
+      "skillTags": [
+        "olumsuzluk"
+      ]
+    },
+    {
+      "id": "exp01-058",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Ekin silgisini kime verdi?",
+      "stimulus": "Ekin, Eda’ya silgisini verdi.",
+      "options": [
+        "Eda’ya",
+        "Ekin’e",
+        "Öğretmenine"
+      ],
+      "answer": 0,
+      "feedback": "Ekin veriyor, Eda ise silgiyi alıyor.",
+      "skillTags": [
+        "kişi",
+        "ek-farkı"
+      ]
+    },
+    {
+      "id": "exp01-059",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Kitap nereden alındı?",
+      "stimulus": "Kırmızı kitap raftan masaya kondu.",
+      "options": [
+        "Çantadan",
+        "Raftan",
+        "Masadan"
+      ],
+      "answer": 1,
+      "feedback": "Raftan sözcüğü kitabın alındığı yeri açıklar.",
+      "skillTags": [
+        "ayrılma"
+      ]
+    },
+    {
+      "id": "exp01-060",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Bora önce ne yaptı?",
+      "stimulus": "Bora önce ellerini yıkadı, sonra yemek yedi.",
+      "options": [
+        "Yemek yedi.",
+        "Su içti.",
+        "Ellerini yıkadı."
+      ],
+      "answer": 2,
+      "feedback": "Önce sözcüğü ilk yapılan işi gösterir.",
+      "skillTags": [
+        "olay-sırası"
+      ]
+    },
+    {
+      "id": "exp01-061",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Hangi kuş uçtu?",
+      "stimulus": "Sarı kuş değil, mavi kuş uçtu.",
+      "options": [
+        "Mavi kuş",
+        "Sarı kuş",
+        "İki kuş da"
+      ],
+      "answer": 0,
+      "feedback": "Değil sözcüğü sarı kuşu ayırıyor; uçan mavi kuştur.",
+      "skillTags": [
+        "karşıtlık"
+      ]
+    },
+    {
+      "id": "exp01-062",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Sulu boya nerede?",
+      "stimulus": "Suna’nın boya kalemleri çekmecede, sulu boyası çantada.",
+      "options": [
+        "Rafta",
+        "Çantada",
+        "Çekmecede"
+      ],
+      "answer": 1,
+      "feedback": "İki nesnenin bulunduğu yer farklıdır; sulu boya çantadadır.",
+      "skillTags": [
+        "ayrıntı"
+      ]
+    },
+    {
+      "id": "exp01-063",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Deniz ne zaman eve döndü?",
+      "stimulus": "Deniz yağmur başlamadan eve döndü.",
+      "options": [
+        "Yağmur başladıktan sonra",
+        "Yağmur durunca",
+        "Yağmur başlamadan"
+      ],
+      "answer": 2,
+      "feedback": "Başlamadan sözcüğü dönüşün yağmurdan önce olduğunu anlatır.",
+      "skillTags": [
+        "zaman-ilişkisi"
+      ]
+    },
+    {
+      "id": "exp01-064",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Kardeşi hangi meyveyi aldı?",
+      "stimulus": "Ece elmayı değil, armudu kardeşine verdi.",
+      "options": [
+        "Armut",
+        "Elma",
+        "İkisini de"
+      ],
+      "answer": 0,
+      "feedback": "Elmayı değil ifadesi elmayı dışarıda bırakıyor.",
+      "skillTags": [
+        "olumsuzluk",
+        "ayrıntı"
+      ]
+    },
+    {
+      "id": "exp01-065",
+      "module": "sentence",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Kerem’de ne kaldı?",
+      "stimulus": "Kerem, Ayla’ya kitabı verdi ama ayracı kendinde tuttu.",
+      "options": [
+        "Defter",
+        "Ayraç",
+        "Kitap"
+      ],
+      "answer": 1,
+      "feedback": "Ama sözcüğünden sonra ayracı kendinde tuttuğu belirtiliyor.",
+      "skillTags": [
+        "karşılaştırma",
+        "ayrıntı"
+      ]
+    },
+    {
+      "id": "exp01-066",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Lina ne ekti?",
+      "stimulus": "Lina bahçeye bir fasulye tohumu ekti. Her gün toprağı suladı.",
+      "options": [
+        "Buğday tanesi",
+        "Elma çekirdeği",
+        "Fasulye tohumu"
+      ],
+      "answer": 2,
+      "feedback": "İlk cümlede ekilen tohumun fasulye olduğu belirtiliyor.",
+      "skillTags": [
+        "açık-bilgi"
+      ]
+    },
+    {
+      "id": "exp01-067",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Çocuklar kutuya ne attı?",
+      "stimulus": "Okulun girişinde sarı bir kutu vardı. Çocuklar kâğıtları bu kutuya attı.",
+      "options": [
+        "Kâğıt",
+        "Cam",
+        "Taş"
+      ],
+      "answer": 0,
+      "feedback": "İkinci cümle kutuya atılanları açıklıyor.",
+      "skillTags": [
+        "açık-bilgi"
+      ]
+    },
+    {
+      "id": "exp01-068",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Umut suyunu ne zaman içti?",
+      "stimulus": "Umut sabah çantasına su koydu. Teneffüste suyunu içti.",
+      "options": [
+        "Akşam",
+        "Teneffüste",
+        "Derste"
+      ],
+      "answer": 1,
+      "feedback": "Teneffüste sözcüğü sorunun cevabıdır.",
+      "skillTags": [
+        "açık-bilgi"
+      ]
+    },
+    {
+      "id": "exp01-069",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Mina şemsiyeyi niçin kullanabilir?",
+      "stimulus": "Mina şemsiyesini aldı. Dışarı çıktığında yağmur yağıyordu.",
+      "options": [
+        "Kitap okumak için",
+        "Çantasını boyamak için",
+        "Yağmurda ıslanmamak için"
+      ],
+      "answer": 2,
+      "feedback": "Yağmurlu havada şemsiye ıslanmayı önlemeye yardımcı olur.",
+      "skillTags": [
+        "neden-sonuç"
+      ]
+    },
+    {
+      "id": "exp01-070",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Eren nasıl davrandı?",
+      "stimulus": "Eren muzunu iki parçaya böldü. Bir parçayı arkadaşına verdi.",
+      "options": [
+        "Paylaşımcı",
+        "Dalgın",
+        "Sabırsız"
+      ],
+      "answer": 0,
+      "feedback": "Muzunun bir parçasını arkadaşına vermesi paylaşmadır.",
+      "skillTags": [
+        "çıkarım"
+      ]
+    },
+    {
+      "id": "exp01-071",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Selin çiçeğe ne sağlamak istedi?",
+      "stimulus": "Selin çiçeği pencereye yaklaştırdı. Perdeleri de açtı.",
+      "options": [
+        "Daha fazla su",
+        "Daha çok güneş ışığı",
+        "Daha serin bir ortam"
+      ],
+      "answer": 1,
+      "feedback": "Pencere ve açık perdeler ışığın içeri girmesini sağlar.",
+      "skillTags": [
+        "çıkarım"
+      ]
+    },
+    {
+      "id": "exp01-072",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Ulaş niçin sesini alçalttı?",
+      "stimulus": "Kütüphanede iki çocuk sessizce kitap okuyordu. Ulaş içeri girince sesini alçalttı.",
+      "options": [
+        "Bir arkadaşını çağırmak için",
+        "Kitapların yerini sormak için",
+        "Okuyanları rahatsız etmemek için"
+      ],
+      "answer": 2,
+      "feedback": "Çocukların sessizce okuması, Ulaş’ın davranışını açıklar.",
+      "skillTags": [
+        "neden-sonuç"
+      ]
+    },
+    {
+      "id": "exp01-073",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Ada’nın çantasında hangisi vardı?",
+      "stimulus": "Ada beslenme çantasını açtı. Elması duruyordu ama ekmeğini evde unutmuştu.",
+      "options": [
+        "Elma",
+        "Ekmek",
+        "İkisi de"
+      ],
+      "answer": 0,
+      "feedback": "Ama sözcüğünden sonra ekmeğin evde unutulduğu belirtiliyor.",
+      "skillTags": [
+        "olumsuzluk",
+        "ayrıntı"
+      ]
+    },
+    {
+      "id": "exp01-074",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Pelin defteri nerede buldu?",
+      "stimulus": "Pelin defterini aradı. Önce raflara, sonra çekmeceye baktı. Defterini çekmecede buldu.",
+      "options": [
+        "Bahçede",
+        "Çekmecede",
+        "Rafta"
+      ],
+      "answer": 1,
+      "feedback": "Son cümle defterin bulunduğu yeri söylüyor.",
+      "skillTags": [
+        "olay-sırası",
+        "açık-bilgi"
+      ]
+    },
+    {
+      "id": "exp01-075",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Nehir’in davranışı neyi gösterir?",
+      "stimulus": "Efe’nin kalemi kırıldı. Yedeği yoktu. Yanındaki Nehir çantasından bir kalem çıkardı ve Efe’ye uzattı.",
+      "options": [
+        "Sabırlı olmayı",
+        "Düzenli çalışmayı",
+        "Yardımlaşmayı"
+      ],
+      "answer": 2,
+      "feedback": "Nehir, kalemi olmayan arkadaşına yardım etti.",
+      "skillTags": [
+        "çıkarım",
+        "değer"
+      ]
+    },
+    {
+      "id": "exp01-076",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Mete’nin planında ne değişti?",
+      "stimulus": "Mete’nin yüzme dersi cumartesi saat üçte başlayacaktı. Annesi dersin saat dörtte başlayacağını söyledi.",
+      "options": [
+        "Başlama saati",
+        "Dersin günü",
+        "Yapacağı spor"
+      ],
+      "answer": 0,
+      "feedback": "Cumartesi ve yüzme değişmiyor; yalnızca saat değişiyor.",
+      "skillTags": [
+        "karşılaştırma"
+      ]
+    },
+    {
+      "id": "exp01-077",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Bahar nesneleri niçin ayırdı?",
+      "stimulus": "Bahar küçük taşları bir kutuya, yaprakları başka bir kutuya koydu. Böylece aradığı nesneyi kolayca buldu.",
+      "options": [
+        "Yaprakları kurutmak için",
+        "Kolayca bulmak için",
+        "Kutulara daha çok eşya sığdırmak için"
+      ],
+      "answer": 1,
+      "feedback": "Son cümle nesneleri ayırmanın sonucunu anlatıyor.",
+      "skillTags": [
+        "neden-sonuç"
+      ]
+    },
+    {
+      "id": "exp01-078",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Arda’nın çözmek istediği sorun neydi?",
+      "stimulus": "Arda pencereyi kapattı, çünkü dışarıdan gelen ses ders çalışmasına engel oluyordu. Ardından çalışmaya devam etti.",
+      "options": [
+        "Odanın karanlık olması",
+        "Defterinin kaybolması",
+        "Dışarıdan gelen gürültü"
+      ],
+      "answer": 2,
+      "feedback": "Çünkü ifadesi pencereyi kapatma nedenini açıklıyor.",
+      "skillTags": [
+        "neden-sonuç",
+        "çıkarım"
+      ]
+    },
+    {
+      "id": "exp01-079",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Derya niçin ek süre istedi?",
+      "stimulus": "Derya bir kitabı cuma günü aldı. Pazartesi geri vermesi gerekiyordu. Hafta sonu bitiremediği için öğretmeninden bir gün daha istedi.",
+      "options": [
+        "Kitabını bitiremediği için",
+        "Kitabını kaybettiği için",
+        "Pazartesi tatil olduğu için"
+      ],
+      "answer": 0,
+      "feedback": "Son cümle ek süre isteme nedenini açıkça belirtiyor.",
+      "skillTags": [
+        "neden-sonuç",
+        "zaman"
+      ]
+    },
+    {
+      "id": "exp01-080",
+      "module": "meaning",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Deniz neyi karşılaştırıyordu?",
+      "stimulus": "Deniz iki bardağa aynı miktarda su koydu. Birini güneşe, ötekini gölgeye bıraktı. Bir süre sonra güneşteki bardakta daha az su vardı.",
+      "options": [
+        "Bardakların biçimlerini",
+        "Güneş ve gölgedeki su miktarını",
+        "Başlangıçtaki su miktarlarını"
+      ],
+      "answer": 1,
+      "feedback": "İki bardak farklı yerlere konmuş ve kalan su miktarları karşılaştırılmıştır.",
+      "skillTags": [
+        "karşılaştırma",
+        "çıkarım"
+      ]
+    },
+    {
+      "id": "exp01-081",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Beren kahvaltıdan sonra ne yaptı?",
+      "stimulus": "Beren sabah uyandı. Dişlerini fırçaladı ve kahvaltı yaptı. Sonra okul çantasını aldı.",
+      "options": [
+        "Dişlerini fırçaladı.",
+        "Uyudu.",
+        "Okul çantasını aldı."
+      ],
+      "answer": 2,
+      "feedback": "Son cümlede kahvaltıdan sonra yaptığı iş anlatılıyor.",
+      "skillTags": [
+        "olay-sırası"
+      ]
+    },
+    {
+      "id": "exp01-082",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Sarp kanatları hangi renge boyadı?",
+      "stimulus": "Sarp bir kâğıda kuş resmi çizdi. Kuşun kanatlarını maviye boyadı. Resmi annesine gösterdi.",
+      "options": [
+        "Mavi",
+        "Sarı",
+        "Kırmızı"
+      ],
+      "answer": 0,
+      "feedback": "İkinci cümlede kanatların maviye boyandığı yazıyor.",
+      "skillTags": [
+        "açık-bilgi"
+      ]
+    },
+    {
+      "id": "exp01-083",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Eylül neden oyuncağı kendine saklamadı?",
+      "stimulus": "Eylül parkta küçük bir oyuncak buldu. Oyuncağın sahibini aradı. Bir çocuk oyuncağını kaybettiğini söyleyince Eylül oyuncağı ona verdi.",
+      "options": [
+        "Oyuncaktan korktu.",
+        "Sahibine geri vermek istedi.",
+        "Oyuncak kırıktı."
+      ],
+      "answer": 1,
+      "feedback": "Eylül sahibini arayıp oyuncağı ona verdi.",
+      "skillTags": [
+        "çıkarım",
+        "değer"
+      ]
+    },
+    {
+      "id": "exp01-084",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 2,
+      "prompt": "Tuna neden bant kullandı?",
+      "stimulus": "Tuna evde kartondan bir gemi yaptı. Gemisini suya bırakmadan önce altına bant yapıştırdı. Böylece kartonun hemen ıslanmasını geciktirmek istedi.",
+      "options": [
+        "Gemiyi daha ağır yapmak için",
+        "Kartonu yırtmak için",
+        "Kartonun hemen ıslanmasını geciktirmek için"
+      ],
+      "answer": 2,
+      "feedback": "Son cümle bant kullanmasının nedenini anlatıyor.",
+      "skillTags": [
+        "neden-sonuç"
+      ]
+    },
+    {
+      "id": "exp01-085",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Elvan neden rahatladı?",
+      "stimulus": "Elvan’ın okul bahçesinde bir fidanı vardı. Tatilden önce fidanı kimin sulayacağını düşündü. Arkadaşı Ali her sabah bahçeye uğrayabileceğini söyledi. Elvan rahatladı.",
+      "options": [
+        "Fidanı sulayacak birini buldu.",
+        "Fidanı söktü.",
+        "Bahçeye gitmekten vazgeçti."
+      ],
+      "answer": 0,
+      "feedback": "Ali’nin sulamaya yardımcı olabileceğini söylemesi Elvan’ı rahatlattı.",
+      "skillTags": [
+        "çıkarım",
+        "sorun-çözüm"
+      ]
+    },
+    {
+      "id": "exp01-086",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Aren zorlandığında ne yaptı?",
+      "stimulus": "Aren öykü kitabını kardeşine okuyacaktı. İlk sayfada zorlandığı bir sözcüğü tahmin etmek yerine hecelerine ayırdı. Sözcüğü yeniden okuyunca cümleyi daha iyi anladı.",
+      "options": [
+        "Sözcüğü değiştirdi.",
+        "Sözcüğü hecelerine ayırdı.",
+        "Sayfayı atladı."
+      ],
+      "answer": 1,
+      "feedback": "İkinci cümlede sözcüğü tahmin etmek yerine hecelerine ayırdığı belirtiliyor.",
+      "skillTags": [
+        "okuma-stratejisi",
+        "olay"
+      ]
+    },
+    {
+      "id": "exp01-087",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Cansu hangi resmi seçti?",
+      "stimulus": "Cansu resim yarışmasına iki çalışma götürdü. Birinde orman, diğerinde deniz resmi vardı. Öğretmeni yalnız bir resim teslim edebileceğini söyleyince Cansu deniz resmini seçti. Orman resmini evine götürdü.",
+      "options": [
+        "Orman resmi",
+        "İki resmi de",
+        "Deniz resmi"
+      ],
+      "answer": 2,
+      "feedback": "Cansu deniz resmini seçti; orman resmini eve götürdü.",
+      "skillTags": [
+        "ayrıntı",
+        "karşılaştırma"
+      ]
+    },
+    {
+      "id": "exp01-088",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 4,
+      "prompt": "Kardeşi sorunu nasıl çözmeyi önerdi?",
+      "stimulus": "Yağız kardan adam yapmak istedi. Önce bahçeye çıktı ancak kar çok azdı. Kardeşi birlikte küçük bir kardan adam yapmayı önerdi. İkisi de bu düşünceyi beğendi ve işe koyuldu.",
+      "options": [
+        "Küçük bir kardan adam yapmayı",
+        "Kar yağmasını beklemeyi",
+        "Bahçeden ayrılmayı"
+      ],
+      "answer": 0,
+      "feedback": "Kar az olduğu için daha küçük bir kardan adam yapmayı önerdi.",
+      "skillTags": [
+        "sorun-çözüm"
+      ]
+    },
+    {
+      "id": "exp01-089",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Nisa’nın doğru kitabı bulmasında ne yardımcı oldu?",
+      "stimulus": "Nisa okul kütüphanesinde kuşlarla ilgili bir kitap arıyordu. Rafta balıklarla ilgili bir kitap buldu. Görevli, kuş kitaplarının pencerenin yanındaki rafta olduğunu söyledi. Nisa o rafa gidip istediği kitabı aldı.",
+      "options": [
+        "Kütüphanenin kapanması",
+        "Görevlinin verdiği yer bilgisi",
+        "Balık kitabının kapağı"
+      ],
+      "answer": 1,
+      "feedback": "Görevli kuş kitaplarının bulunduğu rafı tarif etti.",
+      "skillTags": [
+        "çıkarım",
+        "sorun-çözüm"
+      ]
+    },
+    {
+      "id": "exp01-090",
+      "module": "story",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Ozan’ın ilerlemesine ne katkı sağladı?",
+      "stimulus": "Ozan ip atlama oyununa katılmak istedi ama ilk denemede ip ayağına takıldı. Arkadaşları biraz daha yavaş denemesini önerdi. Ozan hareketleri sırayla tekrar etti. Bir süre sonra arka arkaya birkaç kez ip atlayabildi.",
+      "options": [
+        "Oyunu hemen bırakması",
+        "İpi arkadaşına vermesi",
+        "Yavaşça ve sırayla alıştırma yapması"
+      ],
+      "answer": 2,
+      "feedback": "Arkadaşlarının önerisiyle hareketleri tekrar etmesi ilerlemesine yardımcı oldu.",
+      "skillTags": [
+        "ana-düşünce",
+        "çıkarım"
+      ]
+    },
+    {
+      "id": "exp01-091",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 1,
+      "prompt": "Sözcüğü dikkatle oku. Gizleyince hatırladığın biçimde yaz.",
+      "target": "sarma",
+      "feedback": "Doğru yazılış: sarma. Harfleri sırayla kontrol et.",
+      "skillTags": [
+        "görsel-sözcük-belleği",
+        "yazma"
+      ]
+    },
+    {
+      "id": "exp01-092",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 2,
+      "prompt": "Sözcüğü dikkatle oku. Gizleyince hatırladığın biçimde yaz.",
+      "target": "portakal",
+      "feedback": "Doğru yazılış: portakal. Harfleri sırayla kontrol et.",
+      "skillTags": [
+        "görsel-sözcük-belleği",
+        "yazma"
+      ]
+    },
+    {
+      "id": "exp01-093",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 3,
+      "prompt": "Sözcüğü dikkatle oku. Gizleyince hatırladığın biçimde yaz.",
+      "target": "güvercin",
+      "feedback": "Doğru yazılış: güvercin. Harfleri sırayla kontrol et.",
+      "skillTags": [
+        "görsel-sözcük-belleği",
+        "yazma"
+      ]
+    },
+    {
+      "id": "exp01-094",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 4,
+      "prompt": "Sözcüğü dikkatle oku. Gizleyince hatırladığın biçimde yaz.",
+      "target": "kütüphane",
+      "feedback": "Doğru yazılış: kütüphane. Harfleri sırayla kontrol et.",
+      "skillTags": [
+        "görsel-sözcük-belleği",
+        "yazma"
+      ]
+    },
+    {
+      "id": "exp01-095",
+      "module": "writing",
+      "type": "write",
+      "difficulty": 5,
+      "prompt": "Sözcüğü dikkatle oku. Gizleyince hatırladığın biçimde yaz.",
+      "target": "pencerelerimizden",
+      "feedback": "Doğru yazılış: pencerelerimizden. Harfleri sırayla kontrol et.",
+      "skillTags": [
+        "görsel-sözcük-belleği",
+        "yazma"
+      ]
+    },
+    {
+      "id": "exp01-096",
+      "module": "fluency",
+      "type": "observe",
+      "difficulty": 2,
+      "prompt": "Metni yetişkinle birlikte sesli oku. Yetişkin okuma gözlemini kaydeder.",
+      "stimulus": "Yağmur dinince Ela bahçeye çıktı. Yaprakların üzerinde küçük su damlaları vardı. Ela bir damlanın güneşte parladığını gördü. Çiçeklere dokunmadan onları inceledi.",
+      "skillTags": [
+        "sesli-okuma",
+        "yetişkin-gözlemi",
+        "kendiliğinden-düzeltme"
+      ]
+    },
+    {
+      "id": "exp01-097",
+      "module": "fluency",
+      "type": "observe",
+      "difficulty": 4,
+      "prompt": "Metni yetişkinle birlikte sesli oku. Yetişkin okuma gözlemini kaydeder.",
+      "stimulus": "Kütüphanenin penceresine yakın bir masada iki arkadaş kitap okuyordu. Mert bilmediği bir sözcüğe geldiğinde acele etmedi. Sözcüğü baştan sona yeniden okudu. Sonra cümlenin anlamını arkadaşına anlattı.",
+      "skillTags": [
+        "sesli-okuma",
+        "yetişkin-gözlemi",
+        "kendiliğinden-düzeltme"
+      ]
+    },
+    {
+      "id": "exp01-098",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 1,
+      "prompt": "Çocuklar hangi gün için hazırlandı?",
+      "stimulus": "Okul bahçesinde 23 Nisan için hazırlık yapıldı. Çocuklar Türk bayrakları taşıdı ve şarkılar söyledi.",
+      "options": [
+        "29 Ekim",
+        "23 Nisan",
+        "19 Mayıs"
+      ],
+      "answer": 1,
+      "feedback": "İlk cümlede hazırlığın 23 Nisan için yapıldığı yazıyor.",
+      "skillTags": [
+        "açık-bilgi"
+      ],
+      "themeId": 2
+    },
+    {
+      "id": "exp01-099",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 3,
+      "prompt": "Işıl kutuya niçin bölmeler ekledi?",
+      "stimulus": "Işıl masasında dağılan küçük eşyalar için bir kutu tasarladı. Kutunun içine bölmeler ekledi. Artık silgisini ve kalemini ayrı bölmelerde tutuyordu.",
+      "options": [
+        "Kutuyu ağırlaştırmak için",
+        "Kutuyu boyamak için",
+        "Eşyalarını ayrı tutmak için"
+      ],
+      "answer": 2,
+      "feedback": "Son cümle bölmelerin işlevini gösteriyor.",
+      "skillTags": [
+        "neden-sonuç",
+        "tasarım"
+      ],
+      "themeId": 6
+    },
+    {
+      "id": "exp01-100",
+      "module": "tymm",
+      "type": "choice",
+      "difficulty": 5,
+      "prompt": "Metinde hangi geleneğin sürdürülmesinden söz ediliyor?",
+      "stimulus": "Bayram sabahı Aylin ailesiyle büyükannesini ziyarete gitti. Büyükannesi çocukken de bayramlarda ailece bir araya geldiklerini anlattı. Aylin bu geleneği sürdürmek istedi.",
+      "options": [
+        "Bayramlarda ailece bir araya gelmek",
+        "Her sabah kitap okumak",
+        "Her yaz denize gitmek"
+      ],
+      "answer": 0,
+      "feedback": "Büyükannenin anlattığı gelenek bayramlarda ailece bir araya gelmektir.",
+      "skillTags": [
+        "kültürel-miras",
+        "çıkarım"
+      ],
+      "themeId": 7
+    }
+  ],
+  "contentRevision": 2
+}

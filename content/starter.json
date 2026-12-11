@@ -3,11 +3,18 @@
   "packageId": "os-starter-001",
   "title": "Başlangıç Serüveni",
   "grade": 2,
-  "description": "Özgün örnek etkinlikler. Uzman incelemesi henüz yapılmadı.",
+  "description": "67 özgün adım; v0.3.1 içerik kalite revizyonu. Editoryal inceleme yapıldı, uzman incelemesi bekliyor.",
   "qualityReview": {
-    "linguisticReview": "draft",
+    "linguisticReview": "editorial-draft",
     "pedagogicalReview": "pending",
-    "editorialReview": "2026-12-10: yazım, soru-kökü ve cevap örnekleri gözden geçirildi; uzman incelemesi bekliyor."
+    "editorialReview": "2026-12-11: Sözcük, hece, ek, soru, seçenek ve cevap denetimi; hayalî biçimler ses uyumu yönünden düzenlendi. Tam sözlük taraması ve bağımsız uzman incelemesi tamamlanmadı.",
+    "references": [
+      "https://yazim.tdk.gov.tr/content",
+      "https://tdk.gov.tr/icerik/yazim-kurallari/hece-yapisi-ve-satir-sonunda-kelimelerin-bolunmesi/",
+      "https://yazim.tdk.gov.tr/content/02-sesler-ve-ses-uyumlari.html",
+      "https://sozluk.gov.tr/kelime/met",
+      "https://tymm.meb.gov.tr/ogretim-programlari/ilkokul-turkce-dersi/3"
+    ]
   },
   "activities": [
     {
@@ -251,11 +258,11 @@
       "stimulus": "mep",
       "options": [
         "mep",
-        "met",
+        "mef",
         "pem"
       ],
       "answer": 0,
-      "feedback": "Hayalî sözcüğü anlamlı bir kelimeye dönüştürmeden, bütün sesleri kullanarak oku."
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: mep."
     },
     {
       "id": "a018",
@@ -263,14 +270,14 @@
       "type": "choice",
       "difficulty": 2,
       "prompt": "Hedefteki hayalî sözcüğün aynısını seçeneklerden bul. Sonra yazıldığı gibi sesli oku.",
-      "stimulus": "nüpak",
+      "stimulus": "nüpek",
       "options": [
-        "nüp",
-        "nüpak",
-        "nüpat"
+        "nüpeş",
+        "nüpek",
+        "nüpet"
       ],
       "answer": 1,
-      "feedback": "Hayalî sözcüğü anlamlı bir kelimeye dönüştürmeden, bütün sesleri kullanarak oku."
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: nüpek."
     },
     {
       "id": "a019",
@@ -278,14 +285,14 @@
       "type": "choice",
       "difficulty": 2,
       "prompt": "Hedefteki hayalî sözcüğün aynısını seçeneklerden bul. Sonra yazıldığı gibi sesli oku.",
-      "stimulus": "tölik",
+      "stimulus": "tölep",
       "options": [
-        "tölik",
-        "tölek",
-        "tölük"
+        "tölep",
+        "tölef",
+        "tölem"
       ],
       "answer": 0,
-      "feedback": "Hayalî sözcüğü anlamlı bir kelimeye dönüştürmeden, bütün sesleri kullanarak oku."
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: tölep."
     },
     {
       "id": "a020",
@@ -293,14 +300,14 @@
       "type": "choice",
       "difficulty": 2,
       "prompt": "Hedefteki hayalî sözcüğün aynısını seçeneklerden bul. Sonra yazıldığı gibi sesli oku.",
-      "stimulus": "zavun",
+      "stimulus": "zavap",
       "options": [
-        "zavum",
-        "zavur",
-        "zavun"
+        "zavam",
+        "zavar",
+        "zavap"
       ],
       "answer": 2,
-      "feedback": "Hayalî sözcüğü anlamlı bir kelimeye dönüştürmeden, bütün sesleri kullanarak oku."
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: zavap."
     },
     {
       "id": "a021",
@@ -310,12 +317,12 @@
       "prompt": "Hedefteki hayalî sözcüğün aynısını seçeneklerden bul. Sonra yazıldığı gibi sesli oku.",
       "stimulus": "pömek",
       "options": [
-        "pönek",
+        "pömet",
         "pömek",
-        "pömel"
+        "pömes"
       ],
       "answer": 1,
-      "feedback": "Hayalî sözcüğü anlamlı bir kelimeye dönüştürmeden, bütün sesleri kullanarak oku."
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: pömek."
     },
     {
       "id": "a022",
@@ -323,14 +330,14 @@
       "type": "choice",
       "difficulty": 2,
       "prompt": "Hedefteki hayalî sözcüğün aynısını seçeneklerden bul. Sonra yazıldığı gibi sesli oku.",
-      "stimulus": "nupela",
+      "stimulus": "nupala",
       "options": [
-        "nulepa",
-        "nupela",
-        "nupel"
+        "nulapa",
+        "nupala",
+        "nupana"
       ],
       "answer": 1,
-      "feedback": "Hayalî sözcüğü anlamlı bir kelimeye dönüştürmeden, bütün sesleri kullanarak oku."
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: nupala."
     },
     {
       "id": "a023",
@@ -338,7 +345,7 @@
       "type": "observe",
       "difficulty": 2,
       "prompt": "Yazıyı sesli oku. Bir yetişkin okuma gözlemini kaydetsin.",
-      "stimulus": "mep   nüpak   tölik   zavun   pömek   nupela"
+      "stimulus": "mep   nüpek   tölep   zavap   pömek   nupala"
     },
     {
       "id": "a024",
@@ -455,10 +462,10 @@
       "options": [
         "Çantaya",
         "Masaya",
-        "Raftan"
+        "Rafa"
       ],
       "answer": 0,
-      "feedback": "Cümlede çantaya sözcüğü var."
+      "feedback": "Cümlede çantaya sözcüğü kitabın konduğu yeri gösteriyor."
     },
     {
       "id": "a032",
@@ -510,15 +517,15 @@
       "module": "sentence",
       "type": "choice",
       "difficulty": 2,
-      "prompt": "Ali bugün ne yaptı?",
+      "prompt": "Ali bugün ne yapmadı?",
       "stimulus": "Ali bugün okula gitmedi.",
       "options": [
-        "Okula gitti.",
         "Okula gitmedi.",
-        "Okuldan döndü."
+        "Parka gitmedi.",
+        "Kitap okumadı."
       ],
-      "answer": 1,
-      "feedback": "Gitmedi sözcüğü gitme eyleminin olmadığını bildirir."
+      "answer": 0,
+      "feedback": "Gitmedi sözcüğü gitme eyleminin gerçekleşmediğini bildirir."
     },
     {
       "id": "a036",
@@ -723,9 +730,9 @@
       "prompt": "Karıncalar ekmeği nasıl taşıdı?",
       "stimulus": "Karıncalar\nBir karınca küçük bir ekmek parçası buldu. Parça ağırdı. Diğer karıncalar geldi. Birlikte ekmeği yuvalarına taşıdılar.",
       "options": [
-        "Tek başına",
+        "Ayrı ayrı",
         "Birlikte",
-        "Bir kuş yardımıyla"
+        "Bir kuşun yardımıyla"
       ],
       "answer": 1,
       "feedback": "Son cümle birlikte taşıdıklarını söylüyor."
@@ -945,5 +952,6 @@
       "feedback": "Saygılı bir biçimde ifadesi metinde yer alıyor.",
       "themeId": 8
     }
-  ]
+  ],
+  "contentRevision": 2
 }

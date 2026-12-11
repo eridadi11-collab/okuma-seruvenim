@@ -1,3 +1,13 @@
+# v0.3.1
+- 207 adımda editoryal inceleme; 29 adımda hayalî sözcük, soru, seçenek veya açıklama revizyonu.
+- Aynı adım/paket kimlikleri ve öğrenci geçmişi korunur. Tanınan özgün genişleme paketi güncellenir; özel paketlere dokunulmaz.
+- Ses uyumu ve bilinen gerçek sözcük uyarıları güçlendirildi.
+
+# v0.3.0
+- Tablet yatay/dikey çalışma düzeni; sabit, çakışmayan geri bildirim ve işlem alanı.
+- Serüvenim, veli paneli ve ayarlarda sadeleşme; ayrı profil simgesi seçimi.
+- Mevcut içerik, ilerleme, bildirim, yedek ve paket akışları korunur.
+
 # Değişiklikler
 ## 0.2.11
 - Android dosya seçicisi veli ekranından bağımsız hale getirildi; kilitlenme sonrası doğru PIN ile seçilen JSON denetimine dönülür.

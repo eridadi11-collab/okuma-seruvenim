@@ -1,6 +1,6 @@
 {
   "catalogVersion": "1.0",
-  "revision": "2026-12-10-v020",
+  "revision": "2026-12-11-v031",
   "packages": [
     {"packageId":"os-starter-001","path":"starter.json","count":67,"review":"editorial-draft"},
     {"packageId":"os-pilot-002","path":"pilot-001.json","count":40,"review":"editorial-draft"}

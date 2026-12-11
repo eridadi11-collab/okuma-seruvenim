@@ -3,12 +3,16 @@
   "packageId": "os-pilot-002",
   "title": "Keşif Paketi 01",
   "grade": 2,
-  "description": "40 özgün örnek etkinlik; editoryal taslak, uzman incelemesi bekliyor.",
+  "description": "40 özgün adım; v0.3.1 içerik kalite revizyonu. Editoryal inceleme yapıldı, uzman incelemesi bekliyor.",
   "qualityReview": {
     "linguisticReview": "editorial-draft",
     "pedagogicalReview": "pending",
+    "editorialReview": "2026-12-11: Sözcük, hece, ek, soru, seçenek ve cevap denetimi; hayalî biçimler ses uyumu yönünden düzenlendi. Tam sözlük taraması ve bağımsız uzman incelemesi tamamlanmadı.",
     "references": [
       "https://yazim.tdk.gov.tr/content",
+      "https://tdk.gov.tr/icerik/yazim-kurallari/hece-yapisi-ve-satir-sonunda-kelimelerin-bolunmesi/",
+      "https://yazim.tdk.gov.tr/content/02-sesler-ve-ses-uyumlari.html",
+      "https://sozluk.gov.tr/kelime/met",
       "https://tymm.meb.gov.tr/ogretim-programlari/ilkokul-turkce-dersi/3"
     ]
   },
@@ -182,14 +186,14 @@
       "type": "choice",
       "difficulty": 2,
       "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi oku.",
-      "stimulus": "nöfik",
+      "stimulus": "nöfek",
       "options": [
-        "nöfik",
-        "nökip",
-        "nöfit"
+        "nöfek",
+        "nöfep",
+        "nöfet"
       ],
       "answer": 0,
-      "feedback": "Hayalî sözcüğün her harfini sırayla oku.",
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: nöfek.",
       "skillTags": [
         "tahmin-etmeden-okuma"
       ]
@@ -200,14 +204,14 @@
       "type": "choice",
       "difficulty": 3,
       "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi oku.",
-      "stimulus": "püvok",
+      "stimulus": "püvük",
       "options": [
-        "püvop",
-        "püvok",
-        "püvot"
+        "püvüp",
+        "püvük",
+        "püvüt"
       ],
       "answer": 1,
-      "feedback": "Hayalî sözcüğün her harfini sırayla oku.",
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: püvük.",
       "skillTags": [
         "tahmin-etmeden-okuma"
       ]
@@ -218,14 +222,14 @@
       "type": "choice",
       "difficulty": 4,
       "prompt": "Hayalî sözcüğün aynısını bul. Yazıldığı gibi oku.",
-      "stimulus": "lümeka",
+      "stimulus": "lümefe",
       "options": [
-        "lüneka",
-        "lümeka",
-        "lümake"
+        "lünefe",
+        "lümefe",
+        "lümeve"
       ],
       "answer": 1,
-      "feedback": "Hayalî sözcüğün her harfini sırayla oku.",
+      "feedback": "Bu hayalî sözcüğü başka bir sözcüğe dönüştürmeden harflerini sırayla okuyalım: lümefe.",
       "skillTags": [
         "tahmin-etmeden-okuma"
       ]
@@ -344,14 +348,14 @@
       "type": "choice",
       "difficulty": 3,
       "prompt": "Can ne zaman dışarı çıkmadı?",
-      "stimulus": "Can, yağmur durmadan dışarı çıkmadı.",
+      "stimulus": "Can yağmur yağarken dışarı çıkmadı.",
       "options": [
         "Yağmur sürerken",
         "Güneş açınca",
         "Öğle yemeğinden sonra"
       ],
       "answer": 0,
-      "feedback": "Cümle, yağmurun durmasını beklediğini anlatıyor.",
+      "feedback": "Cümlede Can’ın dışarı çıkmadığı zaman yağmurun yağdığı zamandır.",
       "skillTags": [
         "cümle-anlamı"
       ]
@@ -488,7 +492,7 @@
       "type": "choice",
       "difficulty": 3,
       "prompt": "Eylül ilk olarak ne yaptı?",
-      "stimulus": "Kırılan Dal\nOkul bahçesinde küçük bir dal kırıldı. Eylül dalı gördüğünde öğretmenine haber verdi. Öğretmeni ağacı kontrol etti. Eylül daha sonra bahçıvanın ağaca destek olduğunu gördü.",
+      "stimulus": "Kırılan Dal\nOkul bahçesinde küçük bir dal kırıldı. Eylül dalı gördüğünde öğretmenine haber verdi. Öğretmeni ağacı kontrol etti. Eylül daha sonra bahçıvanın ağacı incelediğini gördü.",
       "options": [
         "Bahçıvanı izledi.",
         "Ağacı suladı.",
@@ -653,7 +657,7 @@
       "module": "tymm",
       "type": "choice",
       "difficulty": 3,
-      "prompt": "Ada neyi zamanında yapar?",
+      "prompt": "Ada hangi işi zamanında yapar?",
       "stimulus": "Ada her hafta okul kütüphanesinden bir kitap alır. Okuduğu kitabı zamanında geri verir.",
       "options": [
         "Kitabını geri verir.",
@@ -686,5 +690,6 @@
         "metinden-kanıt"
       ]
     }
-  ]
+  ],
+  "contentRevision": 2
 }

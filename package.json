@@ -1,1 +1,1 @@
-{"name": "okuma-seruvenim", "version": "0.2.11", "private": true, "type": "module", "scripts": {"test": "node --test tests/*.test.js", "start": "python3 -m http.server 8080", "content:check": "node tools/content-validator/check.mjs"}}
+{"name": "okuma-seruvenim", "version": "0.3.1", "private": true, "type": "module", "scripts": {"test": "node --test tests/*.test.js", "start": "python3 -m http.server 8080", "content:check": "node tools/content-validator/check.mjs"}}
