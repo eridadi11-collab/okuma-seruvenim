@@ -12,3 +12,6 @@ Profilde isteğe bağlı completedSessions[] (id, at, module, completed: 1–6) 
 
 ## v0.2.4 bildirim tüketimi
 Profilde isteğe bağlı dismissedNotificationIds[] alanı, tıklamayla başarıyla açılan badge-* ve session-* bildirimlerinin kalıcı kimliklerini saklar. Yeni bildirim sayısı filtrelenmiş listenin uzunluğudur; menü açmak tüketim sayılmaz. Önceki notificationsSeenAt alanı eski yedek uyumluluğu için kabul edilir, yeni sayaç bunu kullanmaz. Etkinlik ve gözlem olayları artık bildirim üretmez; öğrenme kayıtları korunur.
+
+## v0.4.0 günlük serüven
+Profilde isteğe bağlı `dailyPlan: {date, groups:[{module,reason,items}]}` kaydı: yerel tarih (YYYY-AA-GG), en çok üç farklı dijital modül ve en çok 12 benzersiz UID. Plan ilk açıldığında kaydedilir ve o gün değişmez; yüklü olmayan adımlar çıkarılır. Dijital olayda isteğe bağlı `dailyPlanDate` plan tarihini saklar; tekrar yanıt yeni olay oluşturmaz. İlerleme UID'ler üzerinden türetilir. Ertesi gün yeni plan için önceki yanıtlar kullanılır; eski çalışma olayları korunur. Eski v1 yedeklerde alanların olmaması geçerlidir. Şifreli yedek planı ve ilgili olayları içerir; veritabanı ve JSON içerik şeması değişmedi.

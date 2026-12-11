@@ -16,3 +16,7 @@ Statik, bağımsız, derleme gerektirmeyen ES module PWA. `src/core` uygulama ak
 v0.1.5: görsel simgeler ve çalışma grupları arayüz katmanındadır; modül kimlikleri değişmez. feedback.js sözcük farklılıklarını ve tek ilk-yanıt kaydını yönetir. Öğretici tekrar oturum içidir ve geçmiş olay modelini değiştirmez.
 
 v0.2.0: quality.js, catalog.js ve progress.js bağımsız motorlardır. Katalog yerleşik paketleri listeler. Kalite denetimi ve veli yerel onayı paketi eklemeden çalışır. Tarihsel olaylar aynı etkinlik UID üzerinden okunur; daha önceki paket ve profil kayıtları silinmez.
+
+## v0.4.0 — Uyarlanabilir Öğrenme Motoru
+`adaptive.js` saf, açıklanabilir yerel karar fonksiyonlarını içerir. Her modül için en güncel 8 farklı karşılaştırılabilir dijital adım, örnek sayısı, doğru/yanlış dağılımı ve tekrarlanan görev/cevap örüntüleri kullanılır. Veli gözlemleri, süre ve öğretici tekrar puanlamaya katılmaz. Değişmiş eski sorular ve yüklü olmayan içerik uyarlama kanıtı olarak kullanılmaz. Eşikler standart test normları değil, pilot uygulamayla değerlendirilecek tasarım kurallarıdır.
+`buildDailyPlan` bir sözcük çözümleme alanı ile iki anlama alanından, mevcut havuza göre 12 adıma kadar plan üretir. Yeni içerik öncelikli, uygun eski yanlışlar en az bir gün sonra pekiştirme için seçilebilir. `dailyPlanProgress` yalnızca günlük plana ait farklı ilk yanıtları sayar. Manuel modül seçimi ve yetişkin gözlemi korunur.

@@ -20,7 +20,7 @@ class MockNode {
 test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekranları oluşturuluyor',async()=>{
  const nodes=Object.fromEntries(['#main','#header','#footer','#notice','meta[name=theme-color]'].map(k=>[k,new MockNode(k)]));
  const document={querySelector:k=>nodes[k],documentElement:new MockNode('html'),body:new MockNode('body'),createElement:t=>new MockNode(t),createElementNS:(ns,t)=>{let n=new MockNode(t);n.namespaceURI=ns;return n},createTextNode:t=>String(t),hidden:false,listeners:{},addEventListener(k,fn){this.listeners[k]=fn}};
- const files=['registry','language','validator','quality','catalog','content-revision','progress','backup','parent','secure-backup','achievements','feedback','calendar','notifications','update'].map(f=>'src/engines/'+f+'.js').concat(['src/storage/db.js','src/core/main.js']);
+ const files=['registry','language','validator','quality','catalog','content-revision','progress','adaptive','backup','parent','secure-backup','achievements','feedback','calendar','notifications','update'].map(f=>'src/engines/'+f+'.js').concat(['src/storage/db.js','src/core/main.js']);
  const source=files.map(f=>readFileSync(new URL('../'+f,import.meta.url),'utf8').replace(/^import[^\n]+\n/gm,'').replace(/\bexport (?=(const|function|async function|class)\b)/g,'')).join('\n').split('async function init(){')[0];
  const starter=JSON.parse(readFileSync(new URL('../content/starter.json',import.meta.url),'utf8'));
  const pilotData=JSON.parse(readFileSync(new URL('../content/pilot-001.json',import.meta.url),'utf8'));
@@ -30,7 +30,7 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
  (async()=>{
  starter=starterData;builtinPackages=[starter,pilotData];dbAvailable=false;const profile=newProfile('Test');state.profiles.push(profile);state.activeId=profile.id;
  render();assert.ok(main.textContent.includes('Keşif alanlarım'));
- assert.ok(header.textContent.includes('v0.3.3'));
+ assert.ok(header.textContent.includes('v0.4.0'));
  openGroup('meaning');assert.ok(main.textContent.includes('Hikâye Serüveni'));assert.ok(!main.textContent.includes('Kelime Dedektifi'));
  nav('modules');for(const m of MODULES)assert.ok(main.textContent.includes(m.title));
  startModule('word');assert.ok(main.textContent.includes('HEDEF SÖZCÜK'));assert.ok(main.textContent.includes('Adım 1 / 6'));assert.ok(main.textContent.includes('Sonraki adım'));
@@ -106,6 +106,26 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
  input.value='000000';await form.listeners.submit(event);assert.equal(state.profiles.length,1);assert.equal(persisted,null);
  input.value='654321';confirm=()=>false;await form.listeners.submit(event);assert.equal(state.profiles.length,1);assert.equal(persisted,null);
  input.value='654321';confirm=()=>true;await form.listeners.submit(event);assert.equal(state.profiles.length,0);assert.equal(persisted.profiles.length,0);assert.equal(view,'profiles');
+ // Daily plan: one profile, stable plan, partial exit/reload, all three blocks, parent explanation.
+ const daily=newProfile('Günlük');state.profiles.push(daily);state.activeId=daily.id;nav('home');
+ assert.ok(main.textContent.includes('Günlük Serüvenim'));nav('daily');assert.equal(view,'daily');assert.equal(daily.dailyPlan.groups.length,3);
+ const originalDaily=JSON.stringify(daily.dailyPlan),planned=daily.dailyPlan.groups.flatMap(g=>g.items);
+ assert.equal(planned.length,12);assert.ok(main.textContent.includes('0 / 12 adım'));
+ const firstGroup=daily.dailyPlan.groups[0].module;startDailyGroup(firstGroup);
+ const firstItem=session.list[0];assert.equal(session.dailyDate,daily.dailyPlan.date);assert.equal(firstItem.uid,planned[0]);
+ const wrongIndex=firstItem.options.findIndex((_,i)=>i!==firstItem.answer);submitDigital(false,wrongIndex,{response:firstItem.options[wrongIndex]});
+ retry();submitDigital(true,firstItem.answer,{response:firstItem.options[firstItem.answer]});assert.equal(daily.events.length,1);
+ nav('daily');assert.ok(main.textContent.includes('1 / 12 adım'));await saveQueue;assert.equal(JSON.stringify(persisted.profiles[0].dailyPlan),originalDaily);
+ state=migrate(structuredClone(persisted));render();assert.ok(main.textContent.includes('1 / 12 adım'));assert.equal(JSON.stringify(active().dailyPlan),originalDaily);
+ startDailyGroup(firstGroup);assert.equal(session.list.length,3);assert.notEqual(session.list[0].uid,firstItem.uid);
+ while(!session.finished){const a=session.list[session.index];submitDigital(true,a.answer,{response:a.options[a.answer]});next()}
+ assert.ok(main.textContent.includes('Günlük serüvenime dön'));nav('daily');assert.ok(main.textContent.includes('4 / 12 adım'));
+ for(const g of active().dailyPlan.groups.slice(1)){startDailyGroup(g.module);while(!session.finished){const a=session.list[session.index];submitDigital(true,a.answer,{response:a.options[a.answer]});next()}nav('daily')}
+ assert.ok(main.textContent.includes('Bugünkü serüven tamamlandı!'));assert.ok(main.textContent.includes('12 / 12 adım'));assert.equal(active().events.length,12);
+ assert.deepEqual(JSON.stringify(active().events.map(e=>e.activityId)),JSON.stringify(planned));
+ parentUnlocked=true;view='progress';render();assert.ok(main.textContent.includes('Uyarlanabilir Öğrenme'));assert.ok(main.textContent.includes('Bugünkü çalışma planı'));assert.ok(main.textContent.includes('12 / 12 adım'));
+ const second=newProfile('İkinci');state.profiles.push(second);state.activeId=second.id;nav('daily');assert.ok(main.textContent.includes('0 / 12 adım'));
+
  })()
 
  `,context);

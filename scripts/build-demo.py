@@ -1,7 +1,7 @@
 from pathlib import Path
 import re,json,base64
 root=Path(__file__).resolve().parent.parent
-files=['src/engines/registry.js','src/engines/language.js','src/engines/validator.js','src/engines/quality.js','src/engines/catalog.js','src/engines/content-revision.js','src/engines/progress.js','src/engines/backup.js','src/engines/parent.js','src/engines/secure-backup.js','src/engines/achievements.js','src/engines/feedback.js','src/engines/calendar.js','src/engines/notifications.js','src/engines/update.js','src/storage/db.js','src/core/main.js']
+files=['src/engines/registry.js','src/engines/language.js','src/engines/validator.js','src/engines/quality.js','src/engines/catalog.js','src/engines/content-revision.js','src/engines/progress.js','src/engines/adaptive.js','src/engines/backup.js','src/engines/parent.js','src/engines/secure-backup.js','src/engines/achievements.js','src/engines/feedback.js','src/engines/calendar.js','src/engines/notifications.js','src/engines/update.js','src/storage/db.js','src/core/main.js']
 code=[]
 for f in files:
  s=(root/f).read_text()
@@ -20,6 +20,6 @@ html=(root/'index.html').read_text()
 html=re.sub(r'<link rel="manifest"[^>]+>','',html)
 html=html.replace('./assets/icon.svg',icon).replace('<link rel="stylesheet" href="./src/ui/style.css">','<style>'+(root/'src/ui/style.css').read_text()+'</style>')
 html=html.replace('<script type="module" src="./src/core/main.js"></script>','<script type="module">\n'+js+'\n</script>')
-out=root.parent/'OKUMA_SERUVENIM_v0.3.3_Demo.html'
+out=root.parent/'OKUMA_SERUVENIM_v0.4.0_Demo.html'
 out.write_text(html)
 print(out)

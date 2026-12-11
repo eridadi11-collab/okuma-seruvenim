@@ -340,3 +340,19 @@ body.in-session:has(.question-workspace)>header{flex:none}
  .split-question.long-stimulus>.question-stimulus{grid-column:1;grid-row:1/3}
  .split-question.long-stimulus>.question-response{grid-column:2;grid-row:2}
 }
+
+/* v0.4.0 — daily learning journey, keeps the existing question workspace untouched. */
+.home-hero .progress{max-width:360px;margin:0 0 16px;background:rgba(255,255,255,.26)}
+.home-hero .progress>div{background:currentColor}
+.daily-overview{border-color:var(--accent)}
+.daily-groups{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.daily-group{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
+.daily-group-copy{min-width:0;overflow-wrap:anywhere}
+.daily-group-copy p{margin:5px 0 8px}
+.daily-done{display:grid;place-items:center;color:var(--accent);width:44px;height:44px}
+.daily-cta{margin-top:16px;width:100%}
+.adaptive-plan-summary{display:grid;gap:8px;padding:12px;background:var(--soft);border-radius:12px}
+.adaptive-details>summary{cursor:pointer;font-weight:700;padding:10px 0;line-height:1.4}
+.adaptive-skill{border-top:1px solid var(--border);padding-top:12px}
+.adaptive-skill p{margin:5px 0}
+@media(max-width:420px){.daily-group{grid-template-columns:auto minmax(0,1fr)}.daily-group>button,.daily-group>.daily-done{grid-column:2;justify-self:end}.daily-group>button{width:100%}.daily-group .symbol{align-self:start}}

@@ -13,3 +13,5 @@
 - Sonraki içerik sürümü: 600 etkinlik hedefi ve belgelenmiş insan denetimi.
 - v0.2.2: şifreli yedekleme ve güvenli geri yükleme.
 - Sonraki altyapı sürümü: bağımsız paket güncelleme/senkronizasyonu.
+
+- v0.4.0: günlük kişiselleştirilmiş plan ve açıklanabilir uyarlama. Sonraki: v0.4.1 içerik kalite ve denetim standardı; v0.5.0 okuduğunu anlama zenginleştirmesi.

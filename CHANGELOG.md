@@ -1,3 +1,8 @@
+# v0.4.0
+- Günlük Serüvenim: 12 adıma kadar, anlama ağırlıklı, profile özel plan; yarım bırakılan günlük adımlar kayıt üzerinden sürdürülür.
+- Uyarlanabilir Öğrenme Motoru: farklı ilk cevaplar, ihtiyaca göre alan ve zorluk, tekrar eden görev/cevap örüntüleri; veli raporunda açıklamalar.
+- Profil, yedek, bildirim, içerik ve manuel çalışma uyumluluğu korunur.
+
 # v0.3.3
 - Yedek parolası en az 6 karakter olmak üzere yalnızca rakamlardan da oluşabilir. Veli PIN’i, şifreleme ve eski yedekler değişmedi.
 

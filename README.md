@@ -1,4 +1,4 @@
-# OKUMA SERÜVENİM · v0.3.3
+# OKUMA SERÜVENİM · v0.4.0
 **Her sözcük, yeni bir keşif.** Türkçede doğru ve anlayarak okumaya odaklanan, NOVA-07'den bağımsız deneysel eğitim platformu. İlk hedef 2. sınıf. TYMM temaları destekleyici içerik çerçevesidir.
 
 ## İlk çalıştırma
@@ -71,3 +71,6 @@ Yedek parolasının alt sınırı 6 karakterdir; daha uzun parolalar da kabul ed
 
 ## v0.3.3 — Sayısal yedek parolaları
 En az 6 karakterlik sayısal yedek parolaları da kabul edilir. Başında sıfır olan parolalar metin olarak korunur. Önceki parolalar geçerlidir; kısa sayısal parolalar daha kolay tahmin edilebilir, uzun ve karışık parolalar önerilir.
+
+## v0.4.0 — Uyarlanabilir Öğrenme Motoru
+Ana sayfadan Günlük Serüvenim: 12 adıma kadar, 3 küçük serüven, anlama ağırlıklı kişiselleştirilmiş plan. Aynı gün ilerleme saklanır; yeni gün için yeni plan hazırlanır. Veli → Gelişim raporları → Uyarlanabilir Öğrenme bölümünde öneriler, farklı adım kanıtı, tekrar eden yanıt örüntüleri ve önerilen düzey görülebilir. Mikrofon kullanılmaz; süre, yetişkin gözlemi ve öğretici tekrarlar uyarlama başarısına dahil edilmez. Bkz. docs/ADAPTIVE_LEARNING.md.
