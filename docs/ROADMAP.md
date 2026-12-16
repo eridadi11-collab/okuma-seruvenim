@@ -15,3 +15,7 @@
 - Sonraki altyapı sürümü: bağımsız paket güncelleme/senkronizasyonu.
 
 - v0.4.0: günlük kişiselleştirilmiş plan ve açıklanabilir uyarlama. Sonraki: v0.4.1 içerik kalite ve denetim standardı; v0.5.0 okuduğunu anlama zenginleştirmesi.
+
+
+## v0.6.0
+Altı beceri atölyesi tamamlandı. Sonraki hedefler: gerçek tablet düzeni ve kullanım gözlemi, atölye içeriklerini bağımsız editoryal inceleme ile zenginleştirme, ileride ayrı atölye içerik paketi şeması ve gerekirse takvim entegrasyonu.

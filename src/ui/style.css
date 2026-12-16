@@ -356,3 +356,71 @@ body.in-session:has(.question-workspace)>header{flex:none}
 .adaptive-skill{border-top:1px solid var(--border);padding-top:12px}
 .adaptive-skill p{margin:5px 0}
 @media(max-width:420px){.daily-group{grid-template-columns:auto minmax(0,1fr)}.daily-group>button,.daily-group>.daily-done{grid-column:2;justify-self:end}.daily-group>button{width:100%}.daily-group .symbol{align-self:start}}
+
+/* v0.6.0 – Beceri Atölyeleri. Feedback stays in normal flow, never overlays choices. */
+.workshop-entry{border-left:4px solid var(--accent);gap:12px}
+.workshop-entry .symbol,.workshop-card .symbol{color:var(--accent);background:var(--soft)}
+.workshop-entry p,.workshop-card p,.workshop-report-row p{margin:0}
+.workshop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.workshop-card{min-height:170px;gap:10px}
+.workshop-card strong{font-size:18px}
+.workshop-heading{margin-bottom:10px}
+.ws-tutorial,.ws-practice{gap:12px;max-width:880px;margin-inline:auto}
+.ws-stage{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;min-height:112px;padding:15px;background:var(--bg);border-radius:14px}
+.ws-tile{display:inline-flex;align-items:center;padding:12px 16px;font-size:clamp(21px,4vw,34px);font-weight:700;border:1px solid var(--border);border-radius:12px;background:var(--panel);box-shadow:var(--shadow);white-space:pre-wrap}
+.ws-stage-text{align-items:stretch;flex-direction:column;gap:6px}
+.ws-stage-text .ws-tile{font-size:clamp(17px,3vw,25px);padding:8px 12px;display:block}
+.ws-compared{border:2px solid var(--accent)}
+.ws-letter.ws-highlight{background:var(--warn-bg);color:var(--warn);border-bottom:2px solid var(--warn);border-radius:4px}
+.ws-joined{gap:0}.ws-joined .ws-tile{border-radius:4px;padding-inline:6px}
+.ws-animate{animation:ws-reveal .3s ease-out}
+@keyframes ws-reveal{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.ws-explanation{min-height:56px;display:grid;place-items:center;text-align:center;padding:12px;background:var(--soft);border-radius:12px;font-size:17px;font-weight:650}
+.ws-alphabet{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px}
+.ws-alphabet span{display:grid;place-items:center;background:var(--bg);border:1px solid var(--border);border-radius:5px;font-size:14px;padding:4px 0;font-weight:650}
+.ws-tutorial-controls,.ws-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ws-speed{display:flex;align-items:center;gap:8px;font-size:13px}
+.ws-speed select{padding:6px;min-height:40px}
+.ws-level{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+.ws-progress{max-width:880px;margin:0 auto 12px}
+.ws-target{border:2px solid var(--accent);border-radius:14px;background:var(--soft);padding:10px 14px;text-align:center}
+.ws-target small{display:block;color:var(--muted);font-size:12px;font-weight:700}
+.ws-target p{margin:4px 0 0}
+.ws-read{font-size:var(--read-size,29px);font-weight:650;line-height:1.45;overflow-wrap:anywhere}
+.ws-options,.ws-order,.ws-slots{display:flex;flex-wrap:wrap;gap:8px}
+.ws-choice,.ws-slot{font-size:clamp(18px,3vw,24px);padding:9px 14px;flex:1 1 auto;min-height:44px}
+.ws-choice.selected,.ws-evidence-choice.selected,.ws-slot.filled{background:var(--soft);border:2px solid var(--accent);color:var(--text)}
+.ws-slot{border:2px dashed var(--border);background:var(--bg);min-width:58px}
+.ws-slots{padding:8px;border-radius:12px;background:var(--bg)}
+.ws-slots .ws-slot:disabled:not(.filled){opacity:.8}
+.ws-passage{font-size:var(--read-size,29px);line-height:1.45;background:var(--paper);padding:12px;border:1px solid var(--border);border-radius:12px}
+.ws-passage p{margin:0 0 4px}
+.ws-question{font-size:18px}
+.ws-evidence-choice{min-height:44px;text-align:left;padding:8px 12px}
+.ws-hint{background:var(--soft);padding:10px;border-radius:10px;font-size:14px}
+.ws-result{min-height:64px;padding:10px;border:1px solid var(--border);border-radius:10px}
+.ws-result.good{background:var(--good-bg);color:var(--good)}
+.ws-result.bad{background:var(--warn-bg);color:var(--warn)}
+.ws-result p{margin:5px 0 0}
+.workshop-report-row{display:grid;gap:7px;border-bottom:1px solid var(--border);padding:5px 0 10px}
+.workshop-report-row:last-child{border:0}
+@media(max-width:720px){.workshop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ws-tutorial,.ws-practice{padding:12px;gap:8px}.ws-actions button,.ws-tutorial-controls button{padding:8px 5px;min-height:44px;font-size:13px}.ws-stage{min-height:88px;padding:8px;gap:6px}.ws-tile{padding:8px 10px}.ws-alphabet{grid-template-columns:repeat(15,minmax(0,1fr))}.ws-alphabet span{font-size:11px}.ws-passage{font-size:clamp(17px,4vw,25px)}.ws-read{font-size:clamp(20px,4vw,29px)}.ws-question{font-size:16px}.ws-result{min-height:55px}.workshop-card{min-height:140px}.workshop-card strong{font-size:16px}}
+@media(max-width:380px){.workshop-grid{grid-template-columns:1fr}.ws-alphabet{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.ws-animate{animation:none}}
+.reduce-motion .ws-animate{animation:none}
+.ws-contrast{display:flex;gap:16px;flex-wrap:wrap;font-size:20px;font-weight:650}
+/* The question scrolls inside its own region; action buttons and feedback never
+   cover the last option. Short viewports deliberately hide the redundant footer. */
+body:has(.ws-practice){height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+body:has(.ws-practice)>header{flex:none}
+body:has(.ws-practice)>footer{display:none}
+main:has(.ws-practice){display:flex;flex-direction:column;flex:1 1 0;min-height:0;width:100%;max-width:980px;margin:0 auto;padding:12px 18px max(8px,env(safe-area-inset-bottom));overflow:hidden}
+main:has(.ws-practice)>h1{font-size:clamp(21px,3.2vw,30px);margin:0 0 8px}
+main:has(.ws-practice)>.workshop-heading{margin-bottom:6px}
+main:has(.ws-practice)>.workshop-heading button{min-height:40px;padding:7px 12px}
+main:has(.ws-practice)>.ws-progress{width:100%;flex:none;margin-bottom:8px}
+.ws-practice{display:grid;grid-template-rows:minmax(0,1fr) minmax(58px,auto) auto;width:100%;flex:1 1 0;min-height:0;margin:0 auto;padding:12px;overflow:hidden}
+.ws-workspace{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;align-content:start;padding:2px 4px}
+.ws-result{max-height:clamp(60px,20dvh,130px);overflow:auto;scrollbar-width:thin;min-height:58px}
+.ws-actions{flex:none}
+@media(max-height:600px){main:has(.ws-practice){padding-block:5px 6px}.ws-practice{gap:6px;padding:8px}.ws-result{max-height:80px;min-height:50px;padding:6px}.ws-actions button{min-height:42px}.ws-workspace{gap:8px}}

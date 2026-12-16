@@ -20,3 +20,7 @@ v0.2.0: quality.js, catalog.js ve progress.js bağımsız motorlardır. Katalog 
 ## v0.4.0 — Uyarlanabilir Öğrenme Motoru
 `adaptive.js` saf, açıklanabilir yerel karar fonksiyonlarını içerir. Her modül için en güncel 8 farklı karşılaştırılabilir dijital adım, örnek sayısı, doğru/yanlış dağılımı ve tekrarlanan görev/cevap örüntüleri kullanılır. Veli gözlemleri, süre ve öğretici tekrar puanlamaya katılmaz. Değişmiş eski sorular ve yüklü olmayan içerik uyarlama kanıtı olarak kullanılmaz. Eşikler standart test normları değil, pilot uygulamayla değerlendirilecek tasarım kurallarıdır.
 `buildDailyPlan` bir sözcük çözümleme alanı ile iki anlama alanından, mevcut havuza göre 12 adıma kadar plan üretir. Yeni içerik öncelikli, uygun eski yanlışlar en az bir gün sonra pekiştirme için seçilebilir. `dailyPlanProgress` yalnızca günlük plana ait farklı ilk yanıtları sayar. Manuel modül seçimi ve yetişkin gözlemi korunur.
+
+
+## v0.6.0 atölye katmanı
+`workshop-content.js` sabit içerik kayıtlarını; `workshops.js` saf Türkçe sıralama, doğrulama, düzey önerisi ve analiz işlevlerini; `ui/workshops.js` animasyon, etkileşim ve çalışmayı yönetir. Main adaptörü ortak gezinme, kaydetme ve tema bileşenlerini sağlar. Atölye kimlikleri mevcut içerik şemasından ayrıdır. Servis çalışanı üç yeni modülü de önbelleğe alır.

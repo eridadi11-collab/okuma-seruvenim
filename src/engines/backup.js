@@ -1,3 +1,4 @@
+import {workshopValid} from './workshops.js';
 import {validDailyPlan} from './adaptive.js';
 import {validatePackage} from './validator.js';
 import {DEFAULT_SETTINGS,PALETTES,AVATARS,MODULES} from './registry.js';
@@ -10,6 +11,7 @@ export function validateBackup(b){
  for(const p of s.profiles){
  if(!p||typeof p.id!=='string'||ids.has(p.id)||typeof p.name!=='string'||!p.name.trim()||p.name.length>40||p.grade!==2||!Array.isArray(p.events)||p.events.length>100000){errors.push('Profil kaydı geçersiz.');continue}
  ids.add(p.id);
+ if(p.workshopProgress!==undefined&&!workshopValid(p.workshopProgress))errors.push('Atölye geçmişi geçersiz.');
  if(p.dailyPlan!==undefined&&p.dailyPlan!==null&&!validDailyPlan(p.dailyPlan))errors.push('Günlük plan kaydı geçersiz.');
  if(p.notificationsSeenAt!==undefined&&p.notificationsSeenAt!==null&&(!Number.isFinite(Date.parse(p.notificationsSeenAt))||typeof p.notificationsSeenAt!=='string'))errors.push('Bildirim okuma kaydı geçersiz.');
  if(p.dismissedNotificationIds!==undefined&&(!Array.isArray(p.dismissedNotificationIds)||p.dismissedNotificationIds.length>100012||p.dismissedNotificationIds.some(id=>typeof id!=='string'||! /^(badge|session)-.{1,200}$/.test(id))))errors.push('Açılan bildirim kaydı geçersiz.');

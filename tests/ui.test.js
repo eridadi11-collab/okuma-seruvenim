@@ -20,7 +20,7 @@ class MockNode {
 test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekranları oluşturuluyor',async()=>{
  const nodes=Object.fromEntries(['#main','#header','#footer','#notice','meta[name=theme-color]'].map(k=>[k,new MockNode(k)]));
  const document={querySelector:k=>nodes[k],documentElement:new MockNode('html'),body:new MockNode('body'),createElement:t=>new MockNode(t),createElementNS:(ns,t)=>{let n=new MockNode(t);n.namespaceURI=ns;return n},createTextNode:t=>String(t),hidden:false,listeners:{},addEventListener(k,fn){this.listeners[k]=fn}};
- const files=['registry','language','validator','quality','catalog','content-revision','progress','adaptive','backup','parent','secure-backup','achievements','feedback','calendar','notifications','update'].map(f=>'src/engines/'+f+'.js').concat(['src/storage/db.js','src/core/main.js']);
+ const files=['registry','language','validator','quality','catalog','content-revision','progress','adaptive','backup','parent','secure-backup','achievements','feedback','calendar','notifications','update'].map(f=>'src/engines/'+f+'.js').concat(['src/storage/db.js','src/engines/workshop-content.js','src/engines/workshops.js','src/ui/workshops.js','src/core/main.js']);
  const source=files.map(f=>readFileSync(new URL('../'+f,import.meta.url),'utf8').replace(/^import[^\n]+\n/gm,'').replace(/\bexport (?=(const|function|async function|class)\b)/g,'')).join('\n').split('async function init(){')[0];
  const starter=JSON.parse(readFileSync(new URL('../content/starter.json',import.meta.url),'utf8'));
  const pilotData=JSON.parse(readFileSync(new URL('../content/pilot-001.json',import.meta.url),'utf8'));
@@ -30,7 +30,7 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
  (async()=>{
  starter=starterData;builtinPackages=[starter,pilotData];dbAvailable=false;const profile=newProfile('Test');state.profiles.push(profile);state.activeId=profile.id;
  render();assert.ok(main.textContent.includes('Keşif alanlarım'));
- assert.ok(header.textContent.includes('v0.4.0'));
+ assert.ok(header.textContent.includes('v0.6.0'));
  openGroup('meaning');assert.ok(main.textContent.includes('Hikâye Serüveni'));assert.ok(!main.textContent.includes('Kelime Dedektifi'));
  nav('modules');for(const m of MODULES)assert.ok(main.textContent.includes(m.title));
  startModule('word');assert.ok(main.textContent.includes('HEDEF SÖZCÜK'));assert.ok(main.textContent.includes('Adım 1 / 6'));assert.ok(main.textContent.includes('Sonraki adım'));
@@ -124,6 +124,27 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
  assert.ok(main.textContent.includes('Bugünkü serüven tamamlandı!'));assert.ok(main.textContent.includes('12 / 12 adım'));assert.equal(active().events.length,12);
  assert.deepEqual(JSON.stringify(active().events.map(e=>e.activityId)),JSON.stringify(planned));
  parentUnlocked=true;view='progress';render();assert.ok(main.textContent.includes('Uyarlanabilir Öğrenme'));assert.ok(main.textContent.includes('Bugünkü çalışma planı'));assert.ok(main.textContent.includes('12 / 12 adım'));
+ // All six workshops: first-entry tutorial, practice controls, progress and persisted profile isolation.
+ nav('home');assert.ok(main.textContent.includes('Beceri Atölyeleri'));
+ const wsClick=(text)=>{const n=main.querySelectorAll('button').find(b=>b.textContent===text);assert.ok(n,'missing '+text);n.listeners.click()};
+ nav('workshops');for(const w of WORKSHOPS)assert.ok(main.textContent.includes(w.name));
+ for(const w of WORKSHOPS){
+  workshopUI.open(w.id);assert.ok(main.textContent.includes('Öğretici'));
+  wsClick('Sonraki →');wsClick('Öğreticiyi atla');assert.ok(main.textContent.includes('Öğreticiyi yeniden izle'));
+  wsClick('Önerilen alıştırmaya başla');assert.ok(main.textContent.includes('Bağımsız'));
+  const t=WORKSHOP_CONTENT[w.id][0];if(w.id==='dictionary'||w.id==='syllables'){
+   for(const word of (w.id==='dictionary'?[...t.items].sort(workshopCompare):t.parts)){
+    const n=main.querySelectorAll('button').find(b=>b.className==='ws-choice'&&b.textContent===word&&b.attrs.disabled===undefined);assert.ok(n,word);n.listeners.click();
+   }
+  }else{
+   wsClick(t.answer??t.target);if(w.id==='evidence')wsClick(t.sentences[t.evidence]);
+  }
+  wsClick('Kontrol et');assert.ok(main.textContent.includes('Doğru!'));assert.equal(workshopStats(active(),w.id).accuracy,100);
+  wsClick('Sonraki adım');nav('workshops');
+ }
+ await saveQueue;assert.equal(persisted.profiles[0].workshopProgress.attempts.length,6);
+ nav('adventure');wsClick('Keşif haritam');assert.ok(main.textContent.includes('Atölyelerde ilerlemem'));
+ parentUnlocked=true;view='progress';render();assert.ok(main.textContent.includes('Beceri atölyeleri analizi'));
  const second=newProfile('İkinci');state.profiles.push(second);state.activeId=second.id;nav('daily');assert.ok(main.textContent.includes('0 / 12 adım'));
 
  })()

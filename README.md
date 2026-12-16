@@ -1,4 +1,4 @@
-# OKUMA SERÜVENİM · v0.4.0
+# OKUMA SERÜVENİM · v0.6.0
 **Her sözcük, yeni bir keşif.** Türkçede doğru ve anlayarak okumaya odaklanan, NOVA-07'den bağımsız deneysel eğitim platformu. İlk hedef 2. sınıf. TYMM temaları destekleyici içerik çerçevesidir.
 
 ## İlk çalıştırma
@@ -74,3 +74,7 @@ En az 6 karakterlik sayısal yedek parolaları da kabul edilir. Başında sıfı
 
 ## v0.4.0 — Uyarlanabilir Öğrenme Motoru
 Ana sayfadan Günlük Serüvenim: 12 adıma kadar, 3 küçük serüven, anlama ağırlıklı kişiselleştirilmiş plan. Aynı gün ilerleme saklanır; yeni gün için yeni plan hazırlanır. Veli → Gelişim raporları → Uyarlanabilir Öğrenme bölümünde öneriler, farklı adım kanıtı, tekrar eden yanıt örüntüleri ve önerilen düzey görülebilir. Mikrofon kullanılmaz; süre, yetişkin gözlemi ve öğretici tekrarlar uyarlama başarısına dahil edilmez. Bkz. docs/ADAPTIVE_LEARNING.md.
+
+
+## v0.6.0 — Beceri Atölyeleri
+Ana sayfa ve Çalışmalar üzerinden altı bağımsız atölye: Sözlük (60 adım, 6 düzey), Harf Merceği, Ek, Hece Laboratuvarı, Anlam Merceği, Kanıt (15'er adım, 3 düzey). Toplam 135 yeni adım; mevcut 107 serüven adımı ve dışarıdan yüklenen paketler değişmedi. İlk girişte animasyonlu öğretici, tekrar izleme, duraklatma, hız seçimi, ileri/geri, atlama; azaltılmış hareket tercihiyle otomatik oynatma kapalı. Rehberli ve bağımsız beş adımlık çalışmalar ayrı kayıtlanır, her adımın ilk cevabı saklanır. Doğrudan düzey seçilebilir. Sözlük Türkçe harf sıralamasını ve ortak öneki dikkate alır, kanıt çalışmasında yanıt ve kanıt birlikte değerlendirilir. Veli → Gelişim raporları ve Serüvenim → Keşif haritam atölye ilerlemesini gösterir. Yeni kayıtlar mevcut şifreli yedeklere dahildir. Atölyeler yerel ve çevrim dışı çalışır. İçerik editoryal olarak gözden geçirilmiştir; bağımsız dil uzmanı veya MEB onayı anlamına gelmez.

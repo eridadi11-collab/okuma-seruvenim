@@ -15,3 +15,7 @@ Profilde isteğe bağlı dismissedNotificationIds[] alanı, tıklamayla başarı
 
 ## v0.4.0 günlük serüven
 Profilde isteğe bağlı `dailyPlan: {date, groups:[{module,reason,items}]}` kaydı: yerel tarih (YYYY-AA-GG), en çok üç farklı dijital modül ve en çok 12 benzersiz UID. Plan ilk açıldığında kaydedilir ve o gün değişmez; yüklü olmayan adımlar çıkarılır. Dijital olayda isteğe bağlı `dailyPlanDate` plan tarihini saklar; tekrar yanıt yeni olay oluşturmaz. İlerleme UID'ler üzerinden türetilir. Ertesi gün yeni plan için önceki yanıtlar kullanılır; eski çalışma olayları korunur. Eski v1 yedeklerde alanların olmaması geçerlidir. Şifreli yedek planı ve ilgili olayları içerir; veritabanı ve JSON içerik şeması değişmedi.
+
+
+## v0.6.0 atölye geçmişi
+İsteğe bağlı `profile.workshopProgress = {tutorials: string[], attempts: [...]}` alanında bağımsız ve rehberli ilk cevaplar (workshop, id, level, mode, correct, phase, at) tutulur. Kanıt hatasının türü answer/evidence/both, diğerlerinde null. Son 10.000 kayıt saklanır; eski profillerde alan yoksa boş kabul edilir. Mevcut events, günlük plan, paket şeması ve rozet ölçüleri değişmez. Yedek doğrulayıcısı alanı tanır.

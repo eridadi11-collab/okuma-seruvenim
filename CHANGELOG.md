@@ -1,3 +1,10 @@
+# v0.6.0
+- Altı yeni beceri atölyesi, 135 özgün adım; 60 Türkçe sözlük sıralama çalışması.
+- Animasyonlu öğreticiler, rehberli/bağımsız çalışmalar, düzey seçimi, yeni içerik önceliği ve hatalı adım pekiştirmesi.
+- Atölye ilk yanıtları, öğrenciye özel ilerleme, veli analizi, şifreli yedek uyumu.
+- Çalışma alanı, geri bildirim ve kontrol düğmeleri ayrı bölgeler; mevcut modül ve içerik kimlikleri değişmedi.
+- PWA çevrim dışı önbelleği ve uygulama sürümü v0.6.0.
+
 # v0.4.0
 - Günlük Serüvenim: 12 adıma kadar, anlama ağırlıklı, profile özel plan; yarım bırakılan günlük adımlar kayıt üzerinden sürdürülür.
 - Uyarlanabilir Öğrenme Motoru: farklı ilk cevaplar, ihtiyaca göre alan ve zorluk, tekrar eden görev/cevap örüntüleri; veli raporunda açıklamalar.
