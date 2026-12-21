@@ -1,3 +1,4 @@
+import {noteAnswer,workshopKey} from './corrections.js';
 import {TR_ALPHABET,WORKSHOPS,WORKSHOP_CONTENT} from './workshop-content.js';
 export function workshopCompare(a,b){
  const x=[...a.normalize('NFC').toLocaleLowerCase('tr-TR').replaceAll('â','a').replaceAll('î','i').replaceAll('û','u')],y=[...b.normalize('NFC').toLocaleLowerCase('tr-TR').replaceAll('â','a').replaceAll('î','i').replaceAll('û','u')];
@@ -9,11 +10,13 @@ export function workshopShuffle(xs,rng=Math.random){const out=[...xs];for(let i=
 export function workshopHistory(pr){return pr.workshopProgress??{tutorials:[],attempts:[]}}
 export function workshopEnsure(pr){return pr.workshopProgress??={tutorials:[],attempts:[]}}
 export function workshopMarkTutorial(pr,id){const w=workshopEnsure(pr);if(!w.tutorials.includes(id))w.tutorials.push(id)}
-export function workshopRecord(pr,id,task,mode,correct,phase=null){
- const w=workshopEnsure(pr);w.attempts.push({workshop:id,id:task.id,level:task.level,mode,correct,phase,at:new Date().toISOString()});if(w.attempts.length>10000)w.attempts.splice(0,w.attempts.length-10000)
+export function workshopRecord(pr,id,task,mode,correct,phase=null,response=null){
+ const at=new Date().toISOString();
+ noteAnswer(pr,workshopKey(id,task.id),correct,response,at);
+ const w=workshopEnsure(pr);w.attempts.push({workshop:id,id:task.id,level:task.level,mode,correct,phase,at,...(response!==null?{response}:{})});if(w.attempts.length>10000)w.attempts.splice(0,w.attempts.length-10000)
 }
 export function workshopValid(w){
- return !!w&&Array.isArray(w.tutorials)&&w.tutorials.length<=6&&new Set(w.tutorials).size===w.tutorials.length&&w.tutorials.every(id=>WORKSHOPS.some(x=>x.id===id))&&Array.isArray(w.attempts)&&w.attempts.length<=10000&&w.attempts.every(a=>a&&WORKSHOPS.some(w=>w.id===a.workshop)&&WORKSHOP_CONTENT[a.workshop]?.some(t=>t.id===a.id&&t.level===a.level)&&['guided','independent'].includes(a.mode)&&typeof a.correct==='boolean'&&(a.phase===null||['answer','evidence','both'].includes(a.phase))&&typeof a.at==='string'&&Number.isFinite(Date.parse(a.at)))
+ return !!w&&Array.isArray(w.tutorials)&&w.tutorials.length<=6&&new Set(w.tutorials).size===w.tutorials.length&&w.tutorials.every(id=>WORKSHOPS.some(x=>x.id===id))&&Array.isArray(w.attempts)&&w.attempts.length<=10000&&w.attempts.every(a=>a&&WORKSHOPS.some(w=>w.id===a.workshop)&&WORKSHOP_CONTENT[a.workshop]?.some(t=>t.id===a.id&&t.level===a.level)&&['guided','independent'].includes(a.mode)&&typeof a.correct==='boolean'&&(a.response===undefined||typeof a.response==='string'&&a.response.length<=1800)&&(a.phase===null||['answer','evidence','both'].includes(a.phase))&&typeof a.at==='string'&&Number.isFinite(Date.parse(a.at)))
 }
 export function workshopStats(pr,id){
  const all=workshopHistory(pr).attempts.filter(a=>a.workshop===id),ind=all.filter(a=>a.mode==='independent'),latest=new Map(ind.map(a=>[a.id,a]));

@@ -6,3 +6,7 @@ v0.1.5: sözcük farkı, ilk yanıtın tek kayıt olarak korunması ve DOM sözl
 
 ## v0.6.0
 Atölye testleri Türkçe alfabetik sıralama, önek, I/İ, 135 görev bütünlüğü, altı öğretici, rehberli/bağımsız ayrımı, yeni görev önceliği, veli analizi, profil izolasyonu ve 6 rakamlı şifreli yedeği kapsar. DOM sözleşmesi testi altı atölyede ilk öğretici, seçim, doğrulama ve navigasyonu dener. Fiziksel Android ekran testi ayrıca yapılmalıdır.
+
+## v0.7.2
+
+`npm test` içinde defter aktarımı, boş yanıtlar, yeniden açma, tüm yeni adımlar, gözlem türleri, şifreli yedek ve önbellek kontrolleri vardır. Playwright ve Chromium bulunan bir ortamda sunucu çalışırken `node tests/reading-browser.cjs` ile karışık turu, veli gözlemini, defteri, ekran boyutlarını ve çevrim dışı açılışı sınayın. `TEST_URL` ve `CHROMIUM_PATH` ortam değişkenleri desteklenir. Tarayıcı boyutlandırması fiziksel Android cihaz testinin yerini tutmaz.

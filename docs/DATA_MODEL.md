@@ -19,3 +19,9 @@ Profilde isteğe bağlı `dailyPlan: {date, groups:[{module,reason,items}]}` kay
 
 ## v0.6.0 atölye geçmişi
 İsteğe bağlı `profile.workshopProgress = {tutorials: string[], attempts: [...]}` alanında bağımsız ve rehberli ilk cevaplar (workshop, id, level, mode, correct, phase, at) tutulur. Kanıt hatasının türü answer/evidence/both, diğerlerinde null. Son 10.000 kayıt saklanır; eski profillerde alan yoksa boş kabul edilir. Mevcut events, günlük plan, paket şeması ve rozet ölçüleri değişmez. Yedek doğrulayıcısı alanı tanır.
+
+## v0.7.2
+
+`correctionBook` sürüm 1 kart listesi, kayıt sırasındaki ilk dijital sonuçlardan ve eski atölye kayıtlarından bir kez oluşturulur. Sonraki değişiklikler aynı profil anlık görüntüsüne yazılır. Anahtarlar serüven, eski atölye, yeni atölye ve hedefli sesli okuma için ayrıdır. Defter tekrarı yeni bir serüven, ilk cevap veya rozet olayı üretmez.
+
+`readingLab` öğreticinin tamamlanma durumunu, son 10.000 dijital ilk denemeyi ve son 10.000 yetişkin gözlemini ayrı dizilerde saklar. Anlam ve kanıt seçimleri ile isteğe bağlı ipucu kullanımı ayrı alanlardadır. Hedefli gözlemler ilk ve yeni cümleye göre ayrılır. Yedek şeması mevcut sürüm 1 biçiminde geriye uyumludur.

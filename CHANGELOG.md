@@ -1,3 +1,14 @@
+# v0.7.2 · Birleşik sürüm
+
+- v0.6.1 kapsamındaki mavi Düzeltme Defteri, eski ilk yanıtları ve atölye sonuçlarını kullanır. Bir doğru çözümle kart kapanır. Yeni bir hata aynı kartı tekrar açar.
+- v0.7.0 kapsamında Kendimi Kontrol Ediyorum atölyesi, öğretici, isteğe bağlı hece desteği ve PIN ile sözcük gözlemi eklendi.
+- v0.7.1 kapsamında ekli sözcükler, hece karşılaştırmaları ve sözcük büyütme basamakları eklendi.
+- v0.7.2 kapsamında yeni cümlede anlama, metinden kanıt seçme, cümle karşılaştırmaları ve anlam çalışmaları eklendi.
+- Beş çalışma türünde 12'şer yeni adım var. Karışık tur her türden bir adım sunar. Öncelik henüz çözülmemiş adımlardadır.
+- Normal serüvenlerde ilk denemeden sonra iki kez daha denenebilir. Tekrarlar ilk deneme sayısını, rozetleri ve tamamlanan serüvenleri değiştirmez.
+- Yeni yedekler için arayüz altı rakam ister. Eski parolalar geri yükleme ekranında geçerlidir. Şifreleme biçimi ve profil kimlikleri korundu.
+- Çevrim dışı dosyalar ve güncelleme bildirimi yeni sürüme taşındı.
+
 # v0.6.0
 - Altı yeni beceri atölyesi, 135 özgün adım; 60 Türkçe sözlük sıralama çalışması.
 - Animasyonlu öğreticiler, rehberli/bağımsız çalışmalar, düzey seçimi, yeni içerik önceliği ve hatalı adım pekiştirmesi.
