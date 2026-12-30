@@ -1,3 +1,6 @@
+import {EXTRA_MODES,EXTRA_BY_ID,EXTRA_RESULTS,isUnresolved} from '../engines/extra.js';
+import {createExtras} from './extras.js';
+import {outcomeFields} from './weekly.js';
 import {READING_BY_ID,READING_MODES,READING_OBSERVATIONS,READING_TASKS} from '../engines/reading-content.js';
 import {labState,labSelect,labAttempt,saveObservation} from '../engines/reading.js';
 import {workshopShuffle} from '../engines/workshops.js';
@@ -5,15 +8,21 @@ import {workshopShuffle} from '../engines/workshops.js';
 export function makeReadingUI(api) {
   const {h,div,button,p,title,badge,uiIcon,main,active,nav,save}=api;
   const labName='Kendimi Kontrol Ediyorum';
+  let extra=null;
+  const additions=createExtras(api,launch,startGuide,start,redraw,top,observeButton);
+  function launch(id){nav('reading',()=>{
+    extra=EXTRA_MODES.find(m=>m.id===id);
+    if(!labState(active()).guides?.includes(id))startGuide();
+  })}
   let screen='menu', run=null, clock, frame=0, autoplay=false, authTimer;
   const stop=()=>{clearTimeout(clock);clearTimeout(authTimer)};
-  function reset(){stop();screen='menu';run=null;frame=0;autoplay=false}
-  const mode=k=>READING_MODES.find(m=>m.id===k);
+  function reset(){stop();extra=null;screen='menu';run=null;frame=0;autoplay=false}
+  const mode=k=>[...READING_MODES,...EXTRA_MODES].find(m=>m.id===k);
   const task=()=>run.tasks[run.index];
   const valid=()=>api.isOpen()&&run&&run.owner===active()?.id;
   const busy=()=>screen==='practice'&&!!run;
   const answeredReview=()=>!!(run?.review&&(run.result||run.oralResult));
-  const labelOf=k=>READING_OBSERVATIONS.find(([code])=>code===k)?.[1]||'';
+  const labelOf=k=>[...READING_OBSERVATIONS,...EXTRA_RESULTS].find(([code])=>code===k)?.[1]||'';
   function bot(){
     return h('span',{class:'mini-bot','aria-hidden':'true'},h('i'),h('b'),h('em'));
   }
@@ -26,8 +35,8 @@ export function makeReadingUI(api) {
     if(!keep&&screen!=='tutorial')window.scrollTo(0,0);
   }
   function summary(pr,adult){
-    const lab=pr.readingLab, attempts=lab?.attempts||[], seen=new Set(attempts.map(a=>a.id));
-    const observations=lab?.observations||[], transfer=attempts.filter(a=>a.proofOK!==null);
+    const lab=pr.readingLab, attempts=(lab?.attempts||[]).filter(a=>READING_BY_ID.has(a.id)), seen=new Set(attempts.map(a=>a.id));
+    const observations=(lab?.observations||[]).filter(o=>READING_BY_ID.has(o.id)), transfer=attempts.filter(a=>a.proofOK!==null);
     const score=a=>a.length?a.filter(r=>r.correct).length+' / '+a.length:'—';
     return div('workshop-report-row',div('row between',h('strong',{},labName),badge(seen.size+' / '+READING_TASKS.length+' farklı adım')),
       div('progress',h('div',{style:'width:'+100*seen.size/READING_TASKS.length+'%'})),
@@ -42,7 +51,7 @@ export function makeReadingUI(api) {
             h('small',{},new Date(o.at).toLocaleDateString('tr-TR')))))):null);
   }
   function entry(){
-    const seen=new Set((active().readingLab?.attempts||[]).map(a=>a.id));
+    const seen=new Set((active().readingLab?.attempts||[]).filter(a=>READING_BY_ID.has(a.id)).map(a=>a.id));
     return button([bot(),div('lab-intro-copy',h('span',{class:'lab-tag'},'ÖZ DENETİM  ·  '+seen.size+' / '+READING_TASKS.length+' ADIM'),
       h('strong',{},labName),p('Oku, kontrol et, anlamını bul.','small')),
       h('span',{class:'lab-open'},'Atölyeyi aç',uiIcon('arrow'))],open,'lab-intro',{'aria-label':labName});
@@ -53,16 +62,19 @@ export function makeReadingUI(api) {
     autoplay=!active().settings.reduceMotion&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
   function finishGuide(){
-    stop();autoplay=false;labState(active()).tutorial=true;save();screen='menu';redraw();
+    stop();autoplay=false;
+    const state=labState(active());
+    if(extra){state.guides??=[];if(!state.guides.includes(extra.id))state.guides.push(extra.id)}
+    else state.tutorial=true;save();screen='menu';redraw();
   }
   function top(label){
     return div('workshop-heading row between',
-      run?.review?button('← Defterim',()=>api.backBook(run.result?.correct||run.oralResult?.outcome!=='pending'&&!!run.oralResult),'ghost'):
-      busy()?button('← Atölye menüsü',()=>nav('reading'),'ghost'):button('← Atölyeler',()=>nav('workshops'),'ghost'),badge(label));
+      run?.review?button('← Defterim',()=>api.backBook(run.result?.correct||!!run.oralResult&&!isUnresolved(run.oralResult.outcome)),'ghost'):
+      busy()?button('← Atölye menüsü',()=>extra?launch(extra.id):nav('reading'),'ghost'):button('← Atölyeler',()=>nav('workshops'),'ghost'),badge(label));
   }
   const highlight=(parts,i)=>parts.map((part,index)=>index===i?h('mark',{},part):part);
   function guide(){
-    const frames=[
+    const frames=extra?additions.frames(extra):[
       ['Cümleyi baştan sona oku.','Ece dolabında bir kutu buldu.','Sen de her sözcüğe sırayla bak.'],
       ['Bir heceyi atlamış olabilir misin?',['dola',h('mark',{},'bın'),'da'],'Geri dön. Ortadaki heceye dikkat et.'],
       ['Heceleri birleştir.','do · la · bın · da','Şimdi sözcüğü bir bütün olarak oku.'],
@@ -71,7 +83,7 @@ export function makeReadingUI(api) {
     ];
     const [heading,example,footer]=frames[frame],last=frame===frames.length-1;
     if(last)autoplay=false;
-    main.append(top('Öğretici · '+(frame+1)+' / '+frames.length),h('h1',{},labName),
+    main.append(top('Öğretici · '+(frame+1)+' / '+frames.length),h('h1',{},extra?.name||labName),
       div('panel stack lab-guide',div('progress',h('div',{style:'width:'+100*(frame+1)/frames.length+'%'})),
         div('lab-guide-stage',bot(),title(heading),h('div',{class:'lab-text lab-demo ws-animate','aria-live':'polite'},example),p(footer)),
         div('ws-tutorial-controls',button('← Önceki',()=>{autoplay=false;frame--;redraw()},'ghost',{disabled:!frame}),
@@ -90,6 +102,7 @@ export function makeReadingUI(api) {
     } else if(screen==='tutorial')redraw();
   });
   function menu(){
+    if(extra)return additions.menu(extra);
     const attempted=new Set(labState(active()).attempts.map(a=>a.id));
     main.append(top('5 çalışma · '+READING_TASKS.length+' adım'),h('h1',{},labName),
       div('lab-banner',bot(),div('',title('Her çalışmadan bir adım'),p('Kendi hızında ilerle. Önce yeni adımları göreceksin.')),
@@ -103,7 +116,7 @@ export function makeReadingUI(api) {
   }
   function prepare(){
     const t=task();
-    Object.assign(run,{stage:run.oralStage||(t.kind==='read'?'first':'choose'),hint:null,helped:false,recorded:false,repeated:false,
+    Object.assign(run,{stage:run.oralStage||(t.kind==='read'||extra?'first':'choose'),hint:null,helped:false,recorded:false,repeated:false,
       choice:null,proof:null,result:null,oralResult:null,form:null,observed:{},
       options:t.kind==='robot'?t.options:workshopShuffle(t.options)});
   }
@@ -112,11 +125,11 @@ export function makeReadingUI(api) {
     prepare();redraw();
   }
   function review(t,oralStage){
-    nav('reading',()=>{screen='practice';run={owner:active().id,tasks:[t],index:0,score:0,kind:t.kind,review:true,oralStage};prepare()})
+    nav('reading',()=>{extra=EXTRA_MODES.find(m=>m.id===t.kind);screen='practice';run={owner:active().id,tasks:[t],index:0,score:0,kind:t.kind,review:true,oralStage};prepare()})
   }
   function advance(){
     if(!valid()||(!run.result&&!run.oralResult))return;
-    if(run.review){api.backBook(run.oralStage?run.oralResult.outcome!=='pending':run.result.correct);return}
+    if(run.review){api.backBook(run.oralStage?!isUnresolved(run.oralResult.outcome):run.result.correct);return}
     if(run.index+1<run.tasks.length){run.index++;prepare()}else screen='done';
     redraw();
   }
@@ -145,7 +158,7 @@ export function makeReadingUI(api) {
   function observationForm(t){
     const close=()=>{clearTimeout(authTimer);run.form=null;redraw()};
     const before=run.stage==='first',context=div('stack',title('Veli gözlemi'),
-      p((before?'İlk cümle':'Yeni cümle')+' • '+(before?t.first:t.text)),p('Hedef sözcük • '+t.target,'small muted'));
+      p((extra?.name||(before?'İlk cümle':'Yeni cümle'))+' • '+(before?t.first:t.text)),p('Hedef sözcük • '+t.target,'small muted'));
     if(run.form==='lock'){
       const setup=!api.hasPin();
       return div('lab-form stack',context,
@@ -156,31 +169,20 @@ export function makeReadingUI(api) {
           authTimer=setTimeout(()=>{if(valid()&&run.form==='open')close()},120000)
         },setup?'PIN oluştur ve gözlemi aç':'Gözlemi aç'),button('Vazgeç',close,'ghost'));
     }
-    const noticed=h('input',{type:'checkbox'});
-    const count=h('input',{type:'number',inputmode:'numeric',min:1,max:99,value:1,required:true,'aria-label':'Deneme sayısı'});
-    const outcome=h('select',{'aria-label':'Gözlem sonucu',required:true},
-      h('option',{value:''},'Sonuç seçin'),...READING_OBSERVATIONS.map(([key,label])=>h('option',{value:key},label)));
-    const error=div('pin-error');
-    outcome.addEventListener('change',()=>{
-      const first=outcome.value==='first',self=outcome.value==='self',pending=outcome.value==='pending';
-      count.min=first||pending?1:2;
-      count.disabled=first;
-      count.value=first?1:Math.max(Number(count.min),Number(count.value)||1);
-      noticed.checked=self;noticed.disabled=first||self;
-    });
+    const fields=outcomeFields(api),error=h('div',{role:'alert',class:'pin-error'});
     const currentRun=run;
     return h('form',{class:'stack lab-form',onsubmit:e=>{
       e.preventDefault();
       if(!valid()||currentRun!==run||document.hidden||run.form!=='open'||run.observed[run.stage])return;
       try{
-        const item=saveObservation(active(),t.id,run.stage,outcome.value,Number(count.value),noticed.checked);
+        const item=fields.store(active(),t.id,run.stage,!!run.oralStage);
         run.observed[run.stage]=true;
         if(run.oralStage)run.oralResult=item;
         save();close();
       }catch(err){error.textContent=err.message}
-    }},context,p('Önce biraz bekleyin. Gerekirse “Bir kez daha kontrol eder misin?” diye sorun. Ardından sözcüğü gösterebilir veya birlikte okuyabilirsiniz.','small'),
-      div('lab-form-fields',h('label',{},'Gözlem sonucu',outcome),h('label',{},'Deneme sayısı',count)),
-      h('label',{class:'row'},noticed,'Hatayı kendisi fark etti'),error,
+    }},context,h('details',{},h('summary',{},'Kademeli yardım adımları'),
+       p('Önce bekleyin. Gerekirse “Bir daha okur musun?” deyin. Ardından sözcüğü işaret edin. Hâlâ gerekiyorsa harf ya da ek ipucu verin. Son olarak doğru sözcüğü söyleyip yazıya bakarak okumasını isteyin. “Evet” yanıtını ayrı kaydedin.','small')),
+      ...fields.nodes,error,
       div('row',h('button',{type:'submit',class:'primary'},'Gözlemi kaydet'),button('Vazgeç',close,'ghost')));
   }
 
@@ -210,6 +212,7 @@ export function makeReadingUI(api) {
   }
   function challenge(t) {
     const choices=div('lab-choices '+t.kind,...run.options.map((s,i)=>option(s,false,i)));
+    if(extra)return [additions.material(t,false,true),h('strong',{class:'ws-question'},t.question),choices];
     if(t.kind==='read'){
       if(run.stage==='proof')return [h('strong',{class:'ws-question'},'Yanıtını gösteren bölüme dokun.'),
         p(t.question),div('lab-proof-answer','Seçtiğin yanıt • '+run.choice),
@@ -238,20 +241,20 @@ export function makeReadingUI(api) {
       return;
     }
     if(oral||first){
-      items.push(...readingPanel(t));
+      items.push(...(extra?additions.read(t,run):readingPanel(t)));
       if(observed){
-        good=observed.outcome!=='pending';
+        good=!isUnresolved(observed.outcome);
         status=good?'Düzeltildi! Gözlem kaydedildi.':'Gözlem kaydedildi. Daha sonra yeniden deneyebilirsin.';
         actions.push(button('Deftere dön',advance,'primary'));
       } else if(run.hint){
-        status='İpucunu kaldır ve sözcüğü cümlede yeniden oku.';
+        status='İpucunu kaldır ve yazıyı yeniden oku.';
         actions.push(button('İpucunu kaldır',()=>{run.hint=null;redraw()},'primary'));
       } else if(oral){
         status='Okuduktan sonra bir yetişkin gözlemini kaydedebilir.';
         actions.push(button('Deftere dön',()=>api.backBook(false),'ghost'));
       } else {
         status=run.helped?'Şimdi ipucu olmadan oku.':'Bir yerini atladıysan geri dönüp yeniden oku.';
-        actions.push(button('Yeni cümleye geç',()=>{run.stage='transfer';redraw()},'primary'));
+        actions.push(button(extra?'Okudum, soruyu göster':'Yeni cümleye geç',()=>{run.stage=extra?'choose':'transfer';redraw()},'primary'));
       }
     } else {
       items.push(...challenge(t));
@@ -279,5 +282,6 @@ export function makeReadingUI(api) {
           div('lab-actions',...actions))));
   }
   function draw(){if(screen==='tutorial')guide();else if(screen==='practice'&&run)practice();else if(screen==='done')finish();else menu()}
-  return {summary,entry,open,review,reset,busy,answeredReview,draw};
+  return {summary:(pr,adult)=>[summary(pr,adult),...EXTRA_MODES.map(m=>additions.progress(pr,m))],
+    entry:()=>div('lab-all',additions.cards(),entry()),open,review,reset,busy,answeredReview,draw};
 }

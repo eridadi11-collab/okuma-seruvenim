@@ -630,3 +630,102 @@ main:has(.lab-guide)>.workshop-heading{margin-bottom:6px}
  .lab-subtitle{margin-block:6px}
 }
 
+
+/* 0.8 • Sözcük ve gerçek yaşam atölyeleri */
+.extra-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.extra-card{background:#153f5c;color:#fff;border:0;display:flex;gap:14px;align-items:center;padding:20px;text-align:left;border-radius:18px}
+.extra-card.sign{background:#773d58}
+.extra-card>div{flex:1}
+.extra-card strong{font-size:20px;line-height:1.25}
+.extra-card p,.week-shell p,.extra-tip,.extra-menu p{margin:5px 0 0;font-weight:450}
+.extra-symbol{flex:none;width:48px;height:48px;display:grid;place-items:center;background:#d7edf7;color:#153f5c;border-radius:50%}
+.sign .extra-symbol{background:#ffe7ab;color:#70384d;border-radius:13px}
+.extra-symbol svg{width:30px;height:30px}
+.extra-menu{max-width:740px;margin:auto;text-align:center}
+.extra-menu .workshop-report-row{text-align:left}
+.affix-word,.affix-preview{font-size:clamp(25px,calc(var(--read-size)*1.25),43px);text-align:center;padding:28px 14px;background:var(--soft);border-radius:16px;line-height:1.4;font-weight:700;letter-spacing:var(--read-spacing);overflow-wrap:anywhere}
+.affix-preview mark,.extra-material mark{background:#ffe38c;color:#513500;border-radius:5px;border-bottom:3px solid #da9d22}
+.extra-material{text-align:center;min-width:0}
+.extra-tip{font-size:17px;text-align:center}
+.extra-material.compact .affix-word{padding:14px;font-size:clamp(22px,var(--read-size),34px)}
+.street-sign{--sign-bg:#184964;--sign-ink:white;--sign-trim:#ffe18d;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:21px 12px;max-width:670px;width:100%;margin:auto;position:relative;isolation:isolate;border:5px solid var(--sign-bg);box-shadow:inset 0 0 0 2px var(--sign-trim);border-radius:14px;text-align:center;color:var(--sign-ink);background:var(--sign-bg);overflow-wrap:anywhere}
+.street-sign:before,.street-sign:after{content:"";position:absolute;top:14px;left:14px;width:6px;height:6px;border-radius:50%;background:var(--sign-trim)}
+.street-sign:after{left:auto;right:14px}
+.street-sign strong{font-size:clamp(23px,4vw,43px);letter-spacing:.022em;line-height:1.2;max-width:100%}
+.sign-cap{letter-spacing:.09em;font-size:14px;font-weight:750;color:var(--sign-trim)}
+.sign-sub{font-size:clamp(18px,3vw,26px);font-weight:600}
+.sign-1{--sign-bg:#fff0d5;--sign-trim:#863214;--sign-ink:#562909;border-radius:4px;box-shadow:inset 0 0 0 4px var(--sign-trim)}
+.sign-1 strong,.sign-3 strong{font-family:Georgia,'Times New Roman',serif}
+.sign-2{--sign-bg:#742339;--sign-trim:#fff;--sign-ink:white;border-radius:20px}
+.sign-2 strong{font-weight:850;letter-spacing:.045em}
+.sign-3{--sign-bg:#114847;--sign-trim:#abf3e5;--sign-ink:white}
+.sign-3 .sign-cap{border-bottom:1px solid var(--sign-trim);padding-bottom:3px}
+.compact .street-sign{padding:11px;gap:5px}.compact .street-sign strong{font-size:clamp(21px,3.3vw,32px)}
+.lab-choices.sign,.lab-choices.affix{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lab-choices.sign button,.lab-choices.affix button{font-size:clamp(18px,calc(.79*var(--read-size)),26px)}
+/* Veliye özel haftalık rapor */
+.week-shell{gap:16px;margin:15px auto;max-width:950px}
+.week-shell h2{margin:0}
+.week-banner{border-radius:17px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--soft);flex-wrap:wrap}
+.week-banner strong{font-size:21px}
+.week-controls{display:grid;grid-template-columns:auto 1fr auto minmax(160px,32%);align-items:center;gap:10px;text-align:center}
+.week-controls select,.week-entry input,.week-entry select,.lab-form select{max-width:100%;min-width:0;width:100%}
+.week-entry{max-width:670px;width:100%;margin:auto;padding:20px;background:var(--panel);border-radius:18px;border:1px solid var(--border)}
+.week-entry label,.lab-form label,.week-words{min-width:0;max-width:100%}
+.week-words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:10px}
+.week-fields{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.week-fields input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+.week-fields input[type=number]{width:105px}
+.week-fields label.row{flex:1 1 180px}
+.week-box{gap:0;min-width:0}
+.week-box>h2{margin-bottom:8px}
+.week-row{padding:13px 0;border-top:1px solid var(--border);display:grid;grid-template-columns:1.42fr 1fr 1fr;align-items:center;gap:14px;font-size:15px;overflow-wrap:anywhere}
+.week-head{font-size:13px;color:var(--muted);font-weight:700;border:0;margin-top:6px}
+.week-cell{font-variant-numeric:tabular-nums;font-size:16px}
+.week-track{background:var(--border);height:7px;border-radius:10px;margin-top:7px;overflow:hidden}
+.week-track i{background:var(--accent);height:100%;display:block;border-radius:inherit}
+.week-cell:last-child .week-track i{background:var(--muted)}
+.week-empty{padding:12px;background:var(--bg);border-radius:10px}
+.week-log{border-top:1px solid var(--border);padding:12px 0;overflow-wrap:anywhere}
+.week-box summary,.lab-form summary{color:var(--book);padding:14px 0 4px;font-weight:650;cursor:pointer}
+.lab-form details p{margin-top:8px}
+.lab-form{grid-template-columns:minmax(0,1fr)}
+.lab-form select,.week-entry select{white-space:normal;line-height:1.35}
+@media(max-width:720px){
+ .extra-cards{grid-template-columns:1fr;gap:10px}
+ .extra-card{padding:15px;gap:10px}.extra-card strong{font-size:17px}
+ .extra-symbol{width:38px;height:38px}
+ .lab-choices.sign,.lab-choices.affix{grid-template-columns:minmax(0,1fr);gap:7px}
+ .sign-cap{font-size:12px;letter-spacing:.05em}
+ .week-entry{padding:12px}
+ .week-controls{grid-template-columns:auto 1fr auto;gap:6px;font-size:14px}
+ .week-controls select{grid-column:1/-1}
+ .week-shell{grid-template-columns:minmax(0,1fr)}
+ .week-shell .panel{padding:12px}
+ .week-row{gap:8px;grid-template-columns:1.15fr 1fr 1fr;font-size:13px}
+ .week-cell{font-size:13px}
+ .week-box h2{font-size:19px}
+ .week-fields label.row{flex-basis:auto}
+ .sign-2 strong{letter-spacing:0}
+}
+@media(max-height:680px){
+ .affix-word{padding:16px}
+ .street-sign{padding:12px;gap:4px}
+ .compact .street-sign{padding:7px;gap:2px}
+ .compact .street-sign strong{font-size:clamp(19px,3vw,28px)}
+ .compact .sign-sub{font-size:18px}
+ .compact .sign-cap{font-size:12px}
+ .lab-choices.sign button,.lab-choices.affix button{font-size:clamp(17px,calc(.70*var(--read-size)),23px)}
+ .lab-form{gap:8px;padding:2px}
+ .lab-form input,.lab-form select{padding:8px}
+ .lab-form summary{padding-top:4px}
+}
+@media print{
+ .week-controls button,.week-shell button,.week-banner button{display:none!important}
+ .week-shell,.week-box{display:block}
+ .week-box{margin-block:12px;break-inside:auto}
+ .week-row,.week-log{break-inside:avoid}
+ .week-row{padding:6px 0}
+ .week-track{print-color-adjust:exact}
+}
+

@@ -30,7 +30,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  };
  try {
  await page.goto(url);
- await field('Profil adı').fill('Deniz');await click('Profili oluştur');await text('v0.7.2');
+ await field('Profil adı').fill('Deniz');await click('Profili oluştur');await text('v0.8.0');
  await click('Atölyeleri aç');await shot('workshops');await click('Kendimi Kontrol Ediyorum');
  await text('Öğretici · 1 / 5');await shot('guide');await click('Öğreticiyi atla');await shot('menu');
  await click('Karışık tur');await layout('first');await shot('first');

@@ -1,3 +1,4 @@
+import {EXTRA_BY_ID,EXTRA_MODES} from '../engines/extra.js';
 import {ensureNotebook,sortedCards} from '../engines/corrections.js';
 import {READING_BY_ID,READING_MODES} from '../engines/reading-content.js';
 import {WORKSHOPS,WORKSHOP_CONTENT} from '../engines/workshop-content.js';
@@ -40,11 +41,11 @@ export function makeNotebookUI(api) {
         run:()=>api.retryWorkshop(k,t)};
     }
     if(type==='lab'||type==='oral'){
-      const t=READING_BY_ID.get(k);
-      if(t && (type==='lab'||(t.kind==='read'&&['first','transfer'].includes(id)))){
+      const t=READING_BY_ID.get(k)||EXTRA_BY_ID.get(k);
+      if(t && (type==='lab'||(EXTRA_BY_ID.has(k)&&id==='first')||(t.kind==='read'&&['first','transfer'].includes(id)))){
         const oral=type==='oral';
-        return {name:oral?'Birlikte okuma · '+(id==='first'?'İlk cümle':'Yeni cümle'):READING_MODES.find(m=>m.id===t.kind).name,
-          prompt:oral?(id==='first'?t.first:t.text):t.question||t.text,oral,
+        return {name:oral?'Birlikte okuma · '+(EXTRA_MODES.find(m=>m.id===t.kind)?.name||(id==='first'?'İlk cümle':'Yeni cümle')):[...READING_MODES,...EXTRA_MODES].find(m=>m.id===t.kind).name,
+          prompt:oral?(id==='first'?t.first:t.text):EXTRA_BY_ID.has(k)?t.text:t.question||t.text,oral,
           answer:oral?t.target:t.answer,explanation:oral?'Gözlemi bir yetişkin kaydeder.':t.hint,
           run:()=>api.retryLab(t,oral?id:null)};
       }

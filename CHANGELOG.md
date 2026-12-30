@@ -1,3 +1,10 @@
+# v0.8.0 · Yeni atölyeler ve haftalık rapor
+
+- Ek Dedektifi ile Afiş ve Tabela Atölyesi için 24’er adım ve iki öğretici eklendi. İlk okumadan sonra seçenekler açılır.
+- Veli gözleminde ilk söylenen sözcük, harf veya ek ipucu, örnekten sonra yeniden okuma ve yalnızca onaylama ayrı kaydedilir.
+- Haftalık rapor seçilen haftayı önceki haftayla karşılaştırır. Rapor ekranından günlük hayatta karşılaşılan bir sözcük de eklenebilir.
+- Çevrim dışı çalışma, yedekleme ve Düzeltme Defteri yeni adımları destekler.
+
 # v0.7.2 · Birleşik sürüm
 
 - v0.6.1 kapsamındaki mavi Düzeltme Defteri, eski ilk yanıtları ve atölye sonuçlarını kullanır. Bir doğru çözümle kart kapanır. Yeni bir hata aynı kartı tekrar açar.

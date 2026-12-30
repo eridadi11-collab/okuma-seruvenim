@@ -52,10 +52,11 @@ export function noteAnswer(profile, key, correct, response, at = new Date().toIS
 }
 
 function recordOralCard(map, entry) {
+  if(entry.stage==='outside')return;
   const key = oralKey(entry.id, entry.stage);
   // A correction observed live includes a prior error. No spoken word is inferred.
   if (entry.outcome !== 'first') trackReview(map, key, false, null, entry.at);
-  if (entry.outcome !== 'pending') trackReview(map, key, true, null, entry.at);
+  if (entry.outcome !== 'pending' && entry.outcome !== 'ack') trackReview(map, key, true, null, entry.at);
 }
 export function noteOral(profile, entry) {
   const book = ensureNotebook(profile);

@@ -20,7 +20,7 @@ class MockNode {
 test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekranları oluşturuluyor',async()=>{
  const nodes=Object.fromEntries(['#main','#header','#footer','#notice','meta[name=theme-color]'].map(k=>[k,new MockNode(k)]));
  const document={querySelector:k=>nodes[k],documentElement:new MockNode('html'),body:new MockNode('body'),createElement:t=>new MockNode(t),createElementNS:(ns,t)=>{let n=new MockNode(t);n.namespaceURI=ns;return n},createTextNode:t=>String(t),hidden:false,listeners:{},addEventListener(k,fn){this.listeners[k]=fn}};
- const files=['registry','language','validator','quality','catalog','content-revision','progress','adaptive','backup','parent','secure-backup','achievements','feedback','calendar','notifications','update'].map(f=>'src/engines/'+f+'.js').concat(['src/storage/db.js','src/engines/workshop-content.js','src/engines/workshops.js','src/engines/corrections.js','src/engines/reading-content.js','src/engines/reading.js','src/ui/notebook.js','src/ui/reading.js','src/ui/workshops.js','src/core/main.js']);
+ const files=['registry','language','validator','quality','catalog','content-revision','progress','adaptive','backup','parent','secure-backup','achievements','feedback','calendar','notifications','update'].map(f=>'src/engines/'+f+'.js').concat(['src/storage/db.js','src/engines/workshop-content.js','src/engines/workshops.js','src/engines/corrections.js','src/engines/reading-content.js','src/engines/extra.js','src/engines/weekly.js','src/ui/weekly.js','src/ui/extras.js','src/engines/reading.js','src/ui/notebook.js','src/ui/reading.js','src/ui/workshops.js','src/core/main.js']);
  const source=files.map(f=>readFileSync(new URL('../'+f,import.meta.url),'utf8').replace(/^import[^\n]+\n/gm,'').replace(/\bexport (?=(const|function|async function|class)\b)/g,'')).join('\n').split('async function init(){')[0];
  const starter=JSON.parse(readFileSync(new URL('../content/starter.json',import.meta.url),'utf8'));
  const pilotData=JSON.parse(readFileSync(new URL('../content/pilot-001.json',import.meta.url),'utf8'));
@@ -30,7 +30,7 @@ test('öğrenci ekranları, kategori geçişleri, öğretici tekrar ve veli ekra
  (async()=>{
  starter=starterData;builtinPackages=[starter,pilotData];dbAvailable=false;const profile=newProfile('Test');state.profiles.push(profile);state.activeId=profile.id;
  render();assert.ok(main.textContent.includes('Keşif alanlarım'));
- assert.ok(header.textContent.includes('v0.7.2'));
+ assert.ok(header.textContent.includes('v0.8.0'));
  openGroup('meaning');assert.ok(main.textContent.includes('Hikâye Serüveni'));assert.ok(!main.textContent.includes('Kelime Dedektifi'));
  nav('modules');for(const m of MODULES)assert.ok(main.textContent.includes(m.title));
  startModule('word');assert.ok(main.textContent.includes('HEDEF SÖZCÜK'));assert.ok(main.textContent.includes('Adım 1 / 6'));assert.ok(main.textContent.includes('Sonraki adım'));
